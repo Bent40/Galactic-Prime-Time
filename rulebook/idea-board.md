@@ -104,3 +104,43 @@ can talk to her, and she tells them about the other routes and can help with the
   is the veil?
 - Who made Galahad, and for whom? If the advisor's work is Corporation tech, the unholy
   creation is the veil's own weapon fighting the gods' enemies.
+
+### IB-2 · owner direction, 2026-11-30 (second pass) — trigger, prophecy, Galahad
+
+> *"spots that are not as mechanized, kind of like at the edges of where surveillance lies…
+> in order to get the gods' attention, they have to be very outstanding… maybe in the
+> lounge there can be a spot where there's no surveillance… have it be on the toilet."*
+
+- **The trigger is TWO conditions, and they point opposite ways.** ① **Outstanding
+  achievement** earns a god's interest (a *chance* a god wants to talk). ② The contact itself
+  happens only where the Corporation is **not** watching: the edge of its surveillance, the
+  least mechanised places. ⭐ **Fame makes them notice you; privacy is where they can speak.**
+  This supersedes the "attention × thin spot" draft above: the thin spot is a *blind spot*,
+  not a holy place.
+- **The Lounge has one.** A spot with no cameras, and the owner's pick is **the toilet**: the
+  one room even a reality show does not film. The gods' line into the world runs through the
+  Corporation's own house.
+- **What a prophecy is:** it **tells or shows a place, a person or an item**, plus a **short,
+  slightly cryptic verse** of what is coming and what is expected of them.
+- **Galahad, Floor 2 — first met in the DESERT.** Engine and all; possibly found with her
+  **shoulders open, soaking up solar power** to charge. The party can **invite her to roam the
+  desert with them**, and she is a mighty fighting force. ⭐ **The price: join her and you are
+  in her story.** Every eye on that story is now on the party too, and they have to follow it
+  through.
+- **Galahad, Floor 3 — met again** at the **entrance to the capital**, or wherever the party
+  closes on another person of interest. She tells them what she is hunting in the area.
+- ⚠️ **Placement change confirmed:** F2 desert + F3 capital replaces the 2026-11-17
+  "after Floor 4" brief.
+
+**Open after the second pass (unruled):**
+- 🔴 **Solar vs methanol.** The 11-17 build eats her kills for methanol and runs a fuel cell at
+  rest. Solar panels in the shoulders would be a third power source; at about 15 kW of draw,
+  a human-sized solar surface gives roughly 0.3 kW, so sunbathing is a slow trickle charge for
+  the resting battery, not her fight fuel.
+- 🔴 **Her crusade versus the Hard route.** On F2 Hard the party escorts the Loong across this
+  same desert, and she hunts dragons. Same desert, same weeks.
+- 🔴 **Her crusade versus Bex's Petition (F2 Medium).** A demon-hunter at the party's side when
+  Bex offers his deal.
+- What counts as "outstanding": achievements, Spectacle spikes (§17.8), Marks, a Viewers
+  threshold?
+- What "in her story" costs mechanically: Exposure, her own Directives, a Mark at the end?
