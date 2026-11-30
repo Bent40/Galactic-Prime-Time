@@ -159,3 +159,22 @@ can talk to her, and she tells them about the other routes and can help with the
 
 **Open (unruled):** can she be persuaded off a demon? · what the lure is · what replaces the
 solar image.
+
+### IB-2 · owner, 2026-11-30 (fourth pass) — the meeting, and Arthur and Merlin
+
+- ✅ **The first sighting (owner approved):** a **steam plume** behind a dune (her fuel cell's
+  exhaust is pure water, so it reads as an oasis) and a **fresh, uncarved carcass** beside
+  her, so the first conversation is over who gets the body. **The open shoulders are
+  radiators**, not solar: at dusk she lies spread in the sand dumping heat into the cold sky.
+- **Owner:** Galahad is made by **Arthur (the king) and Merlin (the advisor who built her)**
+  and sent on a mission by Arthur, like the legend. **Open: how do they fit beside Vermilia's
+  crown?**
+- ⚠️ **Timeline fact:** F2 is 70 years after F1 and F3 is 170, so meeting her on both
+  floors means **she has been on the road for a century.** Whatever Arthur and Merlin are,
+  that has to be true of them too.
+- 🟡 **Proposed, unruled:** Arthur's kingdom is **real and lies ahead (Set 2)**, and she has
+  been away so long she does not know if it still stands. **Her quest is the Grail, and the
+  Grail is the cure:** the Fisher King's wasteland is the crystal plague, the wounded king
+  whose land dies with him is Cinnabrus, and the cup that heals it is the mixture, Nullrot and
+  the Loong in one room. She believes killing demons gets her there; the actual path is two
+  of her targets meeting.
