@@ -144,3 +144,18 @@ can talk to her, and she tells them about the other routes and can help with the
 - What counts as "outstanding": achievements, Spectacle spikes (§17.8), Marks, a Viewers
   threshold?
 - What "in her story" costs mechanically: Exposure, her own Directives, a Mark at the end?
+
+### IB-2 · owner direction, 2026-11-30 (third pass) — what joining her means
+
+- **Her mission is killing what threatens humans, which mostly means demons.** That is what
+  she was made for. **The dragon is a goal of hers too**, if need be.
+- **Joining her story means fighting demons, wanted or not.** She goes where the demons are,
+  so a party walking with her meets the ones it could otherwise have avoided. That is the
+  hurdle, and the price of a mighty ally.
+- **The open-shoulder charge is visual, not mechanical.** It does not need to really charge
+  her; something with a real function could take that slot.
+- **The meeting must be a CHOICE.** She does not walk up to the party. Something on the
+  horizon has to be shiny enough that they go *"ooh, what's that?"* and approach.
+
+**Open (unruled):** can she be persuaded off a demon? · what the lure is · what replaces the
+solar image.
