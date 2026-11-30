@@ -78,6 +78,7 @@ can talk to her, and she tells them about the other routes and can help with the
   reaction to a prophecy on its own feed is either to cut away or to sell it.
 
 **What it collides with (owner ruling needed before anything leaves this board):**
+- ✅ ~~**S-0 / v2 has no aliens**~~ — **RULED 2026-11-30: the veil is a v1-only layer.** S-0 now admits it (`set1-story-canon.md` S-0); v2 and the novel are untouched. The two bullets below are kept as the reasoning.
 - 🔴 **S-0, the v1/v2 firewall.** Gods already cross into v1 as worshipped entities. What
   S-0 bars is **god-as-cosmology** and **divinity as an economy**. "The Corporation's tech
   keeps the gods out" is a cosmological claim, and "the gods want their influence back" is

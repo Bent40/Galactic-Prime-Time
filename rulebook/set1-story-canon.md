@@ -53,6 +53,26 @@ that needs the word 'god' does not belong in the book"* — is about sentences t
 **god-as-cosmology**. It is **not** a ban on religious register, and a 2026-08-25 session read
 it that way and wrongly rejected the Mark name `Saint` on firewall grounds.
 
+### 🔒 RULED 2026-11-30 — the VEIL is a v1-only layer (idea board IB-2)
+
+> **Owner** (decision card): the veil lives in **v1 only**. v2 and the novel are untouched.
+
+The Corporation's technology is a **veil** that has kept the gods out of the world for a
+long time, and the show is what cracks it. This is the one piece of **god-as-cosmology** v1
+now admits, and it is admitted on these terms:
+
+- ✅ **Allowed in v1:** gods behind the veil · small holes torn when the show draws enough
+  focus · prophecies passed through them · gods wanting the veil down and pushing the party
+  toward acts that weaken it (reviving remains, helping or killing certain things).
+- ⛔ **Still barred:** divinity as an **economy** (the gods want *reach*, never a ledger) ·
+  a god **running** the show (the Corporation runs it; the gods are trying to get in).
+- ⚠️ **v2 does not change.** No aliens, no Corporation, no veil in v2 or the novel. v2's
+  binding that weakens every 250 years and v1's veil that the show cracks are **two answers
+  to the same question, one per edition.** Nothing flows from this into `v2/` or the game
+  repo's canon.
+- 🔴 **Everything else in IB-2 is still unruled:** the trigger, which gods, what a prophecy
+  is at the table, what the veil falling does, and Galahad's placement.
+
 > **Cinnabrus is BACKGROUND.** He is what a thorough party can uncover across three
 > floors and a good run rewards. He is never the reason the cameras are on. Nothing in
 > the v1 rulebook should require a table to make sense — his ruin is simply that
