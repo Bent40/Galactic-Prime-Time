@@ -35,3 +35,71 @@ different object from the one they picked up.
 - Does the growth ever stop, and does it ever go down (a floor spent not sharpening)?
 - Where does it come from — the shop (1 UT, Crude, indistinguishable from the junk beside it)
   or a drop? The shop reading fits the Growth shelf's camouflage rule in `the-shop.md` SH-2.
+
+---
+
+## IB-2 — The veil: the Corporation's tech is what keeps the gods out (owner, 2026-11-30)
+
+> *"the alien tech has been blocking the gods away for a while, which is why there was no
+> intervention of gods for a long, long while in our world. And once the show starts, the
+> gods also found a sort of entranceway to pierce the veil."*
+
+**The idea:** one frame that keeps both editions' best parts instead of choosing. The
+Corporation's technology is a **veil** that has shut the gods out of the world for a long
+time. The show is the crack in it: when enough attention lands on the contestants (a boss
+kill, a big moment, or a specific place), a god can **tear a small hole and pass a
+prophecy** about what they may meet or do. The gods want the veil down so their influence
+can return, so they push the party toward acts that weaken it: **reviving old gods'
+remains**, helping some things, killing others. For the GM it is a **foreshadowing
+channel** for encounters on later floors.
+
+**The worked example — Galahad on Floors 2–3.** The engine-heart knight from the
+2026-11-17 brainstorm (methanol-fed, silent at rest, the thump starts when she fights) is
+spoiled by a prophecy as *an unholy creation on a holy crusade*, then met roaming F2 or F3
+hunting demons: **Nullrot**, the **dragon**. A party that **did not take Vermilia's brand**
+can talk to her, and she tells them about the other routes and can help with them.
+
+**Where it plugs in (already true):**
+- **Set 1's best ending is already a veil act.** Reviving Cinnabrus (`Apotheosis`, S-6) is
+  *"reviving an old god's remains"*, written months before this idea.
+- **Galahad fills a known gap.** The brand is the only key to Vermilia's information at
+  F2–F3 (the access ladder), and §4.1 gives a party one route per campaign. An unbranded
+  party currently has no second source. She would be one.
+- **Clan law makes her crusade tragic for free.** A demon dies only when its clan dies, so
+  she can kill Bex's body and it will not take. The one demon she *can* end is Vermilia
+  (a clan of one), which is the worst one to end.
+- **Her targets are Set 1's bombs.** Killing Nullrot earns `Martyr` and makes the cure
+  finite. The Dragon in the Foundations is the reservoir under two million people
+  (`Two Million`). A holy crusade aimed at either is a catastrophe in good faith.
+- **Marks and prophecies mirror each other.** A Mark is the Corporation's ledger of what
+  you did; a prophecy would be the gods' word on what you might do. Same authoring rule
+  (C-0b): it should raise a question the player cannot answer yet.
+- **The Corporation protects branch points for ratings** (rival tiers, S-7), so its natural
+  reaction to a prophecy on its own feed is either to cut away or to sell it.
+
+**What it collides with (owner ruling needed before anything leaves this board):**
+- 🔴 **S-0, the v1/v2 firewall.** Gods already cross into v1 as worshipped entities. What
+  S-0 bars is **god-as-cosmology** and **divinity as an economy**. "The Corporation's tech
+  keeps the gods out" is a cosmological claim, and "the gods want their influence back" is
+  the reason the v2 economy exists. Both need a ruling.
+- 🔴 **v2 has no aliens.** If this becomes one shared canon, the Corporation enters v2 and
+  the novel, which the standing rules forbid. Kept as a **v1-only layer**, v2 is untouched:
+  v2's binding that weakens every 250 years and v1's veil that the show cracks would be
+  two answers to the same question, one per edition.
+- ⚠️ **Galahad's floor moved.** The 2026-11-17 brief met her **after Floor 4**, sent by her
+  liege and his advisor after a foul beast. F2–F3 is a new placement.
+- ⚠️ **The reserved rival tier.** Nullrot's fate and Vermilia's are branch points. A
+  roaming hunter must never resolve either offscreen.
+
+**Open (unruled):**
+- **The trigger.** Attention alone is cheap to farm. Candidates: attention (the §17.8
+  spectacle spikes) · a place (a thin spot: a shrine, a god's remains, the dragon's ribs) ·
+  a deed (a Mark being granted) · **two keys, attention × a thin spot** (recommended: the
+  show supplies the force, the place decides which god gets through).
+- Which gods? v1's are worshipped entities, so who is behind the veil, and do they agree?
+- What is a prophecy at the table: a line of verse, a vision, a Mark-like brand, a
+  corrupted frame of the broadcast?
+- What does the veil coming down *do* to the campaign, and does the Corporation know it
+  is the veil?
+- Who made Galahad, and for whom? If the advisor's work is Corporation tech, the unholy
+  creation is the veil's own weapon fighting the gods' enemies.
