@@ -95,9 +95,9 @@ if __name__ == '__main__':
     if cache:
         for c, r in L['caches']:
             x1, y1 = centre(c, r, s); x2, y2 = centre(c + 1, r + 1, s)
-            sprite_at(img, cache, (x1 + x2) / 2, (y1 + y2) / 2, s * 1.6)
-    for key, fname, scale in (('incinerator', 'furnace.png', 3.2), ('valves', 'valves.png', 2.4),
-                              ('pen', 'pen.png', 2.8), ('lair', 'lair.png', 6.0)):
+            sprite_at(img, cache, (x1 + x2) / 2, (y1 + y2) / 2, s * 2.0)
+    for key, fname, scale in (('incinerator', 'furnace.png', 3.4), ('valves', 'valves.png', 3.4),
+                              ('pen', 'pen.png', 4.2), ('lair', 'lair.png', 6.0)):
         sp = load(a.assets, fname)
         if sp:
             c, r = L['setPieces'][key]['hex']; x1, y1 = centre(c, r, s); x2, y2 = centre(c + 1, r + 1, s)
