@@ -22,6 +22,7 @@ const affixesRoutes = require('./routes/affixes');
 const tagsRoutes = require('./routes/tags');
 const boxesRoutes = require('./routes/boxes');
 const tablesRoutes = require('./routes/tables');
+const transcriptionRoutes = require('./routes/transcription');
 const sessionsRoutes = require('./routes/sessions');
 
 const app = express();
@@ -68,6 +69,7 @@ app.use('/api/affixes', affixesRoutes);
 app.use('/api/tags', tagsRoutes);
 app.use('/api/boxes', boxesRoutes);
 app.use('/api/tables', tablesRoutes);
+app.use('/api/transcription', transcriptionRoutes);
 app.use('/api/sessions', sessionsRoutes);
 
 // Serve React client in production

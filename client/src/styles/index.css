@@ -887,3 +887,64 @@ h1.topbar-title { margin: 0; }
 .tokrow .eye.hidden { color: var(--gold); border-color: var(--gold); }
 .offmap-warn { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--gold); border: 1px solid #5a4b1d; background: #15120a; border-radius: 4px; padding: 5px 8px; margin-bottom: 6px; }
 .offmap-warn button { background: none; border: 1px solid var(--gold); color: var(--gold); border-radius: 3px; font: 700 10px 'Courier New', monospace; text-transform: uppercase; padding: 2px 7px; cursor: pointer; }
+
+/* ── Session transcription (2026-12-01) — REC banner, consent card, GM booth ── */
+.table-railwrap { min-width: 0; }
+.rec-pill { display: inline-flex; align-items: center; gap: 6px; font: 700 11px 'Courier New', monospace; letter-spacing: 1.5px; color: var(--danger); border: 1px solid var(--danger); border-radius: 999px; padding: 2px 9px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rec-pill.still { color: var(--gold); border-color: var(--gold); }
+.rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); animation: rec-blink 1.4s infinite; }
+.rec-dot.still { background: var(--gold); animation: none; }
+@keyframes rec-blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
+.rec-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 6px max(12px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--danger) 16%, var(--panel)); border-bottom: 1px solid var(--danger); font-size: 12px; color: var(--text); }
+.rec-banner.off { background: var(--panel2); border-bottom-color: var(--border); }
+.rec-banner.compact { padding: 6px 0; background: none; border: 0; }
+.rec-text { flex: 1 1 180px; min-width: 0; }
+.rec-err { color: var(--danger); flex-basis: 100%; }
+.rec-meter { width: 70px; height: 6px; border-radius: 3px; background: var(--muted); overflow: hidden; }
+.rec-meter i { display: block; height: 100%; background: var(--muted-text); transition: width .1s linear; }
+.rec-meter.on i { background: var(--success); }
+.rec-consent { position: fixed; inset: auto 0 0 0; z-index: 60; display: flex; justify-content: center; padding: 12px max(12px, env(safe-area-inset-left, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.rec-consent-card { pointer-events: auto; max-width: 520px; width: 100%; background: var(--panel); border: 1px solid var(--danger); border-radius: 10px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.rec-consent-card p { margin: 8px 0 12px; font-size: 13px; line-height: 1.5; color: var(--text); }
+.rec-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.booth-wrap { border-bottom: 1px solid var(--border); background: var(--panel); max-height: 48vh; overflow: auto; }
+.booth { padding: 10px 14px 14px; }
+.booth-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.booth-top .spacer { flex: 1; }
+.booth-title { font-size: 13px; letter-spacing: 1px; color: var(--text); }
+.booth-start { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
+.booth-start .hint { flex-basis: 100%; margin: 0; }
+.booth-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted-text); min-width: 180px; }
+.booth-field.grow { flex: 1 1 260px; }
+.booth-grid { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px; }
+.booth-col h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted-text); }
+.mic-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--border); font-size: 12px; }
+.mic-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.mic-dot.on { background: var(--success); box-shadow: 0 0 6px var(--success); }
+.mic-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mic-state { font-size: 11px; white-space: nowrap; color: var(--muted-text); }
+.mic-state.yes { color: var(--success); }
+.mic-state.no { color: var(--gold); }
+.booth-mine { border-top: 1px solid var(--border); }
+.helper-state { margin-top: 8px; font-size: 11px; color: var(--muted-text); }
+.helper-state.warn { color: var(--gold); }
+.booth .feed { max-height: 30vh; overflow: auto; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.feed-ln { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 8px; line-height: 1.45; }
+.feed-ln time { color: var(--muted-text); font: 11px 'Courier New', monospace; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.feed-ln .ev, .feed-ln.roll span, .feed-ln.skill span { color: var(--muted-text); font-style: italic; }
+.recap-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.recap-overview { font-size: 13px; line-height: 1.55; margin: 0 0 10px; }
+.recap-player { border-top: 1px solid var(--border); padding: 8px 0; }
+.recap-player h5 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 13px; color: var(--text); }
+.recap-player .sw { width: 10px; height: 10px; border-radius: 50%; border: 2px solid; }
+.recap-player ul { margin: 0 0 6px 18px; padding: 0; font-size: 13px; line-height: 1.5; }
+.recap .cite { color: var(--cyan); font: 11px 'Courier New', monospace; white-space: nowrap; }
+.award { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; border: 1px dashed var(--gold); border-radius: 6px; padding: 6px 8px; margin: 4px 0; font-size: 12px; }
+.award.granted { border-style: solid; border-color: var(--success); }
+.award.dismissed { opacity: .55; border-color: var(--border); }
+.award-body { flex: 1 1 220px; min-width: 0; }
+.award-body b { color: var(--gold); }
+.award-body small { display: block; color: var(--muted-text); font-size: 11px; margin-top: 2px; }
+.recap details { margin-top: 8px; font-size: 12px; }
+@media (max-width: 760px) { .booth-grid { grid-template-columns: minmax(0, 1fr); } .booth-wrap { max-height: none; } }

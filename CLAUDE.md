@@ -2644,6 +2644,27 @@ at-the-table view: tick beats, add improvised ones, **Give** planned rewards, lo
   --experimental-detect-module client/src/sessionScript.test.mjs`). ⚠️ **Not seen live** — no
   database in the container; the first real session is the test.
 
+## 🎙 SESSION TRANSCRIPTION (BUILT 2026-12-01, mockup approved — owner chose LOCAL Whisper)
+
+GM table → **🎙 Transcribe** opens the booth: Start (optionally attached to a Script-tab
+`GameSession`), Pause/Resume, End, a live feed, then **Write the play-by-play**.
+- **Each browser records only its own player's mic**, so speaker attribution is free. A
+  consent card asks every seated player; 🔒 **the server refuses clips from anyone who has not
+  said yes** (the banner is courtesy, the route is the lock). Mute discards the clip in progress.
+- **Audio is deleted the moment it is transcribed or fails.** Clips queue as
+  `TranscriptSegment` rows; the **local helper** (`tools/transcribe-helper/`, faster-whisper on
+  the GM's PC) polls `/api/transcription/worker/claim` with `X-Worker-Key` =
+  `TRANSCRIBE_WORKER_KEY` and posts text back. Outgoing requests only; stale claims requeue
+  after 5 min, 3 attempts then failed. ⚠️ Pin `av>=15,<17` — PyAV 19 breaks faster-whisper 1.2.1.
+- **Speech gate is pure** (`client/src/table/micGate.js`, 18 tests): cut on a 1.2 s pause,
+  28 s ceiling, silent clips thrown away. Clock skew is corrected server-side from `sentAt`.
+- **Recap** (`server/recap.js`): Claude via `ANTHROPIC_API_KEY`, numbered transcript, every
+  beat and suggested award **cites line numbers**. 🔒 **Grant only RECORDS the GM's verdict** —
+  give the item/mark/tag from the player panel or the Script tab. Fills an empty
+  `GameSession.recap`, never overwrites one.
+- Tests: `node server/test-transcription.js` (91). ⚠️ **Not seen live** — no DB, no mic, and
+  the Whisper weights could not be downloaded here (helper loop tested against a stub).
+
 ## 🔒 THE FREE MOVE IS FOUR SPACES (owner, 2026-09-23 — rulebook v1.15)
 
 *"a player can move 4 spaces in a turn."* §5.5: **1–4 spaces free** (was 1–3), longer moves
