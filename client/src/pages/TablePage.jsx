@@ -10,6 +10,7 @@ import DiceTray from '../table/DiceTray.jsx';
 import TableChat from '../table/TableChat.jsx';
 import useTablePoll from '../table/useTablePoll.js';
 import useTableSocket from '../table/useTableSocket.js';
+import RecordingBanner from '../table/RecordingBanner.jsx';
 import { moveCost } from '../table/hex.js';
 
 /**
@@ -50,13 +51,14 @@ export default function TablePage() {
   useEffect(() => { if (tableId) localStorage.setItem('tableId', tableId); }, [tableId]);
 
   const [chatKey, setChatKey] = useState(0);
+  const [recKey, setRecKey] = useState(0);   // bumps when the GM starts/pauses/ends transcription
   const [socketOn, setSocketOn] = useState(false);
   // the socket is the notifier; the poll is the fallback and slows down while it is up
   const { live, error, image, clock, refresh, patchLocal } = useTablePoll(tableId, auth?.token, socketOn ? 15000 : 2000);
   const loadTracker = () => auth && apiFetch('/api/tracker', {}, auth.token).then(d => { if (d && !d.error) setTracker(d); });
   const loadSheet = () => auth && apiFetch('/api/character', {}, auth.token).then(d => { if (d && d.state) setSheet(d.state); });
   const connected = useTableSocket(tableId, auth?.token, {
-    onTable: () => refresh(),
+    onTable: (e) => { refresh(); if (e?.event === 'transcription') setRecKey(k => k + 1); },
     onTracker: () => loadTracker(),
     onChat: () => setChatKey(k => k + 1),
   });
@@ -111,7 +113,11 @@ export default function TablePage() {
         <Link to="/" className="btn btn-muted btn-xs">Sheet</Link>
         {error && <span className="table-err">{error}</span>}
       </header>
-      <div className="table-rail"><TrackerBar tracker={tracker} /></div>
+      {/* one grid row: .tablepage is header / rail / body, so the banner rides with the rail */}
+      <div className="table-railwrap">
+        <RecordingBanner tableId={tableId} token={auth.token} refreshKey={recKey} />
+        <div className="table-rail"><TrackerBar tracker={tracker} /></div>
+      </div>
       <div className="table-body" data-pane={pane}>
         <nav className="table-panes" aria-label="Table panels">
           {[['body', 'Body'], ['skills', 'Skills'], ['dice', 'Dice'], ['chat', 'Chat']].map(([k, l]) => (

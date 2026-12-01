@@ -150,7 +150,7 @@ router.post('/tables/:tableId/clips', requireAuth, async (req, res) => {
     const s = await TranscriptSegment.create({
       recordingId: String(rec._id), tableId: String(table._id), sessionId: rec.sessionId || '',
       userId: String(req.userId), speaker: await speakerName(req.userId),
-      startedAt: T.clipStart(req.body.startedAt, rec.startedAt), durationMs: Math.round(Number(req.body.durationMs)),
+      startedAt: T.clipStart(req.body.startedAt, rec.startedAt, Date.now(), req.body.sentAt), durationMs: Math.round(Number(req.body.durationMs)),
       audio: req.body.audio, mime: T.baseMime(req.body.mime), status: 'queued',
     });
     res.status(202).json({ id: s._id, status: 'queued' });

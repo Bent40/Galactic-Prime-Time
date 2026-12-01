@@ -89,6 +89,7 @@ const eq = (label, got, want) => check(label, JSON.stringify(got) === JSON.strin
   const t0 = Date.parse('2026-12-01T20:00:00Z');
   eq('a future clock is clamped to now', T.clipStart('2030-01-01', t0, t0 + 5000).getTime(), t0 + 5000);
   eq('a clip before the recording is clamped to its start', T.clipStart('2020-01-01', t0, t0 + 5000).getTime(), t0);
+  eq('a skewed clock is cancelled by sentAt (an hour fast, clip 4 s old)', T.clipStart(t0 + 3600_000 + 1000, t0 - 60_000, t0 + 5000, t0 + 3600_000 + 5000).getTime(), t0 + 1000);
   eq('garbage time reads as now', T.clipStart('nope', t0, t0 + 9).getTime(), t0 + 9);
   check('worker key matches', T.workerKeyOk('abc', 'abc'));
   check('wrong worker key', !T.workerKeyOk('abd', 'abc'));

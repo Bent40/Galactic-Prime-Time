@@ -32,12 +32,15 @@ function clipProblem(c) {
 }
 
 /**
- * When the clip started. The browser says when; the server only trusts it within
- * reason — never in the future and never before the recording began — so one bad
- * clock cannot scramble the timeline.
+ * When the clip started, on the SERVER's clock. Each browser has its own clock, so
+ * the browser sends both when the clip started and when it sent it (`sentAt`); the
+ * difference is an age the server subtracts from its own now, which cancels any
+ * skew between players. Then it is clamped — never in the future, never before the
+ * recording began — so one bad clock cannot scramble the timeline.
  */
-function clipStart(claimed, recordingStartedAt, now = Date.now()) {
-  const t = new Date(claimed).getTime();
+function clipStart(claimed, recordingStartedAt, now = Date.now(), sentAt = null) {
+  const c = new Date(claimed).getTime(), sent = new Date(sentAt).getTime();
+  const t = Number.isFinite(c) && Number.isFinite(sent) && sent >= c ? now - (sent - c) : c;
   const floor = new Date(recordingStartedAt).getTime();
   if (!Number.isFinite(t)) return new Date(now);
   return new Date(Math.min(now, Math.max(floor, t)));

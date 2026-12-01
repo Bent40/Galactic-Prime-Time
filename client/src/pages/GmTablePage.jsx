@@ -10,6 +10,7 @@ import DiceTray from '../table/DiceTray.jsx';
 import TableChat from '../table/TableChat.jsx';
 import useTablePoll from '../table/useTablePoll.js';
 import useTableSocket from '../table/useTableSocket.js';
+import TranscriptionBooth from '../table/TranscriptionBooth.jsx';
 import { FX_TYPES, FX_STYLE } from '../table/FxLayer.jsx';
 import { moveCost, key, boardSize, centre } from '../table/hex.js';
 
@@ -43,13 +44,16 @@ export default function GmTablePage() {
   const [focusReq, setFocusReq] = useState(null);   // centre the board on a token picked from the list
   const [fitReq, setFitReq] = useState(0);           // "Fit all"
   const [chatKey, setChatKey] = useState(0);
+  const [recKey, setRecKey] = useState(0);          // bumps on transcription events
+  const [boothOpen, setBoothOpen] = useState(false); // the booth stays MOUNTED when closed, so the GM's own mic keeps recording
   const [socketOn, setSocketOn] = useState(false);
   const { live, error, image, clock, refresh, patchLocal } = useTablePoll(tableId, auth?.token, socketOn ? 15000 : 2000);
   const map = live?.map;
+  const gmUserId = useMemo(() => { try { return JSON.parse(atob((auth?.token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).userId || ''; } catch { return ''; } }, [auth?.token]);
   const loadTracker = () => auth && apiFetch('/api/tracker', {}, auth.token).then(d => { if (d && !d.error) setTracker(d); });
   const loadTable = () => auth && apiFetch(`/api/tables/${tableId}`, {}, auth.token).then(d => { if (d && !d.error) setTable(d); });
   const connected = useTableSocket(tableId, auth?.token, {
-    onTable: (e) => { refresh(); if (/map|cues|seats|table/.test(e.event)) loadTable(); },
+    onTable: (e) => { refresh(); if (/map|cues|seats|table/.test(e.event)) loadTable(); if (/transcri/.test(e.event)) setRecKey(k => k + 1); },
     onTracker: () => loadTracker(),
     onChat: () => setChatKey(k => k + 1),
   });
@@ -175,10 +179,16 @@ export default function GmTablePage() {
         <span className="spacer" />
         <SoundPlayer cue={live?.cue} sound={live?.sound} serverNow={clock.serverNow} syncedAt={clock.syncedAt} compact />
         <span className={`sync-dot${socketOn ? ' on' : ''}`} title={socketOn ? 'live (socket)' : 'polling every 2 s'} />
+        <button type="button" className={`btn btn-xs ${boothOpen ? 'btn-cyan' : 'btn-muted'}`} aria-expanded={boothOpen} onClick={() => setBoothOpen(o => !o)}>🎙 Transcribe</button>
         <Link to="/admin" className="btn btn-muted btn-xs">Admin</Link>
         {error && <span className="table-err">{error}</span>}
       </header>
-      <div className="table-rail"><TrackerBar tracker={tracker} /></div>
+      <div className="table-railwrap">
+        <div className="table-rail"><TrackerBar tracker={tracker} /></div>
+        {auth && <div className="booth-wrap" hidden={!boothOpen}>
+          <TranscriptionBooth tableId={tableId} token={auth.token} seats={live?.seats || []} players={players} gmUserId={gmUserId} refreshKey={recKey} showToast={showToast} />
+        </div>}
+      </div>
       <div className="table-body">
         <aside className="table-side left">
           <h3>Sound cues</h3>
