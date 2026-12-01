@@ -1,0 +1,4 @@
+# Local Whisper helper. Tested pairing: faster-whisper 1.2.1 with PyAV 16.1.0.
+# PyAV 19 removed an argument faster-whisper 1.2.1 still passes (audio decoding fails), so cap it.
+faster-whisper==1.2.1
+av>=15,<17

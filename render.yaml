@@ -20,5 +20,7 @@ services:
         sync: false          # set in the dashboard: long random hex (rotating it logs everyone out)
       - key: ADMIN_SECRET
         sync: false          # set in the dashboard: gates POST /api/auth/make-admin
+      - key: TRANSCRIBE_WORKER_KEY
+        sync: false          # set in the dashboard: long random string; the same value goes in the GM's local Whisper helper
       - key: LOG_LEVEL
         value: http

@@ -1,0 +1,4 @@
+# Only with an NVIDIA GPU: the CUDA 12 libraries CTranslate2 needs (cuBLAS + cuDNN 9).
+-r requirements.txt
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
