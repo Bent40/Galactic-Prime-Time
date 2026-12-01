@@ -2621,6 +2621,29 @@ approval): https://claude.ai/artifact/SB1CqERqWCGcayvbUANJWv
 - ✅ **Pre-existing test failure closed:** `test-skill-library.js` still asserted the
   `animalOnly` boolean that 2026-09-19 replaced with `raceLock`; now 17/17.
 
+## 📜 THE SCRIPT TAB — GM session planner (BUILT 2026-12-01, mockup approved)
+
+Admin panel → **Script**. Pick a table, then a session; a session is an ordered list of
+**beats** — `scene · encounter · reveal · reward · note`. **Prep** edits them (encounters pull
+enemies from the Enemy library with their part budget; rewards pull items and Marks/tags from
+the libraries, each with a recipient: a player · `each` · `party` · `tbd`). **Run** is the
+at-the-table view: tick beats, add improvised ones, **Give** planned rewards, log quick notes,
+**End session** with a recap that the next session's prep page shows.
+- **Model `GameSession`** (`server/models/GameSession.js`, collection `gamesessions`) · routes
+  **`/api/sessions`**, admin-only (`server/routes/sessions.js`) · normaliser
+  `server/utils/sessionScript.js` · client `admin/ScriptSection.jsx` + pure `sessionScript.js`.
+- 🔒 **The route RECORDS a give, it does not perform one.** Run calls the existing routes
+  (`/api/items/give`, `POST /admin/players/:id/achievements`, the tags PATCH for a Mark) and
+  records on success only, so the log never claims something the sheet lacks. **Lootbox and
+  "other" rewards are recorded, not performed** — build the box in Box Builder.
+- 🔒 **A prep save cannot erase run state:** `done` on beats and `given` on rewards are kept
+  from storage whatever the client sends; status/log/recap have their own verbs.
+- ⚙️ **The transcription thread attaches by `_id`** — its rows carry `sessionId` in their own
+  collection; `recap` is shared. Keep the model name and route prefix stable.
+- **57 route tests** (`node server/test-sessions.js`) + **27 pure** (`node
+  --experimental-detect-module client/src/sessionScript.test.mjs`). ⚠️ **Not seen live** — no
+  database in the container; the first real session is the test.
+
 ## 🔒 THE FREE MOVE IS FOUR SPACES (owner, 2026-09-23 — rulebook v1.15)
 
 *"a player can move 4 spaces in a turn."* §5.5: **1–4 spaces free** (was 1–3), longer moves
