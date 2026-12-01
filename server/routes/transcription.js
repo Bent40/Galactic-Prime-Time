@@ -23,6 +23,8 @@ const requireAdmin = require('../middleware/adminAuth');
 const logger = require('../logger');
 const { notify } = require('../realtime');
 const T = require('../transcription');
+const recap = require('../recap');
+const GameSession = require('../models/GameSession');
 
 const router = express.Router();
 
@@ -214,6 +216,61 @@ router.get('/recordings/:id/transcript', requireAdmin, async (req, res) => {
     segs.forEach(s => { counts[s.status] = (counts[s.status] || 0) + 1; });
     res.json({ recording: rec, counts, timeline: T.buildTimeline(segs, msgs) });
   } catch (err) { fail(res, 'transcript read', err); }
+});
+
+// Plain-text form of a recap, for the session record's own `recap` string.
+function recapText(r) {
+  const lines = [r.overview, ''];
+  for (const p of r.players) {
+    lines.push(p.name + ':');
+    p.beats.forEach(b => lines.push('  - ' + b.text));
+  }
+  return lines.join('\n').trim();
+}
+
+// POST /recordings/:id/recap — write the play-by-play with Claude. Re-running replaces it.
+// The linked session's own recap is filled only when it is EMPTY: the GM's words win.
+router.post('/recordings/:id/recap', requireAdmin, async (req, res) => {
+  try {
+    const rec = await Recording.findById(req.params.id);
+    if (!rec) return res.status(404).json({ error: 'Recording not found' });
+    const waiting = await TranscriptSegment.countDocuments({ recordingId: String(rec._id), status: { $in: ['queued', 'working'] } });
+    if (waiting && !req.body?.force) return res.status(409).json({ error: `${waiting} clip(s) are still waiting for your PC's helper. Summarise anyway?`, waiting });
+    const segs = await TranscriptSegment.find({ recordingId: String(rec._id) }).select('-audio').sort({ startedAt: 1 }).lean();
+    const msgs = await Message.find({ tableId: String(rec.tableId), createdAt: { $gte: rec.startedAt, $lte: rec.endedAt || new Date() } }).sort({ createdAt: 1 }).lean();
+    const roster = {};
+    segs.forEach(s => { roster[s.speaker] = s.userId; });
+    let out;
+    try { out = await recap.writeRecap({ timeline: T.buildTimeline(segs, msgs), startedAt: rec.startedAt, roster }); }
+    catch (e) { if (e.status) return res.status(e.status).json({ error: e.message }); throw e; }
+    rec.recap = out;
+    rec.markModified && rec.markModified('recap');
+    await rec.save();
+    let sessionUpdated = false;
+    if (rec.sessionId) {
+      const gs = await GameSession.findById(rec.sessionId);
+      if (gs && !String(gs.recap || '').trim()) { gs.recap = recapText(out); await gs.save(); sessionUpdated = true; }
+    }
+    logger.info(`RECAP recording=${rec._id} players=${out.players.length} model=${out.model}`);
+    res.json({ recap: out, sessionUpdated });
+  } catch (err) { fail(res, 'recap', err); }
+});
+
+// PATCH /recordings/:id/awards/:idx { state: 'granted'|'dismissed'|'pending' } — the GM's verdict.
+router.patch('/recordings/:id/awards/:idx', requireAdmin, async (req, res) => {
+  try {
+    const state = req.body?.state;
+    if (!['granted', 'dismissed', 'pending'].includes(state)) return res.status(400).json({ error: 'state must be granted, dismissed or pending' });
+    const rec = await Recording.findById(req.params.id);
+    if (!rec?.recap) return res.status(404).json({ error: 'No recap on this recording' });
+    const idx = Number(req.params.idx);
+    const award = rec.recap.players.flatMap(p => p.awards).find(a => a.idx === idx);
+    if (!award) return res.status(404).json({ error: 'Award not found' });
+    award.state = state;
+    rec.markModified && rec.markModified('recap');
+    await rec.save();
+    res.json({ award });
+  } catch (err) { fail(res, 'award state', err); }
 });
 
 module.exports = router;

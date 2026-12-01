@@ -58,17 +58,19 @@ const FakeSegment = makeModel(() => ({ status: 'queued', attempts: 0, text: '', 
 const FakeMessage = makeModel();
 const FakeUser = { findById: () => ({ lean: async () => ({ username: 'filipe_user' }) }) };
 const FakeCharacter = { findOne: (c) => ({ lean: async () => (c.userId === 'p1' ? { state: { identity: { name: 'Sasha' } } } : null) }) };
+const FakeGameSession = makeModel(() => ({ recap: '' }));
 const NOTES = [];
 let CURRENT = { userId: 'gm', isAdmin: true };
 for (const [mod, exp] of [
   ['./models/Table', FakeTable], ['./models/Recording', FakeRecording], ['./models/TranscriptSegment', FakeSegment],
-  ['./models/Message', FakeMessage], ['./models/User', FakeUser], ['./models/Character', FakeCharacter],
+  ['./models/Message', FakeMessage], ['./models/GameSession', FakeGameSession], ['./models/User', FakeUser], ['./models/Character', FakeCharacter],
   ['./realtime', { notify: (t, e, p) => NOTES.push({ t, e, ...p }) }],
   ['./middleware/auth', (req, res, next) => { req.userId = CURRENT.userId; req.isAdmin = CURRENT.isAdmin; next(); }],
   ['./middleware/adminAuth', (req, res, next) => { if (!CURRENT.isAdmin) return res.status(403).json({ error: 'Admin access required' }); req.userId = CURRENT.userId; next(); }],
 ]) { const p = require.resolve(mod); require.cache[p] = { id: p, filename: p, loaded: true, exports: exp }; }
 
 const T = require('./transcription');
+const R = require('./recap');
 const router = require('./routes/transcription');
 
 let pass = 0, failN = 0;
@@ -209,6 +211,52 @@ const eq = (label, got, want) => check(label, JSON.stringify(got) === JSON.strin
   eq('an ended recording cannot be revived', (await call('PATCH', `/recordings/${rid}`, { status: 'live' })).status, 409);
   eq('after the end a new one may start', (await call('POST', `/tables/${tid}/start`)).status, 201);
   eq('list shows both', (await call('GET', `/tables/${tid}/recordings`)).body.recordings.length, 2);
+
+  // ── the recap ───────────────────────────────────────────────────────────────
+  const tl2 = [{ at: '2026-12-01T20:00:00Z', kind: 'speech', who: 'Sasha', text: 'I  jump' }, { at: '2026-12-01T20:01:05Z', kind: 'roll', who: 'Sasha', text: 'd6: 5' }];
+  eq('transcript is numbered with times since the start', R.renderTranscript(tl2, '2026-12-01T20:00:00Z'), '#1 0:00:00 Sasha: I jump\n#2 0:01:05 Sasha [roll]: d6: 5');
+  const norm = R.normaliseRecap({ overview: 'They fought.', players: [
+    { name: 'Sasha', beats: [{ text: 'Jumped', lines: [1, 1, 99, 0, 'x'] }], awards: [{ kind: 'achievement', text: 'Leap', why: 'big jump', lines: [2] }, { kind: 'bogus', text: 'X', why: '', lines: [] }] },
+    { name: '', beats: [{ text: 'ghost', lines: [1] }], awards: [] },
+    { name: 'Mario', beats: [], awards: [] }] }, tl2, '2026-12-01T20:00:00Z', { Sasha: 'p1' });
+  eq('only real line numbers survive, deduplicated', norm.players[0].beats[0].cites.map(c => c.line), [1]);
+  eq('a cite carries its time', norm.players[0].awards[0].cites[0].t, '0:01:05');
+  eq('unknown award kind becomes other', norm.players[0].awards[1].kind, 'other');
+  eq('awards are indexed and pending', norm.players[0].awards.map(a => [a.idx, a.state]), [[0, 'pending'], [1, 'pending']]);
+  eq('nameless and empty players dropped; roster links the user', norm.players.map(p => [p.name, p.userId]), [['Sasha', 'p1']]);
+
+  // routes, with the model call stubbed so no money is spent
+  CURRENT = { userId: 'gm', isAdmin: true };
+  const r2 = (await call('GET', `/tables/${tid}/recordings`)).body.recordings.find(r => r.status !== 'ended');
+  eq('recap with no speech refused', (await call('POST', `/recordings/${r2._id}/recap`)).status, 409);
+  let seen = null;
+  R.setCaller(async (req) => { seen = req; return { model: 'stub', json: { overview: 'Island hopping.', players: [{ name: 'Sasha', beats: [{ text: 'Jumped islands', lines: [1] }], awards: [{ kind: 'achievement', text: 'Frog Legs', why: 'cleared three islands', lines: [1, 2] }] }] } }; });
+  const gs = await FakeGameSession.create({ title: 'S14' });
+  await call('PATCH', `/recordings/${rid}`, { sessionId: gs._id }).catch(() => {});
+  FakeRecording._rows.get(rid).sessionId = gs._id;   // the ended recording keeps its link
+  const rc = await call('POST', `/recordings/${rid}/recap`);
+  eq('recap written', rc.status, 200);
+  check('the model saw the numbered transcript and the schema', /#1 /.test(seen.user) && seen.schema.required.includes('players'));
+  eq('recap stored on the recording', FakeRecording._rows.get(rid).recap.players[0].awards[0].text, 'Frog Legs');
+  check('an empty session recap is filled', rc.body.sessionUpdated && /Jumped islands/.test(FakeGameSession._rows.get(gs._id).recap));
+  FakeGameSession._rows.get(gs._id).recap = 'My own words';
+  eq('a GM-written session recap is never overwritten', [(await call('POST', `/recordings/${rid}/recap`)).body.sessionUpdated, FakeGameSession._rows.get(gs._id).recap], [false, 'My own words']);
+  eq('grant an award', (await call('PATCH', `/recordings/${rid}/awards/0`, { state: 'granted' })).body.award.state, 'granted');
+  eq('state persisted', FakeRecording._rows.get(rid).recap.players[0].awards[0].state, 'granted');
+  eq('bad state refused', (await call('PATCH', `/recordings/${rid}/awards/0`, { state: 'yeet' })).status, 400);
+  eq('unknown award 404', (await call('PATCH', `/recordings/${rid}/awards/9`, { state: 'granted' })).status, 404);
+  // a clip still waiting blocks the recap unless forced
+  await FakeSegment.create({ recordingId: rid, tableId: tid, userId: 'p1', speaker: 'Sasha', startedAt: new Date().toISOString(), status: 'queued', audio: 'AA' });
+  const blocked = await call('POST', `/recordings/${rid}/recap`);
+  eq('waiting clips block the recap', [blocked.status, blocked.body.waiting], [409, 1]);
+  eq('…unless forced', (await call('POST', `/recordings/${rid}/recap`, { force: true })).status, 200);
+  R.setCaller(async () => { const e = new Error('ANTHROPIC_API_KEY is not set'); e.status = 503; throw e; });
+  check('a missing API key reads as 503 with the cause', await call('POST', `/recordings/${rid}/recap`, { force: true }).then(r => r.status === 503 && /ANTHROPIC/.test(r.body.error)));
+  CURRENT = { userId: 'p1', isAdmin: false };
+  eq('a player cannot write the recap', (await call('POST', `/recordings/${rid}/recap`)).status, 403);
+  R.setCaller(null);
+  delete process.env.ANTHROPIC_API_KEY;
+  await (async () => { try { await R.writeRecap({ timeline: tl2, startedAt: tl2[0].at, roster: {} }); check('no key throws', false); } catch (e) { eq('the real caller refuses without a key, before any network call', e.status, 503); } })();
 
   delete process.env.TRANSCRIBE_WORKER_KEY;
   check('server without a key says so', /TRANSCRIBE_WORKER_KEY/.test((await call('GET', '/worker/ping', null, W)).body.error));

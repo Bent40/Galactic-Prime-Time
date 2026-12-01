@@ -34,6 +34,9 @@ const recordingSchema = new mongoose.Schema({
   vocab:     { type: String, default: '', maxlength: 1000 },
   consents:  { type: [consentSchema], default: [] },
   startedBy: { type: String, default: '' },
+  // The after-session play-by-play (recap.js): { overview, players[{name,userId,beats,awards}], model, generatedAt }.
+  // An award is a SUGGESTION with state pending|granted|dismissed — nothing is granted by the server.
+  recap:     { type: mongoose.Schema.Types.Mixed, default: null },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Recording', recordingSchema);
