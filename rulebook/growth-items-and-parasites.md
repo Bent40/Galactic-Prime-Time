@@ -163,7 +163,14 @@ the reading is high (it is hungry), and why **the name can honestly hint the gau
   they do. This is becoming a situation."* ⭐ That is the parasite describing itself — the
   tag was written for an NPC's attachment to **you**, turned inward.
 
-### 🔒 ALL FIVE ARE SEEDS
+### ~~🔒 ALL FIVE ARE SEEDS~~ — ⛔ WITHDRAWN 2026-09-22
+
+> 🔒 **Owner, 2026-09-22:** *"No need for the parasite to deal damage all around it. It's
+> planted, and it'll awaken to stimuli, depending on what the players do to it… Bloody
+> Artillery is UNRELATED to the feeling parasites."* **The five are TENANTS, not seeds:**
+> no eruption, no radius, no harvest. The gauge is still the entire difference. The text
+> below is kept struck for the record; only its last paragraph (*the floor decides*) stands.
+
 
 Identical mechanism, identical Bleed eruption, identical radius curve (G-1). **The gauge
 is the entire difference**, which is what makes the choice about the roleplay tool and
@@ -174,7 +181,14 @@ an Animal's racial spike: a sea lion's Swim is enormous in water and nothing in 
 Sincerity is gold on F1 and starving on the Hard route; Gravemoss is the reverse.
 **The party cannot know which floor they will draw.** That is the bet.
 
-### 🔒 THE ALLOCATION — the system prompts, the party chooses, no duplicates
+### ~~🔒 THE ALLOCATION — the system prompts, the party chooses, no duplicates~~ — ⛔ WITHDRAWN 2026-09-22
+
+> 🔒 **Owner, 2026-09-22:** *"One of my players tried to fear it, so I made it into the
+> moss. I'll see what the others do and distribute it that way."* **Allocation is EMERGENT:
+> the parasite a contestant gets is decided by how they TREAT it.** No overlay, no menu.
+> Filipe feared his and it became Gravemoss (black moss). The proposed treatment → gauge
+> table lives in `session-incinedile-maze.md` S-5, unruled. Struck text kept below.
+
 
 Five sealed specimens arrive. The **Corporation's overlay** prompts the party to allocate
 them — **one each, and no two contestants may hold the same one.**
@@ -310,8 +324,8 @@ and the players should have to work out which.
 
 | # | Item |
 |---|---|
-| **1** | 🟡 **The HARVEST is mine, not ruled** — at Bough, cut the seed out for one band-current material. It is the hidden payoff (everyone will read these as a small free attack), but nothing obliges it. |
-| **2** | **Friendly fire on the eruption** — written as hitting allies, with a one-Moment swell as the warning. Confirm. |
-| **3** | ⚖ **`Ringworm` vs `Yearworm`** — Ringworm is the better joke and lands on a beat; Yearworm is unmissable. Mine: keep Ringworm. |
+| ~~**1**~~ | ⛔ **RULED OUT 2026-09-22 — no harvest** (*"the parasites already latched onto everyone who were in the hatchery"* — a tenant, not loot to cash in). ~~🟡 **The HARVEST is mine, not ruled** — at Bough, cut the seed out for one band-current material. It is the hidden payoff (everyone will read these as a small free attack), but nothing obliges it.~~ |
+| ~~**2**~~ | ✅ **RULED 2026-09-22 — friendly fire IN, on Bloody Artillery only** (*"just a matter of it actually being artillery"* — it arcs and bombards). The parasites have no eruption at all. ~~Friendly fire on the eruption — confirm.~~ |
+| ~~**3**~~ | ✅ **RULED 2026-09-22 — `Ringworm` keeps its name.** ~~⚖ **`Ringworm` vs `Yearworm`** — Ringworm is the better joke and lands on a beat; Yearworm is unmissable. Mine: keep Ringworm.~~ |
 | ~~**4**~~ | ✅ **STRUCK 2026-09-22 — the bought half was ALREADY AUTHORED, and already correct.** All four store growth items — **`Mycelium Core`** (batch a) · **`Friendship Bracelet`** · **`Stray's Whistle`** · **`Prop Crown`** (batch c, C-4) — are `tier: 'Crude'`, which §19.3 prices at **1 UT**, *under* the Basic 3. ⭐ **So the constraint this row set was met before the row was written: price is not the tell.** 🔴 **But the SHELF was** — Odds & Ends held four items and all four were Growth. Closed the same day (2026-09-19) by **twelve curios** (`server/seeds/items-curios.js`, Misc now 16 lines / 25% Growth, with a gate in `shop-shelf.js` that exits 1 if Growth is ever the majority again) and by the owner's display ruling: **`Growth` is NEVER shown to a player** — `HIDDEN_SUBTYPES` + `publicSubtype()` in `constants.js` render it as its plain category, and one live leak in `character/LootBoxes.jsx` was fixed. ⚠️ **Still open and NOT struck:** §19.3 closes the store when the Lounge unlocks, so **the fantasy-item coupons still retire undistributed.** ~~The bought half — the store's growth stock, priced at or under Basic (3 UT) so price is not the tell — is not yet authored.~~ |
 | ~~5~~ | ✅ **CLOSED 2026-09-22 — the fantasy item coupons were DISTRIBUTED** (owner). ~~(Basic weapon + one Lesser modifier each) are still undistributed, and they retire with the store.~~ |

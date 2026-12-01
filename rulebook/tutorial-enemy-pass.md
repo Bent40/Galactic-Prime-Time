@@ -301,9 +301,11 @@ suit and the doll** — thrown out for being weak, he answered by **making more 
 and the party inherits his children. That is what makes them his §17.6 carve rather than
 an invention.
 
-**Five sealed specimens · one each · no two contestants hold the same one.** The
-Corporation's overlay prompts the party to allocate them, because *five contestants
-arguing about who gets the lie-detector is a scene*. 🔴 **On a party of four the fifth
+**Five sealed specimens · one each.** ~~The Corporation's overlay prompts the party to
+allocate them, because *five contestants arguing about who gets the lie-detector is a
+scene*.~~ ⛔ **Withdrawn 2026-09-22 — allocation is emergent: what a contestant does to
+theirs decides which it becomes** (Filipe feared his → Gravemoss). See
+`growth-items-and-parasites.md` G-2 and `session-incinedile-maze.md` S-5. 🔴 **On a party of four the fifth
 stays in the bag, sealed and alive** — a scene of its own, and a slot waiting.
 
 | | gauges | the card says |
@@ -315,7 +317,7 @@ stays in the bag, sealed and alive** — a scene of its own, and a slot waiting.
 | 🍂 **Gravemoss** | DEATH | *A wet grey mat that smells like turned earth. It is the only one of the five that is quiet.* |
 
 ⚠️ **PUBLIC READS ONLY** — the card shows only what anyone could see by looking at the
-jar. The gauges, the stages and the eruption are GM material: **`growth-items-and-parasites.md`
+jar. The gauges and their stages are GM material (⛔ no eruption — tenants, not seeds, 2026-09-22): **`growth-items-and-parasites.md`
 G-2/G-3**. Data: `server/seeds/items-parasites.js`.
 
 ⭐ **Gravemoss goes quiet in the hatchery** — nothing has died there yet — which is the
