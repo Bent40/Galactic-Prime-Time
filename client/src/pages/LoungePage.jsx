@@ -117,7 +117,7 @@ export default function LoungePage() {
           <div className="lounge-map">
             <div className="lounge-island">
               {islandOk
-                ? <img className="lounge-island-img" src="/lounge/island.png" alt="" onError={() => setIslandOk(false)} />
+                ? <img className="lounge-island-img" src="/lounge/island.jpg" alt="" onError={() => setIslandOk(false)} />
                 : <IslandFallback />}
               {!data.open && !isGm && <div className="lounge-closed">The Lounge opens when the tutorial is cleared.</div>}
               {LOUNGE_MODULES.map(m => (
@@ -221,7 +221,7 @@ function GmControls({ data, sel, level, busy, onSet }) {
   );
 }
 
-// Shown until the painted island is in client/public/lounge/island.png.
+// Shown until the painted island is in client/public/lounge/island.jpg.
 function IslandFallback() {
   return (
     <svg className="lounge-island-img" viewBox="0 0 1536 1024" aria-hidden="true">

@@ -2644,7 +2644,7 @@ three levels; **Build** raises it one level and every open screen sees it **beam
 - **Catalog lives twice** — `server/lounge.js` (ids, prices, auto, levels) and
   `client/src/lounge/catalog.js` (+ text and plot x/y in % of the island). **202 tests**
   (`node server/test-lounge.js`) fail if they disagree. L1 = unlock price, L2 = 5, L3 = 15.
-- **Art:** `client/public/lounge/island.png` + `<moduleId>.png`, generated with Anima on
+- **Art:** `client/public/lounge/island.jpg` + `<moduleId>.png`, generated with Anima on
   Ben's PC (`tools/lounge/`); the page falls back to cards and a drawn island without them.
 
 ## 📜 THE SCRIPT TAB — GM session planner (BUILT 2026-12-01, mockup approved)
