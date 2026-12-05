@@ -1,5 +1,6 @@
 // node --experimental-detect-module client/src/table/table.test.mjs
 import { centre, hexDistance, nearestCell, moveCost, cellsWithin, boardSize, gridPath, key, FREE_MOVE } from './hex.js';
+import { admitPings, brushFog, BRUSH_SIZES } from './pings.js';
 import { parseTimecode, formatTimecode, parseYouTubeRef, segmentLength, expectedPosition, elapsedSince, shouldSeek, tick } from './soundEngine.js';
 
 let pass = 0, fail = 0;
@@ -73,6 +74,24 @@ eq('tick: reached the end of a one-shot → stop', tick(ONCE, { playing: true },
 eq('tick: late joiner seeks into the loop', tick(B, { playing: true }, 0, 80), { action: 'seek', to: 42 });
 eq('tick: drift inside tolerance is left alone', tick(B, { playing: true }, 41, 80), { action: 'none' });
 eq('tick: one-shot whose time has passed → stop', tick(ONCE, { playing: true }, 50, 200), { action: 'stop' });
+
+// ── shared pings + the fog brush (owner ask 2026-12-05) ──────────────────────
+{
+  const seen = new Map();
+  const a = admitPings(seen, [{ pingId: 'p1', col: 4, row: 5, by: 'Sasha' }], 1000);
+  eq('a new ping is admitted', a.map(p => [p.id, p.col, p.row, p.by, p.gm]), [['p1', 4, 5, 'Sasha', false]]);
+  eq('the same ping off the poll is not drawn twice', admitPings(seen, [{ pingId: 'p1', col: 4, row: 5 }], 2000).length, 0);
+  eq('socket + poll + own click collapse to one', admitPings(seen, [{ pingId: 'p2', col: 1, row: 1, gm: true }, { pingId: 'p2', col: 1, row: 1 }], 2500).map(p => p.gm), [true]);
+  eq('a ping with no cell is dropped', admitPings(seen, [{ pingId: 'p3', col: 'x', row: 1 }, null, { col: 1, row: 1 }], 3000).length, 0);
+  admitPings(seen, [], 60_000); eq('seen ids are forgotten after a while', seen.size, 0);
+
+  eq('reveal adds cells', brushFog(['1,1'], ['1,1', '2,2']).revealed, ['1,1', '2,2']);
+  eq('hide removes cells', brushFog(['1,1', '2,2', '3,3'], ['2,2', '9,9'], 'hide').revealed, ['1,1', '3,3']);
+  eq('hide over fog changes nothing', brushFog(['1,1'], ['5,5'], 'hide').changed, false);
+  eq('reveal over revealed changes nothing', brushFog(['1,1'], ['1,1']).changed, false);
+  eq('brush size 0 paints one hex', cellsWithin({ col: 5, row: 5 }, BRUSH_SIZES[0], G).length, 1);
+  eq('brush r1 paints seven', cellsWithin({ col: 5, row: 4 }, 1, G).length, 7);
+}
 
 console.log(`\ntable: ${pass} passed · ${fail} failed`);
 process.exit(fail ? 1 : 0);
