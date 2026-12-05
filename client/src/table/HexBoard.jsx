@@ -8,7 +8,7 @@ import FxLayer from './FxLayer.jsx';
  * hidden tokens) and what may be dragged (the GM: anything; a player: their own token).
  *
  * Tools: move (drag a token / drag empty space to pan) · measure (drag: distance and
- * §5.5 cost) · fog (GM: click/drag to reveal r=2) · ping · fx (GM: pick a target hex).
+ * §5.5 cost) · fog (GM: click/drag to reveal or hide, radius `fogRadius`) · ping · fx (GM: pick a target hex).
  * Wheel zooms around the cursor. Everything is in image pixels via the viewBox.
  */
 const SIZE_SCALE = { Small: 0.72, Medium: 0.9, Large: 1.15, Huge: 1.5 };
@@ -20,7 +20,7 @@ const TIER_GLYPH = { mob: '●', elite: '◆', boss: '☠', legendary: '★' };
 
 export default function HexBoard({
   map, image, role = 'player', myUserId = null, selectedId = null, tool = 'move',
-  onSelect, onMoveToken, onFogPaint, onPing, onFxTarget, onMeasure, fx = [], pings = [], live = true,
+  onSelect, onMoveToken, onFogPaint, onPing, onFxTarget, onMeasure, fx = [], pings = [], live = true, fogRadius = 2,
   focusRequest = null, fitRequest = 0, onPickStatus,
 }) {
   const svgRef = useRef(null);
@@ -85,7 +85,7 @@ export default function HexBoard({
       setPan({ sx: e.clientX, sy: e.clientY, vb }); svgRef.current.setPointerCapture(e.pointerId); return;
     }
     if (tool === 'measure') { setMeasure({ a: cell, b: cell }); svgRef.current.setPointerCapture(e.pointerId); return; }
-    if (tool === 'fog' && role === 'gm') { onFogPaint?.(cellsWithin(cell, 2, grid).map(key)); setPan({ fog: true }); svgRef.current.setPointerCapture(e.pointerId); return; }
+    if (tool === 'fog' && role === 'gm') { onFogPaint?.(cellsWithin(cell, fogRadius, grid).map(key)); setPan({ fog: true }); svgRef.current.setPointerCapture(e.pointerId); return; }
     if (tool === 'ping') { onPing?.(cell); return; }
     if (tool === 'fx') { onFxTarget?.(cell, tok); return; }
   }
@@ -93,7 +93,7 @@ export default function HexBoard({
     const p = toBoard(e); const cell = nearestCell(p.x, p.y, grid);
     setHover(cell);
     if (drag) { if (cell.col !== drag.at.col || cell.row !== drag.at.row) setDrag(d => ({ ...d, at: cell })); return; }
-    if (pan?.fog) { onFogPaint?.(cellsWithin(cell, 2, grid).map(key)); return; }
+    if (pan?.fog) { onFogPaint?.(cellsWithin(cell, fogRadius, grid).map(key)); return; }
     if (pan) {
       const svg = svgRef.current; const rect = svg.getBoundingClientRect();
       const kx = pan.vb.w / rect.width, ky = pan.vb.h / rect.height;
@@ -156,7 +156,7 @@ export default function HexBoard({
       {image ? <image href={image} x={0} y={0} width={size.width} height={size.height} preserveAspectRatio="none" /> : <rect width={size.width} height={size.height} fill="#0b0f20" />}
       <path className="hex-grid" d={gridD} />
       {hover && (tool === 'fog' || tool === 'fx' || tool === 'ping') && (
-        <path className="hex-hover" d={tool === 'fog' ? cellsWithin(hover, 2, grid).map(c => { const p = centre(c.col, c.row, grid); return hexPath(p.x, p.y, grid.size); }).join('') : (() => { const p = centre(hover.col, hover.row, grid); return hexPath(p.x, p.y, grid.size); })()} />
+        <path className="hex-hover" d={tool === 'fog' ? cellsWithin(hover, fogRadius, grid).map(c => { const p = centre(c.col, c.row, grid); return hexPath(p.x, p.y, grid.size); }).join('') : (() => { const p = centre(hover.col, hover.row, grid); return hexPath(p.x, p.y, grid.size); })()} />
       )}
       {fogD && <path className="hex-fog" d={fogD} />}
       {pickShade && <g pointerEvents="none"><path className="pick-free" d={pickShade.free} /><path className="pick-paid" d={pickShade.paid} />
@@ -191,7 +191,7 @@ export default function HexBoard({
         <g pointerEvents="none"><line className="measure" x1={a.x} y1={a.y} x2={b.x} y2={b.y} /><text className="measure-lbl" x={b.x + 14} y={b.y - 14}>{d} · {dragCost.label}</text></g>); })()}
       {measure && measureD > 0 && (() => { const a = centre(measure.a.col, measure.a.row, grid), b = centre(measure.b.col, measure.b.row, grid); const c = moveCost(measureD); return (
         <g pointerEvents="none"><line className="measure" x1={a.x} y1={a.y} x2={b.x} y2={b.y} /><text className="measure-lbl" x={(a.x + b.x) / 2 + 10} y={(a.y + b.y) / 2 - 10}>{measureD} spaces · {c.label}</text></g>); })()}
-      {pings.map(pg => { const p = centre(pg.col, pg.row, grid); return <circle key={pg.id} className="ping" cx={p.x} cy={p.y} r={4} />; })}
+      {pings.map(pg => { const p = centre(pg.col, pg.row, grid); return <g key={pg.id} pointerEvents="none"><circle className={`ping${pg.gm ? ' ping-gm' : ''}`} cx={p.x} cy={p.y} r={4} />{pg.by && <text className="ping-lbl" x={p.x + grid.size * 0.7} y={p.y - grid.size * 0.7}>{pg.by}</text>}</g>; })}
       <FxLayer fx={fx} grid={grid} />
     </svg>
   );

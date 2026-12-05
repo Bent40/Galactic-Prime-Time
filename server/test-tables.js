@@ -221,6 +221,20 @@ const eq = (label, got, want) => check(label, JSON.stringify(got) === JSON.strin
   eq('liveFx drops effects older than the window', router.liveFx([{ at: new Date(Date.now() - 30000), type: 'Burn' }]).length, 0);
   asGM();
 
+  // ── 8f2. shared pings (owner ask 2026-12-05: everyone sees a ping) ─────────
+  asPlayer('sasha');
+  r = await call('POST', `/${T}/ping`, { col: 4, row: 5, by: 'Sasha' }); eq('seated player pings → 201', r.status, 201); eq('ping keeps its cell', [r.body.col, r.body.row], [4, 5]); eq('a player ping is not a GM ping', r.body.gm, false);
+  r = await call('POST', `/${T}/ping`, { col: 'x' }); eq('ping without a cell → 400', r.status, 400);
+  asGM();
+  r = await call('GET', `/${T}/live`); eq('the GM sees the player ping on the poll', r.body.pings.map(p => [p.col, p.row, p.by]), [[4, 5, 'Sasha']]);
+  r = await call('POST', `/${T}/ping`, { col: 9, row: 2 }); eq('GM ping is marked', r.body.gm, true);
+  asPlayer('sasha');
+  r = await call('GET', `/${T}/live`); eq('the player sees the GM ping too', r.body.pings.length, 2);
+  asPlayer('filipe');
+  r = await call('POST', `/${T}/ping`, { col: 1, row: 1 }); eq('unseated player cannot ping → 403', r.status, 403);
+  asGM();
+  eq('pings expire after the window', router.livePings(T, Date.now() + router.PING_WINDOW_MS + 1).length, 0);
+
   // ── 8g. a skill fires its damage-type effect (owner ask) ───────────────────
   asPlayer('sasha');
   r = await call('POST', `/${T}/use-skill`, { skillId: 's1', targetTokenId: TOK_K }); eq('a player cannot target a HIDDEN token (its name would leak to chat) → 404', r.status, 404);

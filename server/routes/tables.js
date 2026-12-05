@@ -182,6 +182,34 @@ router.patch('/:id/tokens/:tokenId/move', requireAuth, async (req, res) => {
   } catch (err) { fail(res, 'PATCH move', err); }
 });
 
+// ── pings ───────────────────────────────────────────────────────────────────
+// A ping is a pointer, not state: it lives a few seconds in memory and never touches
+// the database. It rides the poll (so a client with no socket still sees it) and the
+// socket notification carries the cell itself, so a connected client draws it at once.
+const PING_WINDOW_MS = 4_000;
+const PINGS = new Map();   // tableId → [{ pingId, col, row, by, gm, at }]
+function livePings(tableId, now = Date.now()) {
+  const list = (PINGS.get(String(tableId)) || []).filter(p => now - p.at < PING_WINDOW_MS);
+  if (list.length) PINGS.set(String(tableId), list); else PINGS.delete(String(tableId));
+  return list;
+}
+
+// POST /api/tables/:id/ping { col, row, by? } — anyone seated (or the GM) points at a hex
+router.post('/:id/ping', requireAuth, async (req, res) => {
+  try {
+    const table = await loadTable(req, res); if (!table) return;
+    if (!req.isAdmin && !seated(table, req.userId)) return res.status(403).json({ error: 'You are not seated at this table' });
+    const b = req.body || {};
+    const c = Number(b.col), r = Number(b.row);
+    if (!Number.isFinite(c) || !Number.isFinite(r)) return res.status(400).json({ error: 'col and row required' });
+    const ping = { pingId: uid(), col: Math.max(0, Math.round(c)), row: Math.max(0, Math.round(r)),
+                   by: String(b.by || '').slice(0, 40), gm: !!req.isAdmin, at: Date.now() };
+    const list = livePings(table._id); list.push(ping); PINGS.set(String(table._id), list.slice(-20));
+    notify(table._id, 'ping', { ping });
+    res.status(201).json(ping);
+  } catch (err) { fail(res, 'POST ping', err); }
+});
+
 // GET /api/tables/:id/live — THE POLL. Seated players and the GM both call this every
 // couple of seconds; it never carries the map image (fetch that once, below). Players
 // get the player projection + only the cue that is playing; the GM gets everything.
@@ -195,7 +223,7 @@ router.get('/:id/live', requireAuth, async (req, res) => {
     const out = {
       _id: table._id, name: table.name, description: table.description, status: table.status,
       seats: table.seats.map(s => s.userId), activeMapId: table.activeMapId,
-      sound: table.sound, cue, fx: liveFx(table.fx, now), serverNow: now,
+      sound: table.sound, cue, fx: liveFx(table.fx, now), pings: livePings(table._id, now), serverNow: now,
       map: req.isAdmin ? gmView(live) : (() => { const v = playerView(live); if (v) delete v.image; return v; })(),
     };
     if (req.isAdmin) out.cues = table.cues;
@@ -583,4 +611,6 @@ module.exports.MAX_IMAGE_CHARS = MAX_IMAGE_CHARS;
 module.exports.normCue = normCue;
 module.exports.cueProblem = cueProblem;
 module.exports.liveFx = liveFx;
+module.exports.livePings = livePings;
+module.exports.PING_WINDOW_MS = PING_WINDOW_MS;
 module.exports.FX_TYPES = FX_TYPES;

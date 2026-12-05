@@ -68,6 +68,7 @@ app.use('/api/enemies', enemiesRoutes);
 app.use('/api/affixes', affixesRoutes);
 app.use('/api/tags', tagsRoutes);
 app.use('/api/boxes', boxesRoutes);
+app.use('/api/lounge', require('./routes/lounge'));
 app.use('/api/tables', tablesRoutes);
 app.use('/api/transcription', transcriptionRoutes);
 app.use('/api/sessions', sessionsRoutes);

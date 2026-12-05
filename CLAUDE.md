@@ -2607,6 +2607,13 @@ approval): https://claude.ai/artifact/SB1CqERqWCGcayvbUANJWv
   library pass; a wrong read is one checkbox away. Player flow: **Skills panel → click one → click
   a target** (`TablePage`); GM: fx tool → ability name → target (`GmTablePage`). Tests:
   `node server/test-skill-fx.js` (19) + section 8g of `test-tables.js` (122).
+- ✅ **SHARED PINGS + THE HIDE BRUSH (owner ask, 2026-12-05).** A ping used to draw only on the
+  clicker's own screen. Now `POST /api/tables/:id/ping` (seated players + GM) keeps it **in memory
+  for 4 s, never in the DB**, emits it on the socket with the cell, and rides `/live` as `pings` for
+  socket-less clients; `client/src/table/pings.js` `admitPings` dedupes own click / socket / poll by
+  `pingId`. GM pings are red, each carries the pinger's name. The fog tool gains **reveal | hide**
+  and a **brush size** (1 hex · r1 · r2 · r3 · r5); `brushFog` is the pure half. ⚠️ Not seen live —
+  build clean, 134 table-route + 151 table-client tests pass.
 - 🔴 **Honest limits:** no MongoDB in the container, so **a logged-in table with a real map has
   not been seen** — headless Chromium loads all three routes without runtime errors and every suite
   is green (122 tables · 19 skill-fx · 22 realtime · 140 table-client · the rest unchanged). The GM page shows the LIVE map
@@ -2620,6 +2627,25 @@ approval): https://claude.ai/artifact/SB1CqERqWCGcayvbUANJWv
   Vite proxies `/socket.io` with `ws: true`; Render free supports WebSockets as-is.
 - ✅ **Pre-existing test failure closed:** `test-skill-library.js` still asserted the
   `animalOnly` boolean that 2026-09-19 replaced with `raceLock`; now 17/17.
+
+## 🏝 THE LOUNGE — the party's island (BUILT 2026-12-05, mockup approved)
+
+`/lounge` (player, from the sheet's 🏝 button) · `/lounge?table=<id>` (GM, from the Tables
+section). A painted floating island with one plot per §20.3 module; click a plot for its
+three levels; **Build** raises it one level and every open screen sees it **beamed in**.
+- 🔒 **THE PARTY POOL (owner, 2026-12-05):** Build spends `Table.lounge.ut`; players
+  **deposit** from their own sheet (`state.tokens.upgrade`). Build is ONE conditional update
+  (module level unchanged AND pool ≥ cost), so a double click cannot pay twice. ⚠️ A deposit
+  writes the sheet server-side, so it has the GM-grant hazard: an open, DIRTY sheet writes
+  its old UT back on autosave.
+- **GM:** opens the gate (`lounge.open`, closed by default — it opens when the tutorial room
+  is cleared), sets the pool, sets any level for free. Routes: `server/routes/lounge.js`
+  (`/api/lounge/:tableId`, `/deposit`, `/build`, GM `PATCH`).
+- **Catalog lives twice** — `server/lounge.js` (ids, prices, auto, levels) and
+  `client/src/lounge/catalog.js` (+ text and plot x/y in % of the island). **202 tests**
+  (`node server/test-lounge.js`) fail if they disagree. L1 = unlock price, L2 = 5, L3 = 15.
+- **Art:** `client/public/lounge/island.png` + `<moduleId>.png`, generated with Anima on
+  Ben's PC (`tools/lounge/`); the page falls back to cards and a drawn island without them.
 
 ## 📜 THE SCRIPT TAB — GM session planner (BUILT 2026-12-01, mockup approved)
 
