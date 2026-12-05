@@ -1,5 +1,8 @@
 # "Sup, nerds!" — the tutorial store (§19.3)
 
+> 🔒 **The shopkeeper is Mycelius Chrom** (ruled 2026-12-05) — also the party's mentor and
+> the guide in the Lounge (§20), so the store closing is not the last the party sees of Chrom.
+
 **Status: BUILT and LIVE (2026-09-19).** Generator: `server/shop-shelf.js`.
 Player-facing page: **https://claude.ai/artifact/6Q7KmrMRPHYCWRSjP7zHqC**
 
