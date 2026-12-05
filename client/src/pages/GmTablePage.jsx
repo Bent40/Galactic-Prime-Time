@@ -16,6 +16,7 @@ import TranscriptionBooth from '../table/TranscriptionBooth.jsx';
 import { FX_TYPES, FX_STYLE } from '../table/FxLayer.jsx';
 import { moveCost, key, boardSize, centre } from '../table/hex.js';
 import { effectiveMaxHp } from '../constants.js';
+import { defeatedTokens } from '../table/combat.js';
 
 /**
  * /gm/:tableId — the GM's table. Same board as the players, plus: every token drags,
@@ -43,6 +44,7 @@ export default function GmTablePage() {
   const [rolled, setRolled] = useState([]);
   const [addFilter, setAddFilter] = useState('');
   const [condText, setCondText] = useState('');
+  const [armed, setArmed] = useState(null);     // a removal waiting for its second click: a tokenId, or 'defeated'
   const [ability, setAbility] = useState('');   // fx tool: an ability name makes the click a 'use skill' (announced + inferred type)
 
   const [focusReq, setFocusReq] = useState(null);   // centre the board on a token picked from the list
@@ -97,11 +99,35 @@ export default function GmTablePage() {
     if (d.error) { showToast(d.error, 'err'); refresh(); }
   }
   async function moveToken(tok, cell, dist) { await patchToken(tok, cell); if (dist) showToast(`${tok.name}: ${dist} space${dist > 1 ? 's' : ''} — ${moveCost(dist).label}`); }
-  async function removeToken(tok) {
-    if (!confirm(`Remove ${tok.name} from the map?`)) return;
-    const d = await apiFetch(`${mapPath()}/tokens/${tok.tokenId}`, { method: 'DELETE' }, auth.token);
-    if (d.error) showToast(d.error, 'err'); else { setSelected(null); refresh(); }
+  // Removal is click-twice, not window.confirm: a browser that was told to "prevent
+  // additional dialogs" makes confirm() return false silently, and the button does nothing.
+  // The token leaves the board at once (optimistic) and comes back only if the server refuses.
+  useEffect(() => { if (!armed) return; const t = setTimeout(() => setArmed(null), 3000); return () => clearTimeout(t); }, [armed]);
+  async function removeTokens(ids, label) {
+    if (!ids.length) return;
+    const drop = new Set(ids);
+    setArmed(null);
+    if (drop.has(selected)) setSelected(null);
+    patchLocal(l => ({ ...l, map: { ...l.map, tokens: l.map.tokens.filter(t => !drop.has(t.tokenId)) } }));
+    const d = await apiFetch(`${mapPath()}/tokens/remove`, { method: 'POST', body: JSON.stringify({ tokenIds: ids }) }, auth.token);
+    if (d.error) showToast(d.error, 'err'); else showToast(`Removed ${label}`);
+    refresh();
   }
+  function removeToken(tok) {
+    if (armed !== tok.tokenId) return setArmed(tok.tokenId);
+    removeTokens([tok.tokenId], tok.name);
+  }
+  // Delete / Backspace removes the selected token (press twice), unless you are typing.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== 'Delete' && e.key !== 'Backspace') return;
+      if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable) return;
+      const tok = map?.tokens.find(t => t.tokenId === selected);
+      if (!tok) return;
+      e.preventDefault(); removeToken(tok);
+    };
+    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
+  });
   async function addEnemy(en) {
     const parts = (en.bodyParts || []).map(p => ({ name: p.name, maxHp: p.maxHp, currentHp: p.maxHp, lethal: /head|torso/i.test(p.name) }));
     const n = map.tokens.filter(t => t.refId === String(en._id)).length;
@@ -164,6 +190,7 @@ export default function GmTablePage() {
   if (!auth) return <LoginOverlay onLogin={a => setAuth(a)} isAdmin={true} />;
 
   const selParts = selToken ? (selToken.kind === 'player' ? (playerSheets[selToken.refId]?.bodyParts || []).map(p => ({ ...p, maxHp: effectiveMaxHp(p, playerSheets[selToken.refId]) })) : selToken.parts) : [];
+  const defeated = map ? defeatedTokens(map.tokens) : [];
   const filteredEnemies = enemies.filter(e => !addFilter || e.name.toLowerCase().includes(addFilter.toLowerCase()));
 
   return (
@@ -243,7 +270,11 @@ export default function GmTablePage() {
 
         <aside className="table-side right">
           {map && <>
-            <h3>Tokens on this map</h3>
+            <h3 className="tokhead">Tokens on this map
+              {defeated.length > 0 && <button type="button" className={`btn btn-xs ${armed === 'defeated' ? 'btn-danger' : 'btn-muted'}`}
+                onClick={() => armed === 'defeated' ? removeTokens(defeated.map(t => t.tokenId), `${defeated.length} defeated`) : setArmed('defeated')}
+                title={defeated.map(t => t.name).join(', ')}>{armed === 'defeated' ? `confirm: clear ${defeated.length}?` : `clear defeated (${defeated.length})`}</button>}
+            </h3>
             {offMap.size > 0 && <div className="offmap-warn" role="status"><span>{offMap.size} token{offMap.size > 1 ? 's are' : ' is'} outside the map picture</span>
               <button type="button" onClick={() => { const t = map.tokens.find(x => offMap.has(x.tokenId)); if (t) setSelected(t.tokenId); setFitReq(n => n + 1); }}>Show</button></div>}
             <ul className="toklist">
@@ -254,10 +285,11 @@ export default function GmTablePage() {
                   <li key={t.tokenId} className={`tokrow${t.hidden ? ' hid' : ''}${selected === t.tokenId ? ' sel' : ''}`}>
                     <button type="button" className="tokrow-main" onClick={() => pickFromList(t)} aria-label={`Select ${t.name}${t.hidden ? ' (hidden)' : ''}`}>
                       <span className="sw" style={{ borderColor: t.color }} />
-                      <span className="nm">{t.name}<small>{t.kind}{offMap.has(t.tokenId) ? ' · off map' : ''}</small></span>
+                      <span className="nm">{t.name}<small>{t.kind}{offMap.has(t.tokenId) ? ' · off map' : ''}{defeated.includes(t) ? ' · down' : ''}</small></span>
                       {hp && <span className="hp">{hp.currentHp}/{hp.maxHp}</span>}
                     </button>
                     <button type="button" className={`eye${t.hidden ? ' hidden' : ''}`} onClick={() => patchToken(t, { hidden: !t.hidden })} aria-label={`${t.hidden ? 'Reveal' : 'Hide'} ${t.name}`}>{t.hidden ? 'Reveal' : 'Hide'}</button>
+                    <button type="button" className={`rm${armed === t.tokenId ? ' armed' : ''}`} onClick={() => removeToken(t)} aria-label={`Remove ${t.name}`} title={armed === t.tokenId ? 'Click again to remove' : 'Remove from the map'}>{armed === t.tokenId ? 'sure?' : '✕'}</button>
                   </li>);
               })}
               {map.tokens.length === 0 && <li className="hint">No tokens yet. Add them from the left.</li>}
@@ -269,7 +301,7 @@ export default function GmTablePage() {
               <div className="sel-name">{selToken.name} <small>{selToken.size}{selToken.tier ? ' · ' + selToken.tier : ''}</small></div>
               <div className="sel-actions">
                 <button type="button" className={`btn btn-xs ${selToken.hidden ? 'btn-gold' : 'btn-muted'}`} onClick={() => patchToken(selToken, { hidden: !selToken.hidden })}>{selToken.hidden ? 'reveal' : 'hide'}</button>
-                <button type="button" className="btn btn-danger btn-xs" onClick={() => removeToken(selToken)}>remove</button>
+                <button type="button" className="btn btn-danger btn-xs" onClick={() => removeToken(selToken)} title="Or press Delete twice">{armed === selToken.tokenId ? 'click again to remove' : 'remove'}</button>
               </div>
               <div className="partsbox">
                 {selParts.map(p => <div key={p.id ?? p.name} className={`part${p.lethal ? ' lethal' : ''}`}>
