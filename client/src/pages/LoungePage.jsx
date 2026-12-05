@@ -185,7 +185,9 @@ function Plot({ m, level, picked, beam, onPick }) {
   const tag = built ? (m.levels > 1 ? `L${level}` : '') : `${m.price} UT`;
   return (
     <button type="button" className={`plot ${built ? 'built' : 'lot'} ${built && artOk ? 'has-art' : ''} ${picked ? 'picked' : ''} ${beam ? 'beaming' : ''}`}
-            style={{ left: `${m.x}%`, top: `${m.y}%`, '--c': color, zIndex: picked ? 60 : 2 + Math.round(m.y) }}
+            style={{ left: `${m.x}%`, top: `${m.y}%`, '--c': color, zIndex: picked ? 60 : 2 + Math.round(m.y),
+                           // a painted building stands on its own base point (ax/ay inside the art), not its middle
+                           ...(built && artOk ? { width: `${m.w || 8.6}%`, '--ax': m.ax ?? 0.5, '--ay': m.ay ?? 0.9 } : {}) }}
             onClick={onPick} aria-label={`${m.name}, ${built ? (m.levels > 1 ? `level ${level}` : 'built') : `empty lot, ${m.price} UT`}`}>
       {beam && <span key={beam.key} className={`beam ${beam.from === 0 ? 'full' : 'up'}`} aria-hidden="true" />}
       {built && artOk
@@ -224,7 +226,7 @@ function GmControls({ data, sel, level, busy, onSet }) {
 // Shown until the painted island is in client/public/lounge/island.jpg.
 function IslandFallback() {
   return (
-    <svg className="lounge-island-img" viewBox="0 60 1536 700" aria-hidden="true">
+    <svg className="lounge-island-img" viewBox="0 0 1536 1024" aria-hidden="true">
       <rect width="1536" height="1024" fill="#070b18" />
       <path d="M230 700 C420 790 900 860 1290 760 L1150 900 L1060 870 L980 1000 L890 900 L790 1020 L700 910 L600 960 L540 860 L420 900 L370 820 Z" fill="#2b2433" />
       <path d="M170 420 C230 230 520 130 780 140 C1100 150 1370 250 1430 470 C1470 640 1310 790 1050 830 C820 860 520 856 340 790 C160 730 120 570 170 420 Z" fill="#1f3a2c" stroke="#3c6b4f" strokeWidth="6" />

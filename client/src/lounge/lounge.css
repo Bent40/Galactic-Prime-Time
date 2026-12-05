@@ -12,7 +12,7 @@
 
 .lounge-body { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
 .lounge-map { flex: 999 1 640px; min-width: 0; }
-.lounge-island { position: relative; width: 100%; aspect-ratio: 1536 / 700; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #070b18; }
+.lounge-island { position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #070b18; }
 .lounge-island-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .lounge-closed { position: absolute; inset: auto 0 0 0; padding: 10px 16px; background: rgba(4,5,13,.8); color: var(--gold); text-align: center; font-weight: 700; z-index: 80; }
 
@@ -37,10 +37,10 @@
 
 /* plots */
 .plot { position: absolute; transform: translate(-50%, -50%); width: 8.6%; min-width: 44px; background: none; border: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; color: var(--text); font: inherit; z-index: 2; }
-.plot.has-art { aspect-ratio: 1; transform: translate(-50%, -72%); }
+.plot.has-art { min-width: 0; display: block; transform: translate(calc(var(--ax) * -100%), calc(var(--ay) * -100%)); }
 .plot.has-art .plot-tag { position: absolute; top: -4px; right: -4px; margin: 0; }
 .plot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 10px; }
-.plot-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0,0,0,.55)); }
+.plot-art { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.55)); }
 .plot-card { margin: auto; width: 100%; padding: 6px 4px; border-radius: 10px; font-size: 11px; font-weight: 600; line-height: 1.15; text-align: center; background: #16213a; border: 2px solid var(--c); }
 .plot.lot .plot-card { background: rgba(4,5,13,.72); border-style: dashed; color: #c3cfe3; }
 .plot-name { position: relative; z-index: 1; font-size: 10px; font-weight: 700; background: rgba(4,5,13,.78); padding: 1px 6px; border-radius: 6px; white-space: nowrap; margin-bottom: -10px; }
@@ -70,7 +70,7 @@
    clickable: the button ignores the pointer and its ::after (the lower-middle of the art)
    takes it. Front plots stack above back ones (z-index from y, set inline). */
 .plot.has-art { pointer-events: none; }
-.plot.has-art::after { content: ''; position: absolute; left: 18%; right: 18%; top: 30%; bottom: 8%; pointer-events: auto; border-radius: 30%; }
+.plot.has-art::after { content: ''; position: absolute; left: 15%; right: 15%; top: 35%; bottom: calc((1 - var(--ay)) * 100%); pointer-events: auto; border-radius: 30%; }
 .plot.has-art .plot-tag, .plot.has-art .plot-name { pointer-events: auto; }
 /* With painted buildings the island is busy: a built plot's name and level appear on hover,
    focus or when picked; empty lots keep their price tag so the map still reads as a menu. */
@@ -82,3 +82,10 @@
 .plot.lot .plot-card { width: 18px; height: 18px; padding: 0; border-radius: 50%; font-size: 0; overflow: hidden; white-space: nowrap; transition: all .12s; }
 .plot.lot:hover, .plot.lot:focus-visible, .plot.lot.picked { z-index: 70 !important; }
 .plot.lot:hover .plot-card, .plot.lot:focus-visible .plot-card, .plot.lot.picked .plot-card { width: auto; height: auto; padding: 5px 8px; border-radius: 10px; font-size: 11px; }
+
+/* A painted building is anchored at its base: the beam lands and the ring flashes there, and
+   the name sits on the base line. */
+.plot.has-art .plot-name { position: absolute; left: 50%; bottom: calc((1 - var(--ay)) * 100% - 14px); transform: translateX(-50%); margin: 0; }
+.plot.has-art .beam { left: calc(var(--ax) * 100%); bottom: calc((1 - var(--ay)) * 100%); }
+.plot.has-art .beam-ring { left: calc(var(--ax) * 100%); top: calc(var(--ay) * 100%); }
+.plot.has-art .plot-art { transform-origin: calc(var(--ax) * 100%) calc(var(--ay) * 100%); }
