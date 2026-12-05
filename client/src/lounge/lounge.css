@@ -92,3 +92,15 @@
 /* A built module whose art has not arrived yet keeps the small marker, filled in its district colour. */
 .plot.no-art .plot-card { background: var(--c); border-style: solid; }
 .plot.no-art .plot-tag { display: none; }
+
+/* map-less Lounge (SHOW_MAP = false in LoungePage) */
+.lounge-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.lounge-list-group { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.lounge-list-head { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 4px; }
+.lounge-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); border-left: 3px solid var(--border); background: transparent; color: var(--text); cursor: pointer; text-align: left; font: inherit; }
+.lounge-row:hover { background: rgba(255,255,255,.04); }
+.lounge-row.built { border-left-color: var(--c); }
+.lounge-row.picked { border-color: var(--c); background: rgba(255,255,255,.06); }
+.lounge-row-name { font-weight: 600; }
+.lounge-row-status { color: var(--muted-text); font-size: 12px; white-space: nowrap; }
+.lounge-row.built .lounge-row-status { color: var(--c); }
