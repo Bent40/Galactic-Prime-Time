@@ -10,6 +10,7 @@ import DiceTray from '../table/DiceTray.jsx';
 import TableChat from '../table/TableChat.jsx';
 import useTablePoll from '../table/useTablePoll.js';
 import useTableSocket from '../table/useTableSocket.js';
+import usePings from '../table/usePings.js';
 import RecordingBanner from '../table/RecordingBanner.jsx';
 import { moveCost } from '../table/hex.js';
 
@@ -32,7 +33,6 @@ export default function TablePage() {
   const [toast, showToast] = useToast();
   const [tool, setTool] = useState('move');
   const [selected, setSelected] = useState(null);
-  const [pings, setPings] = useState([]);
   const [tracker, setTracker] = useState(null);
   const [sheet, setSheet] = useState(null);
   const [rolled, setRolled] = useState([]);
@@ -55,10 +55,13 @@ export default function TablePage() {
   const [socketOn, setSocketOn] = useState(false);
   // the socket is the notifier; the poll is the fallback and slows down while it is up
   const { live, error, image, clock, refresh, patchLocal } = useTablePoll(tableId, auth?.token, socketOn ? 15000 : 2000);
+  // pings are shared: yours is posted, everyone else's arrives by socket or by the poll
+  const { pings, ping, receive: receivePings } = usePings(tableId, auth?.token, sheet?.identity?.name || auth?.username || '');
+  useEffect(() => { receivePings(live?.pings || []); }, [live?.pings, receivePings]);
   const loadTracker = () => auth && apiFetch('/api/tracker', {}, auth.token).then(d => { if (d && !d.error) setTracker(d); });
   const loadSheet = () => auth && apiFetch('/api/character', {}, auth.token).then(d => { if (d && d.state) setSheet(d.state); });
   const connected = useTableSocket(tableId, auth?.token, {
-    onTable: (e) => { refresh(); if (e?.event === 'transcription') setRecKey(k => k + 1); },
+    onTable: (e) => { if (e?.event === 'ping') { if (e.ping) receivePings([e.ping]); return; } refresh(); if (e?.event === 'transcription') setRecKey(k => k + 1); },
     onTracker: () => loadTracker(),
     onChat: () => setChatKey(k => k + 1),
   });
@@ -93,7 +96,6 @@ export default function TablePage() {
     if (armed?.id === sk.id) { setArmed(null); setTool('move'); return; }
     setArmed(sk); setTool('fx'); showToast(`${sk.name}: click a target on the map`);
   }
-  function ping(cell) { const id = Date.now(); setPings(p => [...p, { ...cell, id }]); setTimeout(() => setPings(p => p.filter(x => x.id !== id)), 1300); }
 
   if (!auth) return <LoginOverlay onLogin={a => setAuth(a)} isAdmin={false} />;
   if (tables && tables.length === 0) return (

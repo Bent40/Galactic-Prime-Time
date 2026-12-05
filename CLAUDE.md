@@ -2607,6 +2607,13 @@ approval): https://claude.ai/artifact/SB1CqERqWCGcayvbUANJWv
   library pass; a wrong read is one checkbox away. Player flow: **Skills panel → click one → click
   a target** (`TablePage`); GM: fx tool → ability name → target (`GmTablePage`). Tests:
   `node server/test-skill-fx.js` (19) + section 8g of `test-tables.js` (122).
+- ✅ **SHARED PINGS + THE HIDE BRUSH (owner ask, 2026-12-05).** A ping used to draw only on the
+  clicker's own screen. Now `POST /api/tables/:id/ping` (seated players + GM) keeps it **in memory
+  for 4 s, never in the DB**, emits it on the socket with the cell, and rides `/live` as `pings` for
+  socket-less clients; `client/src/table/pings.js` `admitPings` dedupes own click / socket / poll by
+  `pingId`. GM pings are red, each carries the pinger's name. The fog tool gains **reveal | hide**
+  and a **brush size** (1 hex · r1 · r2 · r3 · r5); `brushFog` is the pure half. ⚠️ Not seen live —
+  build clean, 134 table-route + 151 table-client tests pass.
 - 🔴 **Honest limits:** no MongoDB in the container, so **a logged-in table with a real map has
   not been seen** — headless Chromium loads all three routes without runtime errors and every suite
   is green (122 tables · 19 skill-fx · 22 realtime · 140 table-client · the rest unchanged). The GM page shows the LIVE map

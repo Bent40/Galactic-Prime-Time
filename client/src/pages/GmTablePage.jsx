@@ -10,6 +10,8 @@ import DiceTray from '../table/DiceTray.jsx';
 import TableChat from '../table/TableChat.jsx';
 import useTablePoll from '../table/useTablePoll.js';
 import useTableSocket from '../table/useTableSocket.js';
+import usePings from '../table/usePings.js';
+import { brushFog, BRUSH_SIZES } from '../table/pings.js';
 import TranscriptionBooth from '../table/TranscriptionBooth.jsx';
 import { FX_TYPES, FX_STYLE } from '../table/FxLayer.jsx';
 import { moveCost, key, boardSize, centre } from '../table/hex.js';
@@ -30,7 +32,8 @@ export default function GmTablePage() {
   const [tool, setTool] = useState('move');
   const [fxType, setFxType] = useState('Bleed');
   const [selected, setSelected] = useState(null);
-  const [pings, setPings] = useState([]);
+  const [fogMode, setFogMode] = useState('reveal');   // the brush reveals or hides
+  const [fogSize, setFogSize] = useState(2);          // brush radius in hexes (0 = one hex)
   const [tracker, setTracker] = useState(null);
   const [table, setTable] = useState(null);       // full table incl. maps (no images)
   const [enemies, setEnemies] = useState([]);
@@ -49,11 +52,13 @@ export default function GmTablePage() {
   const [socketOn, setSocketOn] = useState(false);
   const { live, error, image, clock, refresh, patchLocal } = useTablePoll(tableId, auth?.token, socketOn ? 15000 : 2000);
   const map = live?.map;
+  const { pings, ping, receive: receivePings } = usePings(tableId, auth?.token, 'GM');
+  useEffect(() => { receivePings(live?.pings || []); }, [live?.pings, receivePings]);
   const gmUserId = useMemo(() => { try { return JSON.parse(atob((auth?.token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).userId || ''; } catch { return ''; } }, [auth?.token]);
   const loadTracker = () => auth && apiFetch('/api/tracker', {}, auth.token).then(d => { if (d && !d.error) setTracker(d); });
   const loadTable = () => auth && apiFetch(`/api/tables/${tableId}`, {}, auth.token).then(d => { if (d && !d.error) setTable(d); });
   const connected = useTableSocket(tableId, auth?.token, {
-    onTable: (e) => { refresh(); if (/map|cues|seats|table/.test(e.event)) loadTable(); if (/transcri/.test(e.event)) setRecKey(k => k + 1); },
+    onTable: (e) => { if (e?.event === 'ping') { if (e.ping) receivePings([e.ping]); return; } refresh(); if (/map|cues|seats|table/.test(e.event)) loadTable(); if (/transcri/.test(e.event)) setRecKey(k => k + 1); },
     onTracker: () => loadTracker(),
     onChat: () => setChatKey(k => k + 1),
   });
@@ -130,10 +135,8 @@ export default function GmTablePage() {
   const fogTimer = useMemo(() => ({ t: null, keys: new Set() }), []);
   function fogPaint(keys) {
     if (!map) return;
-    const next = new Set(map.revealed || []); let changed = false;
-    for (const k of keys) if (!next.has(k)) { next.add(k); changed = true; }
+    const { revealed, changed } = brushFog(map.revealed, keys, fogMode);
     if (!changed) return;
-    const revealed = [...next];
     patchLocal(l => ({ ...l, map: { ...l.map, revealed } }));
     clearTimeout(fogTimer.t);
     fogTimer.t = setTimeout(() => apiFetch(`${mapPath()}`, { method: 'PATCH', body: JSON.stringify({ revealed }) }, auth.token).then(d => d.error && showToast(d.error, 'err')), 400);
@@ -151,7 +154,6 @@ export default function GmTablePage() {
     const d = await apiFetch(`/api/tables/${tableId}/fx`, { method: 'POST', body: JSON.stringify(body) }, auth.token);
     if (d.error) showToast(d.error, 'err'); else refresh();
   }
-  function ping(cell) { const id = Date.now(); setPings(p => [...p, { ...cell, id }]); setTimeout(() => setPings(p => p.filter(x => x.id !== id)), 1300); }
 
   // ── sound / clock / maps ──────────────────────────────────────────────────
   async function playCue(cueId) { const d = await apiFetch(`/api/tables/${tableId}/sound`, { method: 'POST', body: JSON.stringify(cueId ? { cueId } : { stop: true }) }, auth.token); if (d.error) showToast(d.error, 'err'); else refresh(); }
@@ -219,6 +221,10 @@ export default function GmTablePage() {
                   <span className="sep" />
                   <button type="button" className="tool" onClick={() => setFog(!map.fogEnabled)}>{map.fogEnabled ? 'fog: on' : 'fog: off'}</button>
                   <button type="button" className="tool" onClick={() => setFog('reset')} disabled={!map.fogEnabled}>cover all</button>
+                  <span className="sep" />
+                  {['reveal', 'hide'].map(m => <button key={m} type="button" className={`tool${fogMode === m ? ' on' : ''}`} onClick={() => setFogMode(m)} title={m === 'hide' ? 'Paint fog back over revealed hexes' : 'Paint to reveal hexes'}>{m}</button>)}
+                  <span className="sep" />
+                  {BRUSH_SIZES.map(n => <button key={n} type="button" className={`tool${fogSize === n ? ' on' : ''}`} onClick={() => setFogSize(n)} title={n ? `Brush radius ${n} hexes` : 'One hex at a time'}>{n === 0 ? '1 hex' : `r${n}`}</button>)}
                 </>}
                 {tool === 'fx' && <>
                   <span className="sep" />
@@ -228,8 +234,8 @@ export default function GmTablePage() {
                 </>}
               </div>
               <HexBoard map={map} image={image} role="gm" selectedId={selected} tool={tool} live={String(map._id) === String(live.activeMapId)}
-                        onSelect={t => setSelected(t.tokenId)} onMoveToken={moveToken} onFogPaint={fogPaint} onPing={ping} onFxTarget={fireFx} pings={pings} fx={live.fx} focusRequest={focusReq} fitRequest={fitReq} />
-              <div className="board-info">{tool === 'fx' ? (ability.trim() ? `click a target: ${selToken ? selToken.name + ' uses ' : ''}${ability.trim()} (${fxType === 'auto' ? 'type from the name' : fxType})` : `click a hex or token to land a ${fxType === 'auto' ? 'Skill' : fxType}${selToken ? ` from ${selToken.name}` : ''}`) : tool === 'fog' ? 'paint to reveal (radius 2)' : 'drag any token · wheel zooms · drag ground to pan'}</div>
+                        onSelect={t => setSelected(t.tokenId)} onMoveToken={moveToken} onFogPaint={fogPaint} fogRadius={fogSize} onPing={ping} onFxTarget={fireFx} pings={pings} fx={live.fx} focusRequest={focusReq} fitRequest={fitReq} />
+              <div className="board-info">{tool === 'fx' ? (ability.trim() ? `click a target: ${selToken ? selToken.name + ' uses ' : ''}${ability.trim()} (${fxType === 'auto' ? 'type from the name' : fxType})` : `click a hex or token to land a ${fxType === 'auto' ? 'Skill' : fxType}${selToken ? ` from ${selToken.name}` : ''}`) : tool === 'fog' ? `paint to ${fogMode} (${fogSize ? 'radius ' + fogSize : 'one hex'})` : 'drag any token · wheel zooms · drag ground to pan'}</div>
             </>
           ) : <div className="table-empty small">Pick a map to put live.</div>}
         </main>
