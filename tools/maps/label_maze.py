@@ -5,6 +5,7 @@ layout JSON (same centre() as client/src/table/hex.js, so labels sit on the righ
 
   --mode player : station names only (Entrance · The Lair · Valve Room · The Pen · Incinerator / Exit).
                   Names, never what a device does — the announcer does not say either.
+  (both modes also mark the three fixed VENT pipes — public, so players can steer him)
   --mode gm     : station names + every burning can (CAN) + every dead-end cache (CACHE).
 
 Usage: python3 label_maze.py --layout incinedile-maze.json --image art.png --out labelled.png --mode gm
@@ -43,6 +44,11 @@ if __name__ == '__main__':
     for k, text in NAMES.items():
         x, y = mid(L['setPieces'][k]['hex'], s)
         tag(d, x, y, text, big, (240, 215, 160), below=(k != 'entrance'))
+    for v in L.get('vents', []):   # vents are public: the players are meant to steer him to them
+        x, y = mid(v['hex'], s); R = s * 0.7   # a grate: ring + bars, so the pipe itself is on the map
+        d.ellipse([x - R, y - R, x + R, y + R], fill=(70, 74, 80, 255), outline=(200, 205, 215, 255), width=3)
+        for k in (-0.4, 0, 0.4): d.line([x - R * 0.8, y + R * k, x + R * 0.8, y + R * k], fill=(25, 25, 28, 255), width=3)
+        tag(d, x, y, f"VENT ({v['name']})", small, (215, 225, 240))
     if a.mode == 'gm':
         for i, h in enumerate(L['trashCans'], 1):
             x, y = mid(h, s); tag(d, x, y, f'CAN {i}', small, (255, 150, 60))

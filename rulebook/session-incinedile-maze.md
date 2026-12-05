@@ -1,7 +1,8 @@
 # Session plan — The Incinedile Maze (tutorial exit)
 
-**Status: DRAFT FOR APPROVAL** — written 2026-12-01 from the owner's direction. Nothing
-here is ruled until Ben says so; every open call is in **S-9** as a question.
+**Status: RULED 2026-12-05** — written 2026-12-01 from the owner's direction; Ben answered
+all ten S-9 questions on 2026-12-05 and the answers are folded in below (S-9 keeps the
+record). Nothing is open.
 Companions: `tutorial-enemy-pass.md` **T-6** (the parasites) and **T-9** (the Incinedile
 statline this reuses), `growth-items-and-parasites.md` **G-2/G-3** (the five gauges),
 `item-drafting-batch-a.md` **A-4** (the Incinedile box). Map tool:
@@ -57,15 +58,17 @@ rule that makes the chase pay as it goes.
 
 ## S-1 — The run sheet, with times
 
-Times assume a ~3½-hour session and the four current contestants. They are estimates from
+Times assume a ~3½-hour session (✅ Ben, 2026-12-05: right, with a budget of a bit over 4
+hours, so the top of the range still fits) and the four contestants: Filipe, Sasha, Mario
+and the new player's character. They are estimates from
 how long comparable scenes ran in the tutorial so far, not measurements. The maze is the
 elastic part: cut a station's detour or a cache and it shrinks by 15–20 minutes.
 
 | # | Script beat | kind | what happens | time |
 |---|---|---|---|---|
-| 1 | **Aftermath of the hatchery** | scene | Recap; the cleaned hatchery; Little Bro's loot and the brothers' 3 coupons each (T-8 #5) | 10–15 min |
+| 1 | **Aftermath of the hatchery** | scene | Recap; the cleaned hatchery; Little Bro's loot (coupons already spent) | 10–15 min |
 | 2 | **Something moves under the skin** | reveal | The dormant parasites stir; each player is asked *what do you do?* (S-5) | 15–25 min |
-| 3 | **Last call at the store** | scene | §19.3: the store closes when the Lounge unlocks — tonight. Spend the coupons | 10–20 min |
+| 3 | **Last call at the store** | scene | §19.3: the store closes when the Lounge unlocks — tonight. One line; coupons are already spent | 2–5 min |
 | 4 | **The singing corpses** | scene | Intro: the cage above the maze, the band, the announcer's rules, Philip's moss | 10 min |
 | 5 | **The Horns** | reveal | First sight of him in the Lair: a crocodile wearing glued-on minotaur horns, rewards stuck all over him | 5 min |
 | 6 | **The Maze — first leg** | encounter | Entrance → Valve Room. First contact with him; learning the hunt rules | 30–40 min |
@@ -74,13 +77,13 @@ elastic part: cut a station's detour or a cache and it shrinks by 15–20 minute
 | 9 | **The Incinerator** | encounter | Station 3: get him into the furnace, light it | 15–20 min |
 | 10 | **The Death Valve** | encounter | 5 Moments to get out of the Lounge door before the maze goes | 5–10 min |
 | 11 | **The Lounge opens** | reward | Payout, Silver box opened (all boxes open at once — §20), first look at the Lounge | 20–30 min |
-| | | | **Total** | **≈ 2h 35m – 3h 50m** |
+| | | | **Total** | **≈ 2h 27m – 3h 35m** |
 
 ⚠️ **The two scenes most likely to run long are 2 and 8.** Beat 2 because four players
 deciding what to do with something living in them is exactly the kind of scene this table
-enjoys; beat 8 because it is the one place in the maze that needs the whole party in one
-spot at once. If time is short, cut beat 3 to a two-minute *"anything to buy?"* and let
-caches (S-6) carry the loot.
+enjoys, and a new player joins in it; beat 8 because it is the one place in the maze that
+needs the whole party in one spot at once. If time is short, drop a cache detour or two;
+the sprint-through rule (S-6) means the session can always end at the door.
 
 **The Script tab.** Every row above is one Prep beat, in that order, with the kind shown.
 The rewards in S-6 attach to beats 5, 9 and 11 (recipients noted there). ⚙️ The plan can be
@@ -93,8 +96,8 @@ seeder that writes it as a `GameSession` (it would need Atlas, as every seeder h
 
 ### 1 · Aftermath of the hatchery *(scene, 10–15 min)*
 The goo is gone and the islands are just floor now. Little Bro's **whip** (T-6) is on the
-ground. Whatever the brothers left goes to the party (ruled 2026-09-22), plus **three store
-coupons each**. If the Brood-Sling survived, the clutch is still here — leave it as a
+ground. Whatever the brothers left goes to the party (ruled 2026-09-22). ✅ **The three store
+coupons each are already spent** (Ben, 2026-12-05), so there is nothing to hand out here. If the Brood-Sling survived, the clutch is still here — leave it as a
 question, it is not this session's business.
 
 ### 2 · Something moves under the skin *(reveal, 15–25 min)* — see S-5
@@ -103,32 +106,36 @@ already become the black moss. The other three are still unformed; the GM descri
 sensation and asks what they do. **What they do decides what it becomes** (ruled 2026-09-22
 — *"one of my players tried to fear it, so I made it into the moss"*).
 
-### 3 · Last call at the store *(scene, 10–20 min)*
-§19.3 says the store closes when the Lounge unlocks, and the Incinedile **is** the unlock,
-so this is the last shopping trip and it is deliberately generous. The announcer says so
-out loud. ⚠️ Reminder for the table: a coupon takes **the dearest line** off the bill, so
-buy the expensive thing with it. The Odds & Ends shelf (`the-shop.md`) still hides the four
-growth items among the curios.
+### 3 · Last call at the store *(scene, 2–5 min)*
+✅ **Cut to a line (Ben, 2026-12-05: the coupons are spent).** §19.3 still closes the store
+when the Lounge unlocks, so the announcer says *"last call"* once and anyone with UT left
+can buy. No coupon scene. The Odds & Ends shelf (`the-shop.md`) still hides the four growth
+items among the curios.
 
 ### 4 · The singing corpses *(scene, 10 min)*
 The gates close, everything freezes, *"Party vs. Boss"*, spotlight up — the §3.1 intro,
 kept. **What changed: the band in the cage above the maze is dead.** They are still
-playing. The mycelium wears them the way it wears him; they sing because the network is
-using them as a speaker. Boss music as before.
+playing. The mycelium wears them the way it wears him. 🔒 **Why they sing (Ben,
+2026-12-05): it is the show's recap for the viewers outside.** Near the end of every floor
+the broadcast runs a kill tally, and this one is sung, by the dead, **listing what the
+party killed** on the way here: the roach-dogs, the brothers by name. It is the Corporation
+talking to its audience, not to the party. Boss music as before.
 
 - **Philip's moss fruits, hard, the moment the spotlight hits the cage** — G-3's top
   reading, *"this is a grave, and it is bigger than the room."* He learns the band is dead
   before anyone says it.
 - The announcer gives the rules plainly: *get across, use what you find, the door at the far
   end opens when he's done.* ⚠️ It does **not** say what the devices do.
-- 🟡 Proposed: the song's verses are the **device order** (valves, gate, hook, fire), sung
-  by people who learned it the hard way. Players who listen get the solution; players who
-  don't still have the maze. See S-9 #2.
+- ⭐ The tally is a **recap**, so it also tells the party how the show sees them: which
+  kills it counted, which it sang loudest. ⚖ The song is **not** the device order (my
+  earlier proposal is withdrawn by the recap ruling); the maze teaches the devices itself.
 
 ### 5 · The Horns *(reveal, 5 min)*
 He comes up out of the Lair under the cage: the reptile from §3.1, but **someone has glued
 a pair of minotaur horns to his head**, and the glue has gone grey and stringy and grown
-into the skull. He is also wearing the prizes (S-6): token chips stuck along his spine, an
+into the skull. 🔒 **It is a botched production job** (Ben, 2026-12-05): the show needed a
+minotaur for a labyrinth and had a crocodile, so it glued horns on in a hurry. The camera
+should catch the seams. He is also wearing the prizes (S-6): token chips stuck along his spine, an
 axe lodged in his shoulder. Then he sprints off into the maze and the clock starts.
 
 ### 6–10 · The maze — see S-3 and S-4.
@@ -149,10 +156,11 @@ the body and doubles on the Network, Dissolution 4, signature 6 Crush. The maze 
 
 ### The look
 A crocodile, Huge, mycelium showing grey through the seams, flamethrower on the left arm.
-**Minotaur horns glued to the head** with something that sets like superglue. 🟡 Proposed
-fiction (S-9 #3): the production glued them on for a labyrinth-themed episode, and **the
-network has grown into the glue overnight**, so the horns are now wired into him. That is
-what makes them the handle the Horn Hook pulls.
+**Minotaur horns glued to the head** with something that sets like superglue. 🔒 **A rushed,
+botched production job** (Ben, 2026-12-05): the show forced a crocodile into the minotaur
+myth for a labyrinth episode. ⚖ The working detail kept from the draft: **the network has
+grown into the glue**, so the horns are wired into him now, and that is what makes them the
+handle the Horn Hook pulls.
 
 ### How he hunts (the GM's whole rulebook for the maze)
 1. **He starts in the Lair** and moves up to **8 hexes a Moment** along corridors — he
@@ -174,21 +182,32 @@ He builds pressure; when it is full he vents, and **venting wrecks the maze**.
 
 - **+1 per Clock** (10 Moments), **+1 each time he is fed fire** — a burning can he passes,
   or any fire the party throws at the warded body.
-- **At 4: Pressure Valve I** — explosion at his position, **5-hex radius**, steam telegraph
-  one Moment before, 2-Moment window, **instant KO** inside (T-9). Walls inside the radius
-  become rubble: passable, slow.
-- **At 8: Pressure Valve II** — **7-hex radius**, same rules. ⭐ After the second vent the
-  maze is half a maze; the party's cover is gone, and so is his.
-- **Every vent sheds two stuck-on rewards** into the rubble.
+🔒 **Vents happen at FIXED PIPES, not where he stands** (Ben, 2026-12-05: *"makes it easier
+for the players to manipulate him"*). There are three, marked on **both** maps as public
+information: **VENT (west)**, **VENT (east)**, **VENT (south)** (hexes in
+`docs/maps/incinedile-maze.json` → `vents`). When his pressure fills **he breaks off whatever
+he is doing and runs to the NEAREST pipe** (by corridor, GM's call), and blows there.
+
+- **At 4: Pressure Valve I** — explosion centred **on the pipe**, **5-hex radius**, steam
+  from the pipe one Moment before he arrives, 2-Moment window, **instant KO** inside (T-9).
+  Walls inside the radius become rubble: passable, slow.
+- **At 8: Pressure Valve II** — **7-hex radius**, same rules, at whichever pipe is nearest
+  then. ⭐ After the second vent part of the maze is open ground; the party's cover there
+  is gone, and so is his.
+- **Every vent sheds two stuck-on rewards** into the rubble around the pipe.
+
+⭐ **What fixed pipes give the table:** the party can see where the maze will break and
+**steer** him. Lead him east before he fills and the west stays standing; hide near a pipe
+and you are standing in the blast. And the run to the pipe is the one moment he is
+**predictable**: a party that knows the next vent is due can be waiting in his path (or
+out of it).
 
 ⭐ **This is what makes the Valve Room matter**: with the cans dark, his clock only moves
 by the Clock and by the party's own mistakes. A party that throws fire at him is speeding
 up the explosion that will wreck their hiding place.
 
-⚙️ **On the VTT** the map is one image, so vents are shown with a rubble marker token
-(a big circle) the GM drops at his position. 🟡 If Ben would rather the vents happen at
-fixed points, the map tool can render a second and third image with the craters in place
-(S-9 #5).
+⚙️ **On the VTT** the pipes are painted into both labelled maps. When one blows, the GM
+drops a rubble marker token (a big circle, 5 or 7 hexes) on that pipe.
 
 ### Other paths still exist (§21.3: a path must exist, it need not be the only one)
 Breach Path A (Bleed T2) and Path B (7+ Force in one hit, combined attacks count) still open
@@ -266,8 +285,9 @@ the best night of its life, and that should come across as sad.
 ### The other three — what they do decides what they become
 The GM describes a stir (warmth, a pulse, something turning over under the skin; for a
 robot, a process that is not theirs) and asks **"what do you do?"** Then the response
-picks the parasite. 🟡 **This table is my proposal for that mapping** (S-9 #6); Ben
-distributes at the table as he did with the moss.
+picks the parasite. ✅ **The mapping is approved, and it is one type per player** (Ben,
+2026-12-05): no two contestants share a gauge. Ben distributes at the table as he did with
+the moss.
 
 | if they… | it becomes | because |
 |---|---|---|
@@ -275,7 +295,7 @@ distributes at the table as he did with the moss.
 | talk to it, question it, lie to it | 🌿 **Falsewort** (sincerity) | it lives on what people say and whether they mean it |
 | feed it, bargain with it, offer it something | 🫱 **The Beggar** (want) | it was always going to reach for more |
 | ignore it, wait, study it patiently | 🪱 **Ringworm** (age) | it has all the time in the world and is bored of yours |
-| fear it | 🍂 Gravemoss — **taken** (Philip) | see S-9 #6 on duplicates |
+| fear it | 🍂 Gravemoss — **taken** (Philip) | one type per player, so fear now falls to the nearest fit of what else they did |
 
 ### One discovery each in the maze (so every new gauge gets to work once)
 - 👁 **Dread-Eye** — eyes closed, it counts his distance: many eyes as he closes in, and
@@ -302,16 +322,28 @@ had planned."* What was already planned for the tutorial boss, all of it in the 
 | reward | source | where it is tonight | recipient |
 |---|---|---|---|
 | **5 Upgrade Tokens** | §19.1 boss payout, Neighbourhood | **Five sponsor chips glued along his spine.** One falls off per wall crash, two per vent; the rest come off at the kill | whoever picks each up |
-| **Fire Axe "Retired Hero"** (Quality, 3 Bleed, pre-affixed Chilling) | A-4 Silver box | **Lodged in his shoulder** — a previous contestant's. The plaque says *"for valor."* Pulled out at the Pen | whoever pulls it |
-| **The Horns** | new (S-9 #4) | **On his head** until the Hook tears them off | whoever holds the chain |
+| **Fire Axe "Retired Hero"** (Quality, 3 Bleed, pre-affixed Chilling) | A-4 Silver box → ✅ **moved** | **Lodged in his shoulder** — a previous contestant's. The plaque says *"for valor."* Pulled out at the Pen. 🔒 **If it is still in him when he burns, it burns with him** | whoever pulls it |
+| **The Horns** | ✅ **an item** (Ben, 2026-12-05) | **On his head** until the Hook tears them off. ⚖ Stat proposal: a Basic helm, Crush, with his mycelium still in the glue (the tutorial's second growth item). Not seeded | whoever holds the chain |
 | **Mycelium-Threaded Hide** (F1 material) | his carve, `items-materials-f1.js` | Off the body after the kill | party |
 | **Silver Incinedile Box** — Mycelium Core · Flamehide Wrap · 1d3 Bronze consumables | A-4 (minus the axe, now on him) | Paid at the Lounge door, opened inside | party picks (box flow) |
 | **Caches** — 1 Bronze consumable each (Burn Gel weighted) | A-1 pool | **Six dead ends** on the map; Philip's moss reads them damp | finder |
 | **The Lounge** | §20 | Through the door | everyone |
 | Spectacle +25%, doubled for the furnace | T-9 / §17.8 | Automatic if they use the Incinerator | — |
 
-⚠️ **The axe moves out of the Silver box and onto his shoulder**, so the box is two items
-plus consumables instead of three. That is a change to A-4 and needs a yes (S-9 #4).
+✅ **The axe moves out of the Silver box and onto his shoulder** (Ben, 2026-12-05), so the
+box is two items plus consumables instead of three. A-4 carries the change.
+
+🔒 **What survives the furnace:** the **sponsor chips do** (Corporation tokens are
+fireproof, and they drop into the ash tray); **the axe does not** if nobody pulled it.
+Strip him first.
+
+🔒 **Sprinting through is allowed and pays** (Ben, 2026-12-05). The maze **replaces** the
+October forfeit option. A party that just runs the labyrinth to the Lounge door still gets
+**the Lounge and the basic bits**: the Silver box at the door, and whatever caches and
+dropped chips they picked up on the way. What it leaves behind is what is **still on
+him**: the axe, the horns, the remaining chips, the carve and the doubled spectacle. ⚖ The
+door opens for a runner because the show needs the episode to end; the GM can have the
+announcer grumble about it.
 
 ⭐ **The chips make greed a tactic.** A wall crash or a vent drops a token into the rubble
 where he just was; picking it up means going where he is. Nobody has to explain that.
@@ -352,12 +384,17 @@ transparent background, for the VTT. Generated on Ben's PC with the map.
 4. **Sasha's torso is 3.** Fire then Dash is 3 Burn then 6 Crush; she is the one who must not
    be in his line twice. Her `Nightlurking` (*"always aware of nearest exit/gap/vent"*) is
    the best tool in the maze and should be rewarded for it.
-5. **XQUEZ/T may not be at the table** — see S-9 #1. If a new character is joining, beat 2 is
-   the natural place for them to arrive (the new one gets the sealed fifth specimen, T-6).
+5. 🔒 **The table is Filipe, Sasha, Mario and a new player's character** (Ben, 2026-12-05).
+   **XQUEZ/T is retired.** The new character is in the database (no DB in this container, so
+   the name is not in this file). Beat 2 is where they arrive, and they get the sealed fifth
+   specimen (T-6). ⚠️ Iron Stance / Intercept (XQUEZ/T's tank kit) leaves the table with
+   him, so nobody is the bulwark against the Press tonight.
 
 ---
 
-## S-9 — 🔴 Questions for Ben (holes in the plot)
+## S-9 — ✅ Questions for Ben — ALL ANSWERED 2026-12-05
+
+Kept as the record. Each answer is folded into the section the question came from.
 
 | # | Question | My lean |
 |---|---|---|
@@ -371,3 +408,15 @@ transparent background, for the VTT. Generated on Ben's PC with the map.
 | **8** | **Have they spent the brothers' coupons yet?** Decides whether beat 3 is needed | — |
 | **9** | **The October forfeit option:** your two options were *forfeit (no Lounge upgrades until a first boss)* or *fight, with the right to run*. Does the maze replace both, or can they still walk out of the maze through the entrance and forfeit? | Keep the entrance open: leaving is a forfeit on those terms |
 | **10** | **Session length:** is ~3½ hours right? | — |
+
+**Ben's answers (2026-12-05):**
+1. Filipe, Sasha, Mario and a new player's character (in the DB). **XQUEZ/T is retired.** → S-8 #5
+2. The dead band sing **the show's kill-tally recap for outside viewers**, near the end of the floor. → beat 4
+3. The horns and glue are **a rushed, botched production job** to fit the croc into the minotaur myth. → beat 5, S-3
+4. **Yes**: the axe moves onto his shoulder, and the horns become an item. → S-6, A-4
+5. Vents at **fixed points**, so the players can manipulate him. → S-3, the maps
+6. **One type per player**; the treatment table is good. → S-5
+7. **Yes**: chips survive the fire; the axe burns if it is still in him. → S-6
+8. **Yes**, the coupons are spent. → beats 1 and 3
+9. The maze **replaces** the forfeit; sprinting through still unlocks the Lounge and the basic bits. → S-6
+10. **~3½ hours is right**; the budget is a bit over 4. → S-1

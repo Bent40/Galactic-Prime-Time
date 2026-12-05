@@ -100,6 +100,9 @@ SET = {
 }
 CANS = [(3, 9), (9, 9), (2, 5), (10, 6), (4, 2), (8, 1), (12, 9), (0, 2)]   # burning trash cans
 CACHES = [(0, 10), (12, 10), (0, 0), (12, 0), (3, 4), (9, 7)]              # dead-end caches (Gravemoss reads them)
+# Fixed vent pipes (ruled 2026-12-05): when his pressure fills he runs to the NEAREST pipe and
+# blows there, so the party can read where the maze will break and steer him. Shown to players.
+VENTS = [('west', (3, 7)), ('east', (9, 3)), ('south', (6, 8))]
 
 def render(wall, s, gm, path):
     w = SQ3 * s
@@ -133,14 +136,16 @@ def render(wall, s, gm, path):
                 d.text((x - tw / 2, y + s * 1.1), text, font=f, fill=(240, 220, 180))
         for cell in CANS:   mark(cell, (230, 110, 30), None, 0.5)
         for cell in CACHES: mark(cell, (40, 40, 40), None, 0.5); 
+        for _, cell in VENTS: mark(cell, (200, 200, 210), None, 0.6)
         for k, v in SET.items():
             col = {'entrance': (90, 170, 90), 'lair': (200, 50, 40), 'incinerator': (255, 140, 0)}.get(k, (80, 150, 220))
             mark(v['cell'], col, v['label'], 1.1 if k == 'lair' else 0.8)
         lg = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', max(11, int(s * 0.45)))
-        d.rectangle([6, 6, 360, 6 + s * 2.4], fill=(0, 0, 0))
+        d.rectangle([6, 6, 360, 6 + s * 3.2], fill=(0, 0, 0))
         d.text((12, 10), 'orange dot = burning trash can (feeds him)', font=lg, fill=(230, 150, 80))
         d.text((12, 10 + s * 0.8), 'dark dot = dead-end cache (old contestant gear)', font=lg, fill=(200, 200, 200))
-        d.text((12, 10 + s * 1.6), 'GM MAP — draft layout, seed %s' % ARGS.seed, font=lg, fill=(160, 160, 160))
+        d.text((12, 10 + s * 1.6), 'pale dot = vent pipe (he blows at the nearest)', font=lg, fill=(220, 220, 230))
+        d.text((12, 10 + s * 2.4), 'GM MAP — draft layout, seed %s' % ARGS.seed, font=lg, fill=(160, 160, 160))
     img.save(path)
     return W, H
 
@@ -159,6 +164,7 @@ if __name__ == '__main__':
         'image': {'width': W, 'height': H}, 'seed': ARGS.seed, 'floorHexes': floor,
         'setPieces': {k: {'label': v['label'], 'hex': macro_centre_hex(*v['cell'])} for k, v in SET.items()},
         'trashCans': [macro_centre_hex(*c) for c in CANS], 'caches': [macro_centre_hex(*c) for c in CACHES],
+        'vents': [{'name': n, 'hex': macro_centre_hex(*c)} for n, c in VENTS],
         'walls': [[c, r] for r in range(ROWS) for c in range(COLS) if wall[r][c]],
     }, open(os.path.join(ARGS.out, 'incinedile-maze.json'), 'w'))
     print('grid %dx%d hexes · image %dx%d px · floor hexes %d' % (COLS, ROWS, W, H, floor))
