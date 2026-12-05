@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { staleTokenKeys } from './staleToken.js';
 
 // Primary target — set VITE_API_BASE in client/.env for LAN play, e.g.:
 // Fallback is localhost in dev. If both addresses are the same, no discovery
@@ -88,7 +89,24 @@ export async function apiFetch(path, opts = {}, token) {
     ...opts.headers,
   };
   const r = await dispatch(path, opts, headers);
-  return r.json();
+  const body = await r.json();
+  if (r.status === 401 && token) dropStaleToken(token, body);
+  return body;
+}
+
+// A login token expires after 30 days (or dies when JWT_SECRET rotates). Every page
+// used to swallow the 401, so a stale player read as "not seated at a table", "no
+// character" or an empty sheet, and a stale GM read as a dead database. When the
+// server rejects the token THIS browser has stored, forget it and reload: the page
+// then finds no token and shows its login form. Only the stored token is dropped,
+// so a stray 401 on some other token can never loop the reload.
+function dropStaleToken(token, body) {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  const keys = staleTokenKeys(window.localStorage, token, body);
+  if (!keys.length) return;
+  keys.forEach(k => window.localStorage.removeItem(k));
+  console.warn('[api] login expired — signing out so the login form appears');
+  window.location.reload();
 }
 
 // useApi — for components that need to show connection status / resolved URL.
