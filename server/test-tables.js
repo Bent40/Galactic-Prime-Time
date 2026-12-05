@@ -15,11 +15,12 @@ const express = require('express');
 // ── an in-memory stand-in for the two models ─────────────────────────────────
 const clone = o => JSON.parse(JSON.stringify(o));
 let seq = 1;
+const SELECTS = [];
 function makeModel(defaults) {
   const rows = new Map();
   const wrap = (raw) => {
     const doc = clone(raw);
-    Object.defineProperty(doc, 'save', { value: async function () { this.updatedAt = new Date().toISOString(); rows.set(String(this._id), clone(this)); return this; } });
+    Object.defineProperty(doc, 'save', { value: async function () { this.updatedAt = new Date().toISOString(); rows.set(String(this._id), { ...(rows.get(String(this._id)) || {}), ...clone(this) }); return this; } });
     Object.defineProperty(doc, 'deleteOne', { value: async function () { rows.delete(String(this._id)); } });
     Object.defineProperty(doc, 'toObject', { value: function () { return clone(this); } });
     Object.defineProperty(doc, 'markModified', { value: () => {} });
@@ -34,17 +35,25 @@ function makeModel(defaults) {
     return String(row[k]) === String(v);
   });
   const chain = (arr) => ({ sort: () => chain(arr), select: (f) => chain(f === '-image' ? arr.map(r => { const c = clone(r); delete c.image; return c; }) : arr), lean: async () => clone(arr) });
+  const project = (r, f) => {
+    if (!r || !f) return r;
+    const c = clone(r);
+    if (f.startsWith('-')) { for (const k of f.slice(1).split(' ')) delete c[k]; return c; }
+    const keep = f.split(' '); return Object.fromEntries(Object.entries(c).filter(([k]) => keep.includes(k) || k === '_id'));
+  };
+  const query = (r, f = null) => {
+    const p = Promise.resolve(r ? wrap(project(r, f)) : null);
+    p.select = (g) => { SELECTS.push(g); return query(r, g); };
+    p.lean = async () => (r ? clone(project(r, f)) : null);
+    return p;
+  };
   const M = {
     _rows: rows,
     create: async (data) => { const row = { _id: 'id' + (seq++), ...defaults(), ...clone(data), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }; rows.set(row._id, row); return wrap(row); },
-    findById: (id) => { const r = rows.get(String(id)); const p = Promise.resolve(r ? wrap(r) : null); p.lean = async () => (r ? clone(r) : null); return p; },
-    findOne: (q, fields) => {
-      const r = [...rows.values()].find(x => matches(x, q));
-      const p = Promise.resolve(r ? wrap(r) : null);
-      p.select = (f) => ({ lean: async () => { if (!r) return null; const c = clone(r); if (f.startsWith('-')) { delete c[f.slice(1)]; return c; } const keep = f.split(' '); return Object.fromEntries(Object.entries(c).filter(([k]) => keep.includes(k) || k === '_id')); } });
-      p.lean = async () => (r ? clone(r) : null);
-      return p;
-    },
+    // A query: awaitable as a document, with .select() and .lean() like mongoose's.
+    // SELECTS is the log the image test reads — every projection a route asked for.
+    findById: (id) => query(rows.get(String(id))),
+    findOne: (q) => query([...rows.values()].find(x => matches(x, q))),
     find: (q = {}) => chain([...rows.values()].filter(x => matches(x, q))),
     deleteMany: async (q) => { for (const [k, v] of rows) if (matches(v, q)) rows.delete(k); },
     aggregate: async () => { const n = {}; for (const v of rows.values()) n[v.tableId] = (n[v.tableId] || 0) + 1; return Object.entries(n).map(([k, c]) => ({ _id: k, n: c })); },
@@ -273,6 +282,20 @@ const eq = (label, got, want) => check(label, JSON.stringify(got) === JSON.strin
   asPlayer('sasha');
   r = await call('POST', `/${T}/maps/${M1}/tokens/remove`, { tokenIds: [TOK_K] }); eq('a player cannot bulk-remove → 403', r.status, 403);
   r = await call('DELETE', `/${T}/maps/${M1}/tokens/${TOK_K}`); eq('a player cannot DELETE a token → 403', r.status, 403);
+  asGM();
+
+  // ── 8i. the map image never rides a poll or a token write ─────────────────
+  asGM();
+  await call('PATCH', `/${T}/maps/${M1}`, { image: 'data:image/png;base64,' + 'A'.repeat(5000) });
+  SELECTS.length = 0;
+  r = await call('GET', `/${T}/live`); check('GM /live carries no image', r.body.map && r.body.map.image === undefined);
+  r = await call('PATCH', `/${T}/maps/${M1}/tokens/${TOK_S}`, { col: 3 }); eq('a token write still works', r.body.col, 3);
+  r = await call('PATCH', `/${T}/maps/${M1}`, { revealed: ['1,1'] }); eq('a fog write still works', r.body.revealed, ['1,1']);
+  check('…and none of them loaded the image', SELECTS.length >= 3 && SELECTS.every(f => f === '-image' || f === '_id'));
+  r = await call('GET', `/${T}/maps/${M1}/image`); eq('the image survives writes made without it', r.body.image.length, 'data:image/png;base64,'.length + 5000);
+  r = await call('GET', `/${T}/maps/${M1}`); check('GET the full map still includes the image', (r.body.image || '').length > 5000);
+  asPlayer('sasha');
+  r = await call('GET', '/mine'); check('player /mine carries no image', r.body[0].live && !r.body[0].live.image);
   asGM();
 
   // ── 9. deleting the live map clears activeMapId; deleting the table cascades ─

@@ -128,8 +128,14 @@ async function loadTable(req, res) {
   if (!table) { res.status(404).json({ error: 'Table not found' }); return null; }
   return table;
 }
-async function loadMap(req, res, table) {
-  const map = await TableMap.findOne({ _id: req.params.mapId, tableId: table._id });
+// The map image is a data URL of up to 8 MB. Loading it on every token write and every
+// poll is what made every table action slow (2026-12-05): each click pulled megabytes out
+// of Atlas only to throw them away. Only the routes that serve or replace the image ask
+// for it; mongoose saves only modified paths, so a save without it never touches it.
+const NO_IMAGE = '-image';
+async function loadMap(req, res, table, { image = false } = {}) {
+  const q = TableMap.findOne({ _id: req.params.mapId, tableId: table._id });
+  const map = await (image ? q : q.select(NO_IMAGE));
   if (!map) { res.status(404).json({ error: 'Map not found on this table' }); return null; }
   return map;
 }
@@ -148,7 +154,7 @@ router.get('/mine', requireAuth, async (req, res) => {
     const tables = await Table.find({ 'seats.userId': String(req.userId) }).sort({ updatedAt: -1 }).lean();
     const out = [];
     for (const t of tables) {
-      const live = t.activeMapId ? await TableMap.findById(t.activeMapId).lean() : null;
+      const live = t.activeMapId ? await TableMap.findById(t.activeMapId).select(NO_IMAGE).lean() : null;
       out.push({ _id: t._id, name: t.name, description: t.description, status: t.status,
                  seats: t.seats.map(s => s.userId), live: playerView(live), updatedAt: t.updatedAt });
     }
@@ -163,7 +169,7 @@ router.patch('/:id/tokens/:tokenId/move', requireAuth, async (req, res) => {
     const table = await loadTable(req, res); if (!table) return;
     if (!table.seats.some(s => s.userId === String(req.userId))) return res.status(403).json({ error: 'You are not seated at this table' });
     if (!table.activeMapId) return res.status(409).json({ error: 'No live map' });
-    const map = await TableMap.findById(table.activeMapId);
+    const map = await TableMap.findById(table.activeMapId).select(NO_IMAGE);
     if (!map) return res.status(409).json({ error: 'No live map' });
     const tok = map.tokens.find(t => t.tokenId === req.params.tokenId);
     if (!tok) return res.status(404).json({ error: 'Token not found' });
@@ -217,7 +223,7 @@ router.get('/:id/live', requireAuth, async (req, res) => {
   try {
     const table = await loadTable(req, res); if (!table) return;
     if (!req.isAdmin && !seated(table, req.userId)) return res.status(403).json({ error: 'You are not seated at this table' });
-    const live = table.activeMapId ? await TableMap.findById(table.activeMapId) : null;
+    const live = table.activeMapId ? await TableMap.findById(table.activeMapId).select(NO_IMAGE).lean() : null;
     const now = Date.now();
     const cue = currentCue(table);
     const out = {
@@ -283,7 +289,7 @@ router.post('/:id/use-skill', requireAuth, async (req, res) => {
     const table = await loadTable(req, res); if (!table) return;
     if (!req.isAdmin && !seated(table, req.userId)) return res.status(403).json({ error: 'You are not seated at this table' });
     const b = req.body || {};
-    const map = table.activeMapId ? await TableMap.findById(table.activeMapId) : null;
+    const map = table.activeMapId ? await TableMap.findById(table.activeMapId).select(NO_IMAGE) : null;
     if (!map) return res.status(409).json({ error: 'No live map' });
 
     let actorName, skillName, types, from = null;
@@ -448,7 +454,7 @@ router.patch('/:id', async (req, res) => {
     if (activeMapId !== undefined) {
       if (activeMapId === null || activeMapId === '') table.activeMapId = null;
       else {
-        const map = await TableMap.findOne({ _id: activeMapId, tableId: table._id });
+        const map = await TableMap.findOne({ _id: activeMapId, tableId: table._id }).select('_id');
         if (!map) return res.status(400).json({ error: 'activeMapId is not a map on this table' });
         table.activeMapId = map._id;
         // a cue with trigger 'map-live' bound to this map starts the moment it goes live
@@ -519,7 +525,7 @@ router.post('/:id/maps', async (req, res) => {
 router.get('/:id/maps/:mapId', async (req, res) => {
   try {
     const table = await loadTable(req, res); if (!table) return;
-    const map = await loadMap(req, res, table); if (!map) return;
+    const map = await loadMap(req, res, table, { image: true }); if (!map) return;
     res.json(map);
   } catch (err) { fail(res, 'GET map', err); }
 });
@@ -528,7 +534,7 @@ router.get('/:id/maps/:mapId', async (req, res) => {
 router.patch('/:id/maps/:mapId', async (req, res) => {
   try {
     const table = await loadTable(req, res); if (!table) return;
-    const map = await loadMap(req, res, table); if (!map) return;
+    const map = await loadMap(req, res, table, { image: (req.body || {}).image !== undefined }); if (!map) return;
     const b = req.body || {};
     if (b.name != null) { if (!String(b.name).trim()) return res.status(400).json({ error: 'name cannot be empty' }); map.name = String(b.name).trim(); }
     if (b.image !== undefined) { const bad = imageProblem(b.image); if (bad) return res.status(400).json({ error: bad }); map.image = b.image || ''; }
