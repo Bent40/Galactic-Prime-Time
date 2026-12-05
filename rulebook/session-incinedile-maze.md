@@ -42,7 +42,7 @@ unchanged. They move from his statline into the **devices**:
 | Fire heals the body, doubles on the Network | the burning trash cans feed him | ✅ **kept.** The **Valve Room** starves him; the **Incinerator** kills him only once he is open |
 | Pressure Valves (5 / 7 / 19 radius) | HP thresholds | ✅ **kept, re-triggered:** a pressure clock instead of HP, and **every blast wrecks the maze** |
 | Dash goes in a straight line | a dodge test | ✅ **kept.** It is how you lure him into the **Pen** |
-| Death Valve footrace | 5 Moments to clear 19 hexes | ✅ **kept.** The furnace holds the blast for 5 Moments; the Lounge door is beside it |
+| Death Valve footrace | 5 Moments to clear 19 hexes | ✅ **kept.** The furnace holds the blast for 5 Moments; the way out is the stairs behind it |
 | Six-phase ladder, 50 HP race | the length of the fight | ⛔ **dropped.** This was the grind |
 
 ⭐ **And the spectacle bonus lands automatically.** T-9 pays +25%, doubled *"if the killing
@@ -75,7 +75,7 @@ elastic part: cut a station's detour or a cache and it shrinks by 15–20 minute
 | 7 | **The Valve Room** | encounter | Station 1: shut the gas, the cans go dark | 10–15 min |
 | 8 | **The Pen and the Hook** | encounter | Station 2: lure the dash into the Pen, drop the gate, hook the horns, crank | 25–35 min |
 | 9 | **The Incinerator** | encounter | Station 3: get him into the furnace, light it | 15–20 min |
-| 10 | **The Death Valve** | encounter | 5 Moments to get out of the Lounge door before the maze goes | 5–10 min |
+| 10 | **The Death Valve** | encounter | 5 Moments to get through the back of the incinerator to the stairs before the maze goes | 5–10 min |
 | 11 | **The Lounge opens** | reward | Payout, Silver box opened (all boxes open at once — §20), first look at the Lounge | 20–30 min |
 | | | | **Total** | **≈ 2h 27m – 3h 35m** |
 
@@ -141,7 +141,7 @@ axe lodged in his shoulder. Then he sprints off into the maze and the clock star
 ### 6–10 · The maze — see S-3 and S-4.
 
 ### 11 · The Lounge opens *(reward, 20–30 min)*
-The door at the top of the maze is the Lounge door. Payout (S-6), then **every held box
+The stairs behind the incinerator lead up to the Lounge. Payout (S-6), then **every held box
 opens at once** (§20 house rule), so the Silver box and anything bought sealed come out
 together. Brief first look at the Lounge and its modules; the deep Lounge session is next
 time.
@@ -246,7 +246,7 @@ meat hook.
   1 Moment, and it is theirs.
 
 ### Station 3 · The Incinerator
-The maze's exit wall is a furnace with a hatch, beside the Lounge door. **Get him inside**
+The maze's exit wall is a furnace with a hatch, and 🔒 **the way out is through the back of it, where the stairs are** (Ben, 2026-12-05). That passage is **always open**. **Get him inside**
 (he goes toward heat — light it, or stand in front of it), **slam the hatch, light the
 burner.**
 - **Network exposed:** fire doubles on it and the furnace is a lot of fire. **He dies.**
@@ -256,7 +256,7 @@ burner.**
 
 ### The Death Valve
 His death sets off Valve III (T-9: 19-hex radius, instant kill). **The furnace holds it for
-5 Moments**, then the maze goes. The Lounge door is right there; the run is short unless
+5 Moments**, then the maze goes. The stairs are right behind it; the run is short unless
 someone is still back in the Pen collecting chips.
 
 ---
@@ -321,11 +321,12 @@ had planned."* What was already planned for the tutorial boss, all of it in the 
 
 | reward | source | where it is tonight | recipient |
 |---|---|---|---|
-| **5 Upgrade Tokens** | §19.1 boss payout, Neighbourhood | **Five sponsor chips glued along his spine.** One falls off per wall crash, two per vent; the rest come off at the kill | whoever picks each up |
+| **5 Upgrade Tokens — the room** | 🔒 room clear (Ben, 2026-12-05) | **At the top of the stairs**, for finishing the maze whether or not he is dead | party |
+| **5 Upgrade Tokens — the boss** | §19.1 boss payout, Neighbourhood · **extra** | **Five sponsor chips glued along his spine.** One falls off per wall crash, two per vent; the rest come off at the kill | whoever picks each up |
 | **Fire Axe "Retired Hero"** (Quality, 3 Bleed, pre-affixed Chilling) | A-4 Silver box → ✅ **moved** | **Lodged in his shoulder** — a previous contestant's. The plaque says *"for valor."* Pulled out at the Pen. 🔒 **If it is still in him when he burns, it burns with him** | whoever pulls it |
 | **The Horns** | ✅ **an item** (Ben, 2026-12-05) | **On his head** until the Hook tears them off. ⚖ Stat proposal: a Basic helm, Crush, with his mycelium still in the glue (the tutorial's second growth item). Not seeded | whoever holds the chain |
 | **Mycelium-Threaded Hide** (F1 material) | his carve, `items-materials-f1.js` | Off the body after the kill | party |
-| **Silver Incinedile Box** — Mycelium Core · Flamehide Wrap · 1d3 Bronze consumables | A-4 (minus the axe, now on him) | Paid at the Lounge door, opened inside | party picks (box flow) |
+| **Silver Incinedile Box** — Mycelium Core · Flamehide Wrap · 1d3 Bronze consumables | A-4 (minus the axe, now on him) | Paid at the top of the stairs, opened inside | party picks (box flow) |
 | **Caches** — 1 Bronze consumable each (Burn Gel weighted) | A-1 pool | **Six dead ends** on the map; Philip's moss reads them damp | finder |
 | **The Lounge** | §20 | Through the door | everyone |
 | Spectacle +25%, doubled for the furnace | T-9 / §17.8 | Automatic if they use the Incinerator | — |
@@ -337,13 +338,16 @@ box is two items plus consumables instead of three. A-4 carries the change.
 fireproof, and they drop into the ash tray); **the axe does not** if nobody pulled it.
 Strip him first.
 
-🔒 **Sprinting through is allowed and pays** (Ben, 2026-12-05). The maze **replaces** the
-October forfeit option. A party that just runs the labyrinth to the Lounge door still gets
-**the Lounge and the basic bits**: the Silver box at the door, and whatever caches and
-dropped chips they picked up on the way. What it leaves behind is what is **still on
-him**: the axe, the horns, the remaining chips, the carve and the doubled spectacle. ⚖ The
-door opens for a runner because the show needs the episode to end; the GM can have the
-announcer grumble about it.
+🔒 **THE REWARD SPLIT (Ben, 2026-12-05).** The maze **replaces** the October forfeit option.
+Either way the party has to deal with him inside the maze, but **the exit through the back
+of the incinerator is always open**, so finishing the room never depends on killing him.
+- **Finishing the room pays:** the Lounge, the basic rewards (the Silver box) and **5 UT**,
+  plus whatever caches and dropped chips they picked up on the way.
+- **Killing him pays extra:** **another 5 UT** (the chips still on his spine), **the Fire
+  Axe**, **his carve** (Mycelium-Threaded Hide) and the horns, plus the doubled spectacle.
+
+⭐ So the kill is a real choice, not the price of leaving: a party that runs gets home with
+the Lounge and half the tokens, and a party that does the stations doubles them.
 
 ⭐ **The chips make greed a tactic.** A wall crash or a vent drops a token into the rubble
 where he just was; picking it up means going where he is. Nobody has to explain that.
