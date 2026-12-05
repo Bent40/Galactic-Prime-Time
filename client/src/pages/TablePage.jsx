@@ -13,6 +13,7 @@ import useTableSocket from '../table/useTableSocket.js';
 import usePings from '../table/usePings.js';
 import RecordingBanner from '../table/RecordingBanner.jsx';
 import { moveCost } from '../table/hex.js';
+import { effectiveMaxHp } from '../constants.js';
 
 /**
  * /table — the PLAYER's seat. Shows the table they are seated at (a picker if several),
@@ -130,7 +131,7 @@ export default function TablePage() {
           {(live?.seats || []).map(uid => { const p = uid === String(auth.userId) ? { displayName: sheet?.identity?.name || auth.username } : players.find(x => x.userId === uid); return <div key={uid} className="row"><span className="dot on" /><span className="nm">{p?.displayName || p?.username || uid}</span></div>; })}
           <h3 style={{ marginTop: 12 }}>My body</h3>
           {sheet ? (
-            <div className="partsbox">{(sheet.bodyParts || []).map(p => <div key={p.id} className={`part${p.lethal ? ' lethal' : ''}`}><span>{p.name}</span><b>{p.currentHp}/{p.maxHp}</b></div>)}</div>
+            <div className="partsbox">{(sheet.bodyParts || []).map(p => <div key={p.id} className={`part${p.lethal ? ' lethal' : ''}`}><span>{p.name}</span><b>{p.currentHp}/{effectiveMaxHp(p, sheet)}</b></div>)}</div>
           ) : <div className="hint">No sheet loaded.</div>}
           {!myToken && map && <div className="hint" style={{ marginTop: 8 }}>You have no token on this map yet — the GM places it.</div>}
         </aside>

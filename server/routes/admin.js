@@ -10,6 +10,7 @@ const { enrichSkills } = require('../utils/skillUtils');
 const { notifyChat } = require('../realtime');
 const { normDamageTypes } = require('../skill-fx');
 
+const { effectiveMaxHp } = require('../utils/partHp');
 const router = express.Router();
 
 // The four traits a level point may be spent on (§3.1 — one unified pool).
@@ -512,7 +513,7 @@ router.patch('/players/:userId/parts/:partId', async (req, res) => {
     const part = parts.find(p => String(p.id) === String(req.params.partId) || p.name === req.params.partId);
     if (!part) return res.status(404).json({ error: 'Body part not found' });
     const b = req.body || {};
-    const max = Number(part.maxHp) || 0;
+    const max = effectiveMaxHp(part, state);   // L-18: the size base plus the trait-point bonus
     if (b.currentHp != null) part.currentHp = Math.max(0, Math.min(max || Infinity, Number(b.currentHp) || 0));
     if (b.delta != null) part.currentHp = Math.max(0, Math.min(max || Infinity, (Number(part.currentHp) || 0) + (Number(b.delta) || 0)));
     if (Array.isArray(b.conditions)) part.conditions = b.conditions.filter(c => c && c.text).map(c => ({ id: c.id || Date.now() + Math.floor(Math.random() * 1e6), text: String(c.text), tier: Math.max(1, Math.min(4, Number(c.tier) || 1)) }));
