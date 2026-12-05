@@ -152,6 +152,7 @@ export default function TablesSection({ token, players, showToast }) {
               </select>
               <span style={{ flex: 1 }} />
               <Link to={`/gm/${sel._id}`} className="btn btn-gold btn-sm" target="_blank">🎲 Open the GM table</Link>
+              <Link to={`/lounge?table=${sel._id}`} className="btn btn-gold btn-sm" target="_blank">🏝 The Lounge</Link>
               <button className="btn btn-danger btn-sm" onClick={deleteTable}>Delete table</button>
             </div>
             <input className="fi" placeholder="Description (players see this)" defaultValue={sel.description} key={'d' + sel._id} onBlur={e => e.target.value !== sel.description && patchTable({ description: e.target.value })} style={{ marginTop: 8 }} />

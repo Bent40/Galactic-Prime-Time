@@ -2628,6 +2628,25 @@ approval): https://claude.ai/artifact/SB1CqERqWCGcayvbUANJWv
 - ✅ **Pre-existing test failure closed:** `test-skill-library.js` still asserted the
   `animalOnly` boolean that 2026-09-19 replaced with `raceLock`; now 17/17.
 
+## 🏝 THE LOUNGE — the party's island (BUILT 2026-12-05, mockup approved)
+
+`/lounge` (player, from the sheet's 🏝 button) · `/lounge?table=<id>` (GM, from the Tables
+section). A painted floating island with one plot per §20.3 module; click a plot for its
+three levels; **Build** raises it one level and every open screen sees it **beamed in**.
+- 🔒 **THE PARTY POOL (owner, 2026-12-05):** Build spends `Table.lounge.ut`; players
+  **deposit** from their own sheet (`state.tokens.upgrade`). Build is ONE conditional update
+  (module level unchanged AND pool ≥ cost), so a double click cannot pay twice. ⚠️ A deposit
+  writes the sheet server-side, so it has the GM-grant hazard: an open, DIRTY sheet writes
+  its old UT back on autosave.
+- **GM:** opens the gate (`lounge.open`, closed by default — it opens when the tutorial room
+  is cleared), sets the pool, sets any level for free. Routes: `server/routes/lounge.js`
+  (`/api/lounge/:tableId`, `/deposit`, `/build`, GM `PATCH`).
+- **Catalog lives twice** — `server/lounge.js` (ids, prices, auto, levels) and
+  `client/src/lounge/catalog.js` (+ text and plot x/y in % of the island). **202 tests**
+  (`node server/test-lounge.js`) fail if they disagree. L1 = unlock price, L2 = 5, L3 = 15.
+- **Art:** `client/public/lounge/island.jpg` + `<moduleId>.png`, generated with Anima on
+  Ben's PC (`tools/lounge/`); the page falls back to cards and a drawn island without them.
+
 ## 📜 THE SCRIPT TAB — GM session planner (BUILT 2026-12-01, mockup approved)
 
 Admin panel → **Script**. Pick a table, then a session; a session is an ordered list of

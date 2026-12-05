@@ -1788,6 +1788,10 @@ Every purchasable module has three levels: **L1** = what the unlock price buys
 (unlock prices are in the module table) · **L2 = 5 Upgrade Tokens** · **L3 = 15 Upgrade
 Tokens**. The Lounge is where Upgrade Tokens go to die — happily.
 
+🔒 **The Lounge spends from a PARTY POOL** (ruled 2026-12-05). Contestants deposit Upgrade
+Tokens from their own holdings into the pool, and every unlock and level is paid from it.
+What a contestant keeps on their own sheet is theirs for everything else (§16, §20.1).
+
 ### 20.3 The modules
 
 **Living Facilities**

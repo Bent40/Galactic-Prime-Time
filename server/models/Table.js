@@ -55,7 +55,30 @@ const fxSchema = new mongoose.Schema({
   at:   { type: Date, default: Date.now },
 }, { _id: false });
 
+// The Lounge (§20, built 2026-12-05). One per table: the party's floating island.
+// `levels` maps a module id (server/lounge.js) to 0–3; absent = empty lot (an `auto`
+// module reads as L1 anyway). `open` is the GM's switch — the Lounge unlocks when the
+// tutorial boss's room is finished, so players see a closed gate until then.
+// `ut` is the PARTY POOL (owner, 2026-12-05): players deposit into it from their own
+// sheets, and Build spends from it. `log` is every Build and deposit, newest last.
+const loungeLogSchema = new mongoose.Schema({
+  kind:     { type: String, enum: ['build', 'deposit', 'gm'], default: 'build' },
+  moduleId: { type: String, default: '' },
+  level:    { type: Number, default: 0 },
+  cost:     { type: Number, default: 0 },      // UT out of the pool (build) or into it (deposit)
+  by:       { type: String, default: '' },     // userId, or 'gm' for a GM set
+  name:     { type: String, default: '' },     // the player's character name at the time
+  at:       { type: Date, default: Date.now },
+}, { _id: false });
+const loungeSchema = new mongoose.Schema({
+  open:   { type: Boolean, default: false },
+  ut:     { type: Number, default: 0, min: 0 },
+  levels: { type: mongoose.Schema.Types.Mixed, default: () => ({}) },
+  log:    { type: [loungeLogSchema], default: [] },
+}, { _id: false, minimize: false });
+
 const tableSchema = new mongoose.Schema({
+  lounge: { type: loungeSchema, default: () => ({}) },
   cues:  { type: [cueSchema], default: [] },
   sound: { type: soundStateSchema, default: () => ({}) },
   fx:    { type: [fxSchema], default: [] },

@@ -1,0 +1,213 @@
+[
+ {
+  "name": "island",
+  "w": 1536,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a large floating island seen from above at a three-quarter angle, drifting in a dark starry night sky, flat grassy top with paved paths and about twenty empty square building plots marked out, a round central plaza, rocky underside with hanging roots and small rocks floating beneath, no buildings, wide establishing shot, anime background art, painterly, masterpiece, best quality"
+ },
+ {
+  "name": "plaza",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a small shop kiosk shaped like a giant grey mushroom, fungal cap as the roof, a counter with shelves of goods, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "door",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a tall ornate metal portal door set in a stone arch, the doorway glowing pale blue, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "rest",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a small tiled public restroom block with two doors and a security camera on the roof, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "dorm",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a two-storey dormitory block with rows of lit windows and bunk beds visible inside, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "med",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a clean white clinic building with a red cross sign and glass sliding doors, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "kitchen",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a retro diner kitchen building with a chimney, steam and a neon fork sign, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "farm",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a small red barn with a fenced paddock, a few animals and rows of crops, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "forge",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a blacksmith forge workshop with an anvil out front and a glowing furnace chimney, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "gold",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a jeweller's workshop with gold trim and a large ring-shaped sign, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "meld",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "an industrial shed with a huge hydraulic press fusing two metal plates together, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "fab",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a large industrial building housing a giant 3D printer gantry, printed parts on shelves, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "altar",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "an open stone altar platform with glowing runes and floating crystals above it, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "tower",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a slim wizard tower with a blue conical roof, stars and a crescent moon on it, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "gem",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "an open pavilion housing a giant faceted glowing gemstone on a pedestal, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "tattoo",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a tattoo parlour storefront with a neon needle sign and a striped awning, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "surgeon",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a sterile white surgery building, operating lamps visible through big windows, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "aug",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a cybernetics workshop with a robotic arm sign and spare mechanical limbs on racks, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "bike",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a motorcycle garage with a roll-up door and motorbikes parked outside, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "car",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a car garage with a hydraulic lift and a car parked outside, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ },
+ {
+  "name": "armory",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "prompt": "a fortified military hangar with an armored vehicle parked at its door, isometric three-quarter view game building asset, a single building standing on a small round patch of grass and paving, centered, whole building in frame, plain pure white background, clean cel shading, crisp outlines, retro-futuristic reality TV studio aesthetic, small studio spotlights and security cameras, masterpiece, best quality"
+ }
+]
