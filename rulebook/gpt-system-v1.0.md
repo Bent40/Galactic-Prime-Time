@@ -1,6 +1,9 @@
 # GALACTIC PRIME TIME — System Rulebook
 
-**Version 1.15** · 2026-09-23 — **the free move is FOUR spaces** (§5.5): a contestant
+**Version 1.16** · 2026-12-05 — **the Lounge has a guide and the Restrooms are back**
+(§20): the guide is **Mycelius Chrom**, the store's shopkeeper and the party's mentor,
+and the Restrooms sit in the Living Facilities.
+*Previously —* **1.15** · 2026-09-23, **the free move is FOUR spaces** (§5.5): a contestant
 moves 1–4 spaces as their free action, and a longer move costs `ceil((spaces − 4) / 4)`
 Moments. Slowed still cuts the allowance to 1 (§11).
 *Previously —* **1.14** · 2026-09-22, **`scent` becomes `sensory`** (§4.5), covering every
@@ -1765,7 +1768,10 @@ The party's corporate-controlled modular base; unlocks after the Tutorial Boss.
 > content in the house.
 
 **House rules:** no entry during combat; all Loot Boxes must be opened inside, and
-opening opens ALL held boxes simultaneously; a guide is available; overstaying
+opening opens ALL held boxes simultaneously; a guide is available — **Mycelius Chrom**,
+the same figure who keeps the tutorial store and acts as the party's mentor (ruled
+2026-12-05), so the face that sold them their first kit is the one who shows them the
+house; overstaying
 past all pretense of content → ejection + 24h re-entry lock; fully monitored
 24/7 — higher levels mean more surveillance.
 
@@ -1788,6 +1794,7 @@ Tokens**. The Lounge is where Upgrade Tokens go to die — happily.
 
 | Module (unlock) | L1 | L2 | L3 |
 |---|---|---|---|
+| Restrooms (auto) | Monitored. The Corporation thanks you for your compliance. Part of the living areas (ruled 2026-12-05) | — | — |
 | Dormitories (auto) | Free rest: resolvable conditions resolve over downtime; +1 HP per part per downtime | — | — |
 | **Med Bay** (auto) | The full medical restore, invoiced: `Floor × 2^claims` UT (§16). Bleed-out stabilization always free | Bulk rate: heal the whole party for the sum minus the cheapest member's bill | Premium plan: first claim each floor at half price; recovery spa doubles the free-rest trickle |
 | Kitchen (5 UT) | **1 Meal** per contestant per deployment: eating (1 Moment) removes Exhausted T1 or delays Exhausted one advancement | Personal chef: 2 Meals; pre-deployment boon — the party is immune to Exhausted until the run's first Clock reset | Five-star gastronomy: feast episodes earn hype during downtime; meals also delay Infected; one bespoke dish per contestant per floor grants a chosen first-Clock boon (Exhausted immunity · +1 free-move space · Shock T1 immunity) |
