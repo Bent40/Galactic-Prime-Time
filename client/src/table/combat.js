@@ -1,3 +1,5 @@
+import { cellsWithin, hexDistance, key } from './hex.js';
+
 /**
  * combat.js — pure helpers the GM table uses to keep a fight tidy. No React.
  *
@@ -16,4 +18,36 @@ export function isDefeated(tok) {
 
 export function defeatedTokens(tokens) {
   return (tokens || []).filter(isDefeated);
+}
+
+/**
+ * Where a pack lands: `count` free hexes nearest the clicked one, the clicked hex first,
+ * then outward ring by ring. A hex already holding a token is skipped, so twelve
+ * roach-dogs spread into a clump instead of stacking on one hex. If the grid runs out
+ * (a corner, a full room), the rest share the clicked hex rather than vanishing.
+ */
+export function placeCells(at, count, grid, occupied = []) {
+  const n = Math.max(0, Math.floor(count) || 0);
+  if (!n) return [];
+  const taken = new Set(occupied.map(c => key(c)));
+  const out = [];
+  for (let r = 0; out.length < n && r <= 12; r++) {
+    const ring = cellsWithin(at, r, grid).filter(c => hexDistance(c, at) === r)
+      .sort((a, b) => a.row - b.row || a.col - b.col);
+    for (const c of ring) {
+      if (out.length >= n) break;
+      const k = key(c);
+      if (!taken.has(k)) { taken.add(k); out.push({ col: c.col, row: c.row }); }
+    }
+  }
+  while (out.length < n) out.push({ col: at.col, row: at.row });
+  return out;
+}
+
+/** Names for a pack: "Roach-dog 3", "Roach-dog 4"… continuing after the ones already on the map. */
+export function packNames(base, count, existing = []) {
+  const n = Math.max(0, Math.floor(count) || 0);
+  const already = existing.length;
+  if (n === 1 && !already) return [base];
+  return Array.from({ length: n }, (_, i) => `${base} ${already + i + 1}`);
 }

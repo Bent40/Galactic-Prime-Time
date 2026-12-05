@@ -955,3 +955,10 @@ h1.topbar-title { margin: 0; }
 .award-body small { display: block; color: var(--muted-text); font-size: 11px; margin-top: 2px; }
 .recap details { margin-top: 8px; font-size: 12px; }
 @media (max-width: 760px) { .booth-grid { grid-template-columns: minmax(0, 1fr); } .booth-wrap { max-height: none; } }
+/* GM table: damage amount + pack placement (2026-12-05) */
+.amtrow, .packrow { display: flex; align-items: center; gap: 4px; margin: 4px 0 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted-text); }
+.amtrow input, .packrow input[type=number] { width: 52px; padding: 2px 5px; font-size: 12px; }
+.amtrow .tool { background: none; border: 1px solid var(--border); color: var(--muted-text); border-radius: 3px; padding: 1px 6px; font-weight: 700; font-size: 10px; font-family: inherit; cursor: pointer; }
+.amtrow .tool.on { color: var(--cyan); border-color: var(--cyan); }
+.packrow .chk { display: flex; align-items: center; gap: 3px; cursor: pointer; }
+.addlist .add.on { border-color: var(--cyan); color: var(--cyan); }

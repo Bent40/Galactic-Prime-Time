@@ -518,6 +518,7 @@ router.patch('/players/:userId/parts/:partId', async (req, res) => {
     if (b.currentHp != null) part.currentHp = Math.max(0, Math.min(max || Infinity, Number(b.currentHp) || 0));
     if (b.delta != null) part.currentHp = Math.max(0, Math.min(max || Infinity, (Number(part.currentHp) || 0) + (Number(b.delta) || 0)));
     if (Array.isArray(b.conditions)) part.conditions = b.conditions.filter(c => c && c.text).map(c => ({ id: c.id || Date.now() + Math.floor(Math.random() * 1e6), text: String(c.text), tier: Math.max(1, Math.min(4, Number(c.tier) || 1)) }));
+    part.gmAt = Date.now();   // utils/gmParts.js: a player save that never saw this keeps it
     await Character.findOneAndUpdate({ userId: req.params.userId }, { state });
     res.json({ ok: true, part });
   } catch (err) {
