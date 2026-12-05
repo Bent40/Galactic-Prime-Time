@@ -79,6 +79,20 @@ function imageProblem(image) {
 // Slice by code point, not UTF-16 unit, so an emoji is never cut in half.
 function cpSlice(v, n) { return Array.from(String(v)).slice(0, n).join(''); }
 
+// A part's conditions: { text, tier 1–4 }, at most 12, no blank names, one row per name.
+function normPartConditions(list) {
+  if (!Array.isArray(list)) return [];
+  const out = [], seen = new Set();
+  for (const c of list) {
+    const text = cpSlice(String((c && c.text) || '').trim(), 40);
+    if (!text || seen.has(text.toLowerCase())) continue;
+    seen.add(text.toLowerCase());
+    out.push({ text, tier: Math.max(1, Math.min(4, Math.round(num(c.tier, 1)) || 1)) });
+    if (out.length >= 12) break;
+  }
+  return out;
+}
+
 function normToken(input, existing = {}) {
   const t = { ...existing };
   if (input.name != null) t.name = cpSlice(input.name, 60);
@@ -98,6 +112,7 @@ function normToken(input, existing = {}) {
       maxHp: Math.max(0, num(p.maxHp)),
       currentHp: Math.min(Math.max(0, num(p.maxHp)), Math.max(0, num(p.currentHp, num(p.maxHp)))),
       lethal: !!p.lethal,
+      conditions: normPartConditions(p.conditions),
     }));
   }
   return t;

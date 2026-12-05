@@ -2628,6 +2628,25 @@ approval): https://claude.ai/artifact/SB1CqERqWCGcayvbUANJWv
   `gmAt`; `POST /api/character` keeps a stored part whose `gmAt` is newer than the incoming copy's
   (`utils/gmParts.js`, `node server/test-gm-parts.js`) and replies `kept`, which makes the sheet
   drop its version and re-read.
+- 🕒 **COMBAT CLOCK + STATLINE + PART CONDITIONS ON THE GM TABLE (2026-12-05, mockup approved).**
+  The rail above the board is now **`table/CombatClock.jsx`**: add tokens to the Clock (selected,
+  or "+ all on map"), ✕ to take one off, start a fight (Clock 1 · Moment 10; a surprised side
+  enters at **8** minor / **5** full, §5.2), ties-go-to Party/Enemies, and **declare** an action
+  with a cost → next action at `current − cost` with the wrap (§5.3); cost 2+ is a **windup**
+  bar, Exposed until its Moment, cleared when the Clock leaves it. Removing a token from the
+  map removes its row; hiding a token hides its row from players (`GET /api/tracker` drops
+  hidden rows and the log for non-admins). Arithmetic in **`server/clock.js`** (pure).
+  ⚠️ **`PATCH /api/tracker/advance` now COUNTS DOWN 10 → 1** per §5.1 (it counted UP 0 → 10,
+  against the book) — the Admin → Moment Tracker tab's Advance follows. New routes: `/start`,
+  `/act`, `/settings`, `/entries/remove`, bulk `POST /entries {entries:[…]}` (dedupes by
+  `tokenId`). **Statline:** `table/EnemyStatline.jsx` + pure `statline.js` — signature, weak,
+  heals, resists, wards (cause + removal), phases, GM notes, read from the enemy library.
+  **Part conditions:** `table/partConditions.js` — pick a condition, "+" on a part gives T1 /
+  raises it, −/+/× per chip, T1–T4; players' go through the parts PATCH (`gmAt`-stamped), enemy
+  tokens' parts now carry `conditions[{text,tier}]` (`normPartConditions`). Each part shows
+  what its tiers cost (§12.6 highest flat tier; §21.6 Force per tier on an arm). Tests:
+  `node server/test-tracker.js` (51) · table client 202 · test-tables 163. Smoke-rendered in
+  headless Chromium against stubbed `/api` (no DB): no runtime errors.
 - 🔴 **Honest limits:** no MongoDB in the container, so **a logged-in table with a real map has
   not been seen** — headless Chromium loads all three routes without runtime errors and every suite
   is green (122 tables · 19 skill-fx · 22 realtime · 140 table-client · the rest unchanged). The GM page shows the LIVE map

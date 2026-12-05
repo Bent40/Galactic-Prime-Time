@@ -127,6 +127,11 @@ const eq = (label, got, want) => check(label, JSON.stringify(got) === JSON.strin
   r = await call('POST', `/${T}/maps/${M1}/tokens`, { name: 'The Kindler', kind: 'enemy', refId: 'e1', color: 'red', tier: 'elite', col: 18, row: 5, hidden: true });
   eq('bad colour falls back', r.body.color, '#94a6c6'); const TOK_K = r.body.tokenId;
   r = await call('POST', `/${T}/maps/${M1}/tokens`, { kind: 'marker' }); eq('token without name → 400', r.status, 400);
+  // §8.2 per-part conditions on an enemy token (2026-12-05)
+  r = await call('PATCH', `/${T}/maps/${M1}/tokens/${TOK_K}`, { parts: [{ name: 'Left Hand', maxHp: 30, currentHp: 30, conditions: [{ text: ' Bleeding ', tier: 2 }, { text: 'bleeding', tier: 1 }, { text: 'Burn', tier: 9 }, { text: '', tier: 1 }, 'junk'] }] });
+  eq('part conditions: trimmed, deduped by name, tier clamped to 4, blanks dropped', r.body.parts?.[0]?.conditions, [{ text: 'Bleeding', tier: 2 }, { text: 'Burn', tier: 4 }]);
+  r = await call('PATCH', `/${T}/maps/${M1}/tokens/${TOK_K}`, { parts: [{ name: 'Left Hand', maxHp: 30, currentHp: 30 }] });
+  eq('a part sent without conditions has none', r.body.parts?.[0]?.conditions, []);
   r = await call('POST', `/${T}/maps/${M1}/tokens`, { name: 'x', kind: 'dragon' }); eq('unknown kind → marker', r.body.kind, 'marker');
   r = await call('PATCH', `/${T}/maps/${M1}/tokens/${TOK_K}`, { hidden: false, parts: [{ name: 'Torso', maxHp: 20, currentHp: 12 }] });
   eq('token PATCH keeps unnamed fields', r.body.name, 'The Kindler'); eq('token PATCH reveals', r.body.hidden, false); eq('token PATCH sets parts', r.body.parts[0].currentHp, 12);

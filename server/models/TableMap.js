@@ -25,6 +25,9 @@ const partSchema = new mongoose.Schema({
   currentHp: { type: Number, default: 0 },
   maxHp:     { type: Number, default: 0 },
   lethal:    { type: Boolean, default: false },
+  // §8.2 conditions on THIS part, each { text, tier 1–4 } — the same shape a player
+  // sheet's bodyParts[].conditions uses, so one panel edits both (2026-12-05).
+  conditions: { type: [{ _id: false, text: String, tier: Number }], default: [] },
 }, { _id: false });
 
 const tokenSchema = new mongoose.Schema({
