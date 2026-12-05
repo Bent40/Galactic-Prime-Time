@@ -4,8 +4,7 @@ import { uid } from '../../constants.js';
 import {
   BEAT_KINDS, REWARD_KINDS, AUTO_GIVE, beatKind, recipientLabel, recipients, playerLabel,
   outstanding, isFullyGiven, handouts, enemyBudget, enemiesOnDeck, previousSession,
-  progress, newBeat, tagEntry, clock,
-} from '../../sessionScript.js';
+  progress, newBeat, tagEntry, clock, importSession } from '../../sessionScript.js';
 
 // GM Script tab — plan a session as an ordered list of beats (Prep), then run it
 // at the table: tick beats, hand out planned rewards, log notes, write a recap.
@@ -72,6 +71,23 @@ export default function ScriptSection({ token, players = [], enemies = [], showT
     setSelectedId(d._id); adopt(d); setMode('prep');
   }
 
+  // Load a session plan from a .json file (see importSession). It lands on the table
+  // picked above, as a fresh planned session; library matches are by name.
+  async function importFile(e) {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    let parsed;
+    try { parsed = importSession(JSON.parse(await file.text()), { items, tags, enemies, makeId: uid }); }
+    catch (err) { return showToast(`Could not read that file: ${err.message}`, 'err'); }
+    const d = await api('/api/sessions', { method: 'POST', body: JSON.stringify({ ...parsed.body, tableId }) });
+    if (d.error) return showToast(d.error, 'err');
+    setSessions(list => [d, ...list]); setSelectedId(d._id); adopt(d); setMode('prep');
+    showToast(parsed.unresolved.length
+      ? `Imported. Not found in the library, pick in Prep: ${parsed.unresolved.join(', ')}`
+      : `Imported "${d.title}" with ${d.beats.length} beats`);
+  }
+
   async function duplicate() {
     if (!session) return;
     const beats = session.beats.map(b => ({ ...b, beatId: uid(), done: false, rewards: b.rewards.map(r => ({ ...r, rewardId: uid(), given: [] })) }));
@@ -119,6 +135,10 @@ export default function ScriptSection({ token, players = [], enemies = [], showT
           </select>
         </label>
         <button className="btn btn-cyan" onClick={create}>+ New session</button>
+        <label className="btn" style={{ textAlign: 'center', cursor: 'pointer' }}>
+          ⇪ Import session (.json)
+          <input type="file" accept=".json,application/json" onChange={importFile} style={{ display: 'none' }} />
+        </label>
         {sessions.map(s => {
           const p = progress(s.beats);
           return (

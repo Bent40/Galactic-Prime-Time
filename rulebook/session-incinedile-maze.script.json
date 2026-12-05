@@ -1,0 +1,185 @@
+{
+ "session": {
+  "title": "The Incinedile Maze (tutorial exit)",
+  "floor": "0",
+  "summary": "Tutorial exit, ~3½ h (budget a bit over 4). Table: Filipe, Sasha, Mario and the new player's character (XQUEZ/T retired). The party crosses a maze while the Incinedile hunts them, discovers their parasites, and uses three stations (Valve Room, Pen + Hook, Incinerator) to kill him and open the Lounge. Full plan: session-incinedile-maze.md. Maps: incinedile-maze-gm.png (GM) and incinedile-maze-player.png (VTT, fog on), grid size 28, 40×34.",
+  "beats": [
+   {
+    "kind": "scene",
+    "title": "Aftermath of the hatchery",
+    "body": "⏱ 10–15 min\nThe goo is gone; the islands are just floor now. Little Bro's whip is on the ground; whatever the brothers left goes to the party. The three store coupons each are already spent, so nothing to hand out. If the Brood-Sling survived, the clutch is still here: leave it as a question.",
+    "gmOnly": false,
+    "enemies": [],
+    "rewards": [
+     {
+      "kind": "other",
+      "name": "Little Bro's whip",
+      "to": "party",
+      "detail": "T-6 drop"
+     }
+    ]
+   },
+   {
+    "kind": "reveal",
+    "title": "Something moves under the skin",
+    "body": "⏱ 15–25 min (likely to run long)\nQuiet moment before the boss. One at a time, each contestant feels theirs. Filipe's is already the black moss (Gravemoss). For the others: describe a stir (warmth, a pulse, something turning under the skin) and ask \"what do you do?\" What they do decides what it becomes, one type per player:\n• show it off / take it into danger → Dread-Eye (danger)\n• talk to it, question it, lie to it → Falsewort (sincerity)\n• feed it, bargain, offer something → The Beggar (want)\n• ignore it, wait, study it → Ringworm (age)\n• fear it → Gravemoss is taken, so use the nearest fit of what else they did\nThe new player's character arrives here and gets the sealed fifth specimen.\nNever say a number, never name the gauge.",
+    "gmOnly": false,
+    "enemies": [],
+    "rewards": [
+     {
+      "kind": "other",
+      "name": "Parasite (one per player, by treatment)",
+      "to": "each",
+      "detail": "Dread-Eye · Falsewort · The Beggar · Ringworm; Filipe already has Gravemoss"
+     }
+    ]
+   },
+   {
+    "kind": "scene",
+    "title": "Last call at the store",
+    "body": "⏱ 2–5 min\nThe store closes when the Lounge unlocks (§19.3) — tonight. The announcer says \"last call\" once; anyone with UT left can buy. No coupon scene.",
+    "gmOnly": false,
+    "enemies": [],
+    "rewards": []
+   },
+   {
+    "kind": "scene",
+    "title": "The singing corpses",
+    "body": "⏱ 10 min\nGates close, everything freezes, \"Party vs. Boss\", spotlight up. The band in the cage above the maze is dead and still playing: the mycelium wears them. They sing the show's kill-tally recap for the viewers outside, listing what the party killed on the way here (the roach-dogs, the brothers by name).\n• Filipe's moss fruits hard the moment the spotlight hits the cage: he learns the band is dead before anyone says it.\n• Announcer's rules, plainly: get across, use what you find, the door at the far end opens when he's done. Do NOT say what the devices do.",
+    "gmOnly": false,
+    "enemies": [],
+    "rewards": []
+   },
+   {
+    "kind": "reveal",
+    "title": "The Horns",
+    "body": "⏱ 5 min\nHe comes up out of the Lair under the cage: a crocodile with minotaur horns glued to its head, a rushed, botched production job (the show needed a minotaur for a labyrinth). The glue has gone grey and stringy and grown into the skull; the camera catches the seams. He wears the prizes: five sponsor chips along his spine, an axe lodged in his shoulder. Then he sprints off into the maze and the clock starts.",
+    "gmOnly": false,
+    "enemies": [],
+    "rewards": [
+     {
+      "kind": "other",
+      "name": "5 sponsor chips (5 UT) on his spine",
+      "to": "tbd",
+      "detail": "1 falls off per wall crash, 2 per vent, the rest at the kill. Survive the furnace (fireproof). Extra pay for killing him."
+     },
+     {
+      "kind": "item",
+      "name": "Fire Axe \"Retired Hero\"",
+      "to": "tbd",
+      "detail": "Lodged in his shoulder; pull it while he is penned (1 Moment, adjacent). Burns with him if still in him."
+     },
+     {
+      "kind": "other",
+      "name": "The Horns (helm)",
+      "to": "tbd",
+      "detail": "Whoever holds the Hook chain. Proposed Basic helm, Crush, mycelium in the glue; not seeded."
+     }
+    ]
+   },
+   {
+    "kind": "encounter",
+    "title": "The Maze — first leg",
+    "body": "⏱ 30–40 min\nEntrance (south) → Valve Room (west). First contact; learning the hunt rules.\nHUNT RULES: starts in the Lair; moves 8 hexes/Moment. Goes toward heat and noise, else patrols toward the last contestant seen. Sees a contestant in a straight line within 10 hexes → Moment 1 flamethrower (10-hex cone, 3 Burn to all in it), Moment 2 Dash down that line (6 Crush, knocks aside). Dash into a wall → wall breaks, he's stunned 1 Moment, 1 chip falls off. Death Spin only in a dead end (the caches are in dead ends). Two corners break line of sight.\nPRESSURE: +1 per Clock, +1 each time fed fire. At 4: runs to the NEAREST fixed vent pipe (west / east / south, marked on both maps), steam 1 Moment before, blows: 5-hex radius, instant KO, walls → rubble. At 8: same, 7-hex radius. Each vent sheds 2 chips. Drop a rubble marker on the VTT.\nStill a T-9 creature: puppet warded (universal 6); Bleed T2 or 7+ Force in one hit opens the network.\nIf the table goes quiet a full Clock, he crosses the Lair to the loudest room. Sasha (torso 3) must not be in his line twice; reward her Nightlurking.",
+    "gmOnly": false,
+    "enemies": [
+     {
+      "name": "Incinedile",
+      "count": 1
+     }
+    ],
+    "rewards": [
+     {
+      "kind": "item",
+      "name": "Burn Gel",
+      "qty": 1,
+      "to": "tbd",
+      "detail": "Caches: six dead ends, 1 Bronze consumable each (Burn Gel weighted). Filipe's moss reads them damp."
+     }
+    ]
+   },
+   {
+    "kind": "encounter",
+    "title": "The Valve Room",
+    "body": "⏱ 10–15 min\nStation 1. A wall of wheels and a big pressure gauge. Shut the valves (1 Moment per wheel, 3 wheels) and every burning can in the maze goes out: his healing supply is gone and his pressure clock slows. The gauge shows his pressure; from here let the table SEE how close the next vent is.\nLesson: fire is feeding him.",
+    "gmOnly": false,
+    "enemies": [],
+    "rewards": []
+   },
+   {
+    "kind": "encounter",
+    "title": "The Pen and the Hook",
+    "body": "⏱ 25–35 min (likely to run long; the one place the whole party must be together)\nStation 2. A straight chute ending in a cage with a drop gate; beside it a winch, chain and meat hook.\n• Pen: get him to Dash down the chute (stand at its end, in his line). Pull the lever, the gate drops: held 3 Moments.\n• Hook: while held, hook the horns (1 Moment, adjacent) and crank: 7 Force in one Moment; combined attacks count as ONE hit, so two or three cranking together make it.\n• Success: horns tear off with the glued scalp; the network is exposed for the rest of the fight. He comes out in Frenzy (Dash bounces off walls twice).\n• Anyone adjacent can pull the axe while he is penned.\nIf they arrive split, let the lever be pulled from range (a chain through the wall).",
+    "gmOnly": false,
+    "enemies": [
+     {
+      "name": "Incinedile",
+      "count": 1
+     }
+    ],
+    "rewards": []
+   },
+   {
+    "kind": "encounter",
+    "title": "The Incinerator",
+    "body": "⏱ 15–20 min\nStation 3, at the exit wall: a furnace with a hatch. The way out is through the back of it, where the stairs are; that passage is always open. Get him inside (he goes toward heat: light it, or stand in front), slam the hatch, light the burner.\n• Network exposed → fire doubles on it: he dies. Killing blow is fire on the Network, so spectacle doubles (+25% → +50%).\n• Network still covered → the furnace HEALS the puppet and adds +2 pressure; he comes out angry.\nOther paths still count (§21.3): a party that opens him in a corridor and burns him there is allowed.",
+    "gmOnly": false,
+    "enemies": [
+     {
+      "name": "Incinedile",
+      "count": 1
+     }
+    ],
+    "rewards": [
+     {
+      "kind": "item",
+      "name": "Mycelium-Threaded Hide",
+      "to": "party",
+      "detail": "His carve, only if he is killed"
+     },
+     {
+      "kind": "other",
+      "name": "Spectacle bonus",
+      "to": "party",
+      "detail": "+25%, doubled if the kill is fire on the Network"
+     }
+    ]
+   },
+   {
+    "kind": "encounter",
+    "title": "The Death Valve",
+    "body": "⏱ 5–10 min\nHis death sets off Valve III (19-hex radius, instant kill). The furnace holds it for 5 Moments, then the maze goes. The stairs are right behind it; the run is short unless someone is still back in the Pen collecting chips.\nValves I and II KO, never kill: with no Med Bay until the Lounge, a death here ends the session.",
+    "gmOnly": false,
+    "enemies": [],
+    "rewards": []
+   },
+   {
+    "kind": "reward",
+    "title": "The Lounge opens",
+    "body": "⏱ 20–30 min\nThe stairs behind the incinerator lead up to the Lounge. Payout, then every held box opens at once (§20 house rule), so the Silver box and anything bought sealed come out together. Brief first look at the Lounge; the deep Lounge session is next time.\nREWARD SPLIT: finishing the room pays the Lounge, the Silver box and 5 UT (plus caches and dropped chips). Killing him pays extra: the 5 chips still on him, the Fire Axe, his carve, the horns and the doubled spectacle.",
+    "gmOnly": false,
+    "enemies": [],
+    "rewards": [
+     {
+      "kind": "other",
+      "name": "5 Upgrade Tokens (room clear)",
+      "to": "party",
+      "detail": "At the top of the stairs, whether or not he is dead"
+     },
+     {
+      "kind": "box",
+      "name": "Silver Incinedile Box",
+      "to": "party",
+      "detail": "Mycelium Core · Flamehide Wrap · 1d3 Bronze consumables (build it in Box Builder)"
+     },
+     {
+      "kind": "other",
+      "name": "The Lounge",
+      "to": "each",
+      "detail": "§20 unlock; the store closes"
+     }
+    ]
+   }
+  ]
+ }
+}

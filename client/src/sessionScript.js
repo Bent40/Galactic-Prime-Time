@@ -119,3 +119,45 @@ export function clock(at) {
   if (Number.isNaN(d.getTime())) return '--:--';
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
+
+/**
+ * Turn an exported/hand-written session file into a POST body for /api/sessions.
+ * Accepts the session object itself or `{ session: {...} }`. Run state (done, given,
+ * status, log) is dropped so an import is always a fresh plan. Item and mark rewards
+ * and encounter enemies are matched to the libraries BY NAME (case-insensitive), since
+ * a file cannot know database ids; anything that does not match is listed in
+ * `unresolved` and kept by name, to be picked in Prep.
+ */
+export function importSession(raw, { items = [], tags = [], enemies = [], makeId = () => Math.random().toString(36).slice(2, 10) } = {}) {
+  const src = raw && typeof raw === 'object' && raw.session && typeof raw.session === 'object' ? raw.session : raw;
+  if (!src || typeof src !== 'object' || Array.isArray(src)) throw new Error('Not a session file');
+  const title = String(src.title || '').trim();
+  if (!title) throw new Error('The file has no title');
+  const byName = (list) => { const m = new Map(); for (const x of list) if (x && x.name) m.set(String(x.name).toLowerCase().trim(), x); return m; };
+  const itemMap = byName(items), tagMap = byName(tags), enemyMap = byName(enemies);
+  const unresolved = [];
+  const beats = (Array.isArray(src.beats) ? src.beats : []).map(b => ({
+    beatId: makeId(),
+    kind: b.kind || 'scene',
+    title: String(b.title || ''),
+    body: String(b.body || ''),
+    gmOnly: !!b.gmOnly,
+    enemies: (Array.isArray(b.enemies) ? b.enemies : []).map(e => {
+      const hit = e.enemyId ? null : enemyMap.get(String(e.name || '').toLowerCase().trim());
+      if (!e.enemyId && !hit) unresolved.push(`enemy: ${e.name}`);
+      return { enemyId: e.enemyId || hit?._id || '', name: hit?.name || e.name || '', count: e.count || 1, budget: e.budget || 0 };
+    }),
+    cueName: String(b.cueName || ''),
+    mapName: String(b.mapName || ''),
+    rewards: (Array.isArray(b.rewards) ? b.rewards : []).map(r => {
+      const kind = r.kind || 'other';
+      const map = kind === 'item' ? itemMap : kind === 'mark' ? tagMap : null;
+      const hit = map && !r.refId ? map.get(String(r.name || '').toLowerCase().trim()) : null;
+      if (map && !r.refId && !hit) unresolved.push(`${kind}: ${r.name}`);
+      return { rewardId: makeId(), kind, refId: r.refId || hit?._id || '', name: hit?.name || r.name || '', detail: String(r.detail || ''), qty: r.qty || 1, to: r.to || 'tbd', given: [] };
+    }),
+  }));
+  const body = { title, summary: String(src.summary || ''), floor: String(src.floor ?? ''), beats };
+  if (src.number != null) body.number = src.number;
+  return { body, unresolved };
+}
