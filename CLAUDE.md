@@ -2614,6 +2614,20 @@ approval): https://claude.ai/artifact/SB1CqERqWCGcayvbUANJWv
   `pingId`. GM pings are red, each carries the pinger's name. The fog tool gains **reveal | hide**
   and a **brush size** (1 hex · r1 · r2 · r3 · r5); `brushFog` is the pure half. ⚠️ Not seen live —
   build clean, 134 table-route + 151 table-client tests pass.
+- ⚔️ **COMBAT FROM THE TABLE (2026-12-05).** Remove: a ✕ per token row (click twice — never
+  `window.confirm`, which a browser told to "prevent additional dialogs" answers false silently),
+  Delete key twice, **clear defeated (N)** = every non-player token with a lethal part at 0
+  (`table/combat.js`). Add: pick in the left panel, **click the hex**; *how many* places a pack on
+  the nearest free hexes (`placeCells`) in ONE request — `POST …/tokens` takes `{tokens:[…]}` (≤50)
+  and `POST …/tokens/remove` takes `{tokenIds}`, because parallel single writes each rewrite the
+  token array and can drop each other's. Damage: an **amount** box drives the per-part −/+.
+  🔴 **THE GENERAL LAG WAS THE MAP IMAGE:** `/live` and every token write loaded the whole map
+  document, an up-to-8 MB data URL included. `loadMap` now projects `-image` unless the route
+  serves or replaces it — keep it that way. ⚠️ `table.cues` can still hold `data:audio` and rides
+  every `loadTable`. 🔒 **GM hits survive a stale sheet autosave:** the parts route stamps
+  `gmAt`; `POST /api/character` keeps a stored part whose `gmAt` is newer than the incoming copy's
+  (`utils/gmParts.js`, `node server/test-gm-parts.js`) and replies `kept`, which makes the sheet
+  drop its version and re-read.
 - 🔴 **Honest limits:** no MongoDB in the container, so **a logged-in table with a real map has
   not been seen** — headless Chromium loads all three routes without runtime errors and every suite
   is green (122 tables · 19 skill-fx · 22 realtime · 140 table-client · the rest unchanged). The GM page shows the LIVE map

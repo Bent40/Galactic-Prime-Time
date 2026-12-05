@@ -156,7 +156,10 @@ export default function CharacterSheet() {
         if (epoch.current !== myEpoch) return;
         if (!saveSucceeded(d)) throw new Error(d?.error || 'save failed');
         if (p.gen > syncedGen.current) syncedGen.current = p.gen;
-        if (d.updatedAt) serverVersion.current = d.updatedAt;
+        // kept > 0: the server held on to a GM hit from the table that this copy never
+        // saw, so what we show is stale; forget the version and the next poll re-reads.
+        if (d.kept) serverVersion.current = null;
+        else if (d.updatedAt) serverVersion.current = d.updatedAt;
         retryAttempt.current = 0;
         if (pending.current === p) {
           pending.current = null;

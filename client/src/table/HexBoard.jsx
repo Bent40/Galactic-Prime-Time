@@ -1,3 +1,4 @@
+import { placeCells } from './combat.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { centre, gridPath, hexPath, nearestCell, hexDistance, cellsWithin, boardSize, moveCost, key } from './hex.js';
 import FxLayer from './FxLayer.jsx';
@@ -20,7 +21,7 @@ const TIER_GLYPH = { mob: '●', elite: '◆', boss: '☠', legendary: '★' };
 
 export default function HexBoard({
   map, image, role = 'player', myUserId = null, selectedId = null, tool = 'move',
-  onSelect, onMoveToken, onFogPaint, onPing, onFxTarget, onMeasure, fx = [], pings = [], live = true, fogRadius = 2,
+  onSelect, onMoveToken, onFogPaint, onPing, onFxTarget, onMeasure, onPlace, placeCount = 1, fx = [], pings = [], live = true, fogRadius = 2,
   focusRequest = null, fitRequest = 0, onPickStatus,
 }) {
   const svgRef = useRef(null);
@@ -88,6 +89,7 @@ export default function HexBoard({
     if (tool === 'fog' && role === 'gm') { onFogPaint?.(cellsWithin(cell, fogRadius, grid).map(key)); setPan({ fog: true }); svgRef.current.setPointerCapture(e.pointerId); return; }
     if (tool === 'ping') { onPing?.(cell); return; }
     if (tool === 'fx') { onFxTarget?.(cell, tok); return; }
+    if (tool === 'place' && role === 'gm') { onPlace?.(cell); return; }
   }
   function onPointerMove(e) {
     const p = toBoard(e); const cell = nearestCell(p.x, p.y, grid);
@@ -155,6 +157,9 @@ export default function HexBoard({
       <rect x={-5000} y={-5000} width={10000 + size.width} height={10000 + size.height} fill="#05060f" />
       {image ? <image href={image} x={0} y={0} width={size.width} height={size.height} preserveAspectRatio="none" /> : <rect width={size.width} height={size.height} fill="#0b0f20" />}
       <path className="hex-grid" d={gridD} />
+      {hover && tool === 'place' && (
+        <path className="hex-hover" d={placeCells(hover, placeCount, grid, map.tokens).map(c => { const p = centre(c.col, c.row, grid); return hexPath(p.x, p.y, grid.size); }).join('')} />
+      )}
       {hover && (tool === 'fog' || tool === 'fx' || tool === 'ping') && (
         <path className="hex-hover" d={tool === 'fog' ? cellsWithin(hover, fogRadius, grid).map(c => { const p = centre(c.col, c.row, grid); return hexPath(p.x, p.y, grid.size); }).join('') : (() => { const p = centre(hover.col, hover.row, grid); return hexPath(p.x, p.y, grid.size); })()} />
       )}

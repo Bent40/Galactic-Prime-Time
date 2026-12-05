@@ -284,6 +284,18 @@ const eq = (label, got, want) => check(label, JSON.stringify(got) === JSON.strin
   r = await call('DELETE', `/${T}/maps/${M1}/tokens/${TOK_K}`); eq('a player cannot DELETE a token → 403', r.status, 403);
   asGM();
 
+  // ── 8j. adding a pack in one save ────────────────────────────────────────
+  asGM();
+  r = await call('POST', `/${T}/maps/${M1}/tokens`, { tokens: [1, 2, 3].map(i => ({ name: `Roach-dog ${i}`, kind: 'enemy', col: i, row: 4, hidden: true, parts: [{ name: 'Body', maxHp: 2, lethal: true }] })) });
+  eq('a pack → 201', r.status, 201); eq('…three tokens back', r.body.tokens.map(t => t.name), ['Roach-dog 1', 'Roach-dog 2', 'Roach-dog 3']);
+  eq('…each with its own id', new Set(r.body.tokens.map(t => t.tokenId)).size, 3); eq('…and its own hex', r.body.tokens.map(t => t.col), [1, 2, 3]);
+  const PACK = r.body.tokens.map(t => t.tokenId);
+  r = await call('GET', `/${T}/live`); eq('the pack is on the map', PACK.every(id => r.body.map.tokens.some(t => t.tokenId === id)), true);
+  r = await call('POST', `/${T}/maps/${M1}/tokens`, { tokens: [] }); eq('an empty pack → 400', r.status, 400);
+  r = await call('POST', `/${T}/maps/${M1}/tokens`, { tokens: [{ name: 'a' }, { kind: 'enemy' }] }); eq('a pack with a nameless token → 400', r.status, 400);
+  r = await call('POST', `/${T}/maps/${M1}/tokens`, { tokens: Array.from({ length: 51 }, (_, i) => ({ name: 'x' + i })) }); eq('more than 50 → 400', r.status, 400);
+  await call('POST', `/${T}/maps/${M1}/tokens/remove`, { tokenIds: PACK });
+
   // ── 8i. the map image never rides a poll or a token write ─────────────────
   asGM();
   await call('PATCH', `/${T}/maps/${M1}`, { image: 'data:image/png;base64,' + 'A'.repeat(5000) });

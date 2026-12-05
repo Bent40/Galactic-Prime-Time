@@ -16,7 +16,7 @@ import TranscriptionBooth from '../table/TranscriptionBooth.jsx';
 import { FX_TYPES, FX_STYLE } from '../table/FxLayer.jsx';
 import { moveCost, key, boardSize, centre } from '../table/hex.js';
 import { effectiveMaxHp } from '../constants.js';
-import { defeatedTokens } from '../table/combat.js';
+import { defeatedTokens, placeCells, packNames } from '../table/combat.js';
 
 /**
  * /gm/:tableId — the GM's table. Same board as the players, plus: every token drags,
@@ -44,6 +44,10 @@ export default function GmTablePage() {
   const [rolled, setRolled] = useState([]);
   const [addFilter, setAddFilter] = useState('');
   const [condText, setCondText] = useState('');
+  const [amount, setAmount] = useState(1);       // what one −/+ on a part moves
+  const [packSize, setPackSize] = useState(1);   // how many of an enemy one click places
+  const [placeHidden, setPlaceHidden] = useState(true);
+  const [placing, setPlacing] = useState(null);  // { kind: 'enemy', en } | { kind: 'player', p } waiting for a hex
   const [armed, setArmed] = useState(null);     // a removal waiting for its second click: a tokenId, or 'defeated'
   const [ability, setAbility] = useState('');   // fx tool: an ability name makes the click a 'use skill' (announced + inferred type)
 
@@ -133,26 +137,44 @@ export default function GmTablePage() {
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
   });
   // Put the server's new token on the board at once, instead of waiting for the next poll.
-  function placeLocal(tok) {
-    patchLocal(l => (l.map.tokens.some(t => t.tokenId === tok.tokenId) ? l : { ...l, map: { ...l.map, tokens: [...l.map.tokens, tok] } }));
-    setSelected(tok.tokenId); refresh();
+  function placeLocal(toks) {
+    patchLocal(l => { const have = new Set(l.map.tokens.map(t => t.tokenId)); return { ...l, map: { ...l.map, tokens: [...l.map.tokens, ...toks.filter(t => !have.has(t.tokenId))] } }; });
+    if (toks.length === 1) setSelected(toks[0].tokenId);
+    refresh();
   }
-  async function addEnemy(en) {
+  // Adding is two clicks: pick who in the left panel, then click the hex. A pack lands
+  // on the clicked hex and the free hexes around it, in ONE request (one save).
+  function startPlacing(item) { setPlacing(item); setTool('place'); }
+  async function placeAt(cell) {
+    if (!placing || !map) return;
+    if (placing.kind === 'player') {
+      const p = placing.p;
+      if (map.tokens.some(t => t.kind === 'player' && t.refId === String(p.userId))) { setPlacing(null); setTool('move'); return showToast(`${p.characterName || p.username} is already on the map`, 'err'); }
+      const name = p.characterName || p.username;
+      const body = { kind: 'player', refId: String(p.userId), name, label: initials(name), color: '#00d4ff', tier: 'player', size: p.size || 'Medium', ...cell, hidden: false };
+      setPlacing(null); setTool('move');
+      const d = await apiFetch(`${mapPath()}/tokens`, { method: 'POST', body: JSON.stringify(body) }, auth.token);
+      if (d.error) showToast(d.error, 'err'); else placeLocal([d]);
+      return;
+    }
+    const en = placing.en;
+    const count = Math.max(1, Math.min(50, Math.floor(Number(packSize)) || 1));
     const parts = (en.bodyParts || []).map(p => ({ name: p.name, maxHp: p.maxHp, currentHp: p.maxHp, lethal: /head|torso/i.test(p.name) }));
-    const n = map.tokens.filter(t => t.refId === String(en._id)).length;
-    const body = { kind: 'enemy', refId: String(en._id), name: n ? `${en.name} ${n + 1}` : en.name, label: en.tier === 'mob' ? '●' : initials(en.name),
-                   color: en.color || TIER_COLOR[en.tier] || '#ff2255', tier: en.tier || 'mob', size: en.size || 'Medium', col: 1, row: 1, hidden: true, parts };
-    const d = await apiFetch(`${mapPath()}/tokens`, { method: 'POST', body: JSON.stringify(body) }, auth.token);
-    if (d.error) showToast(d.error, 'err'); else { placeLocal(d); showToast(`${d.name} placed (hidden) at 1,1`); }
+    const names = packNames(en.name, count, map.tokens.filter(t => t.refId === String(en._id)));
+    const cells = placeCells(cell, count, map.grid, map.tokens);
+    const tokens = cells.map((c, i) => ({ kind: 'enemy', refId: String(en._id), name: names[i], label: en.tier === 'mob' ? '●' : initials(en.name),
+      color: en.color || TIER_COLOR[en.tier] || '#ff2255', tier: en.tier || 'mob', size: en.size || 'Medium', ...c, hidden: placeHidden, parts }));
+    const d = await apiFetch(`${mapPath()}/tokens`, { method: 'POST', body: JSON.stringify({ tokens }) }, auth.token);
+    if (d.error) return showToast(d.error, 'err');
+    placeLocal(d.tokens);
+    showToast(`${count > 1 ? count + ' × ' : ''}${en.name} placed${placeHidden ? ' (hidden)' : ''} — click again for more, Esc to stop`);
   }
-  async function addPlayer(p) {
-    if (map.tokens.some(t => t.kind === 'player' && t.refId === String(p.userId))) return showToast(`${p.characterName || p.username} is already on the map`, 'err');
-    // The player list already carries name and size, so no sheet fetch before the token exists.
-    const name = p.characterName || p.username;
-    const body = { kind: 'player', refId: String(p.userId), name, label: initials(name), color: '#00d4ff', tier: 'player', size: p.size || 'Medium', col: 1, row: 1, hidden: false };
-    const d = await apiFetch(`${mapPath()}/tokens`, { method: 'POST', body: JSON.stringify(body) }, auth.token);
-    if (d.error) showToast(d.error, 'err'); else placeLocal(d);
-  }
+  useEffect(() => {
+    if (!placing) return;
+    const onKey = (e) => { if (e.key === 'Escape') { setPlacing(null); setTool('move'); } };
+    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
+  }, [placing]);
+  useEffect(() => { if (tool !== 'place') setPlacing(null); }, [tool]);
   async function damagePart(tok, part, delta) {
     if (tok.kind === 'player') {
       const d = await apiFetch(`/api/admin/players/${tok.refId}/parts/${part.id ?? part.name}`, { method: 'PATCH', body: JSON.stringify({ delta }) }, auth.token);
@@ -200,6 +222,7 @@ export default function GmTablePage() {
 
   const selParts = selToken ? (selToken.kind === 'player' ? (playerSheets[selToken.refId]?.bodyParts || []).map(p => ({ ...p, maxHp: effectiveMaxHp(p, playerSheets[selToken.refId]) })) : selToken.parts) : [];
   const defeated = map ? defeatedTokens(map.tokens) : [];
+  const amt = Math.max(1, Math.min(999, Math.floor(Number(amount)) || 1));
   const filteredEnemies = enemies.filter(e => !addFilter || e.name.toLowerCase().includes(addFilter.toLowerCase()));
 
   return (
@@ -240,11 +263,16 @@ export default function GmTablePage() {
 
           <h3 style={{ marginTop: 14 }}>Add a token</h3>
           <div className="addlist">
-            {players.map(p => <button key={p.userId} type="button" className="add" onClick={() => addPlayer(p)} disabled={!map}><span className="sw" style={{ borderColor: '#00d4ff' }} />{p.characterName || p.username}</button>)}
+            {players.map(p => <button key={p.userId} type="button" className={`add${placing?.p?.userId === p.userId ? ' on' : ''}`} onClick={() => startPlacing({ kind: 'player', p })} disabled={!map}><span className="sw" style={{ borderColor: '#00d4ff' }} />{p.characterName || p.username}</button>)}
           </div>
           <input className="fi" placeholder="filter enemies…" value={addFilter} onChange={e => setAddFilter(e.target.value)} style={{ margin: '6px 0' }} />
+          <div className="packrow">
+            <label htmlFor="pack-n">how many</label>
+            <input id="pack-n" className="fi" type="number" min="1" max="50" value={packSize} onChange={e => setPackSize(e.target.value)} onFocus={e => e.target.select()} />
+            <label className="chk"><input type="checkbox" checked={placeHidden} onChange={e => setPlaceHidden(e.target.checked)} /> hidden</label>
+          </div>
           <div className="addlist tall">
-            {filteredEnemies.map(en => <button key={en._id} type="button" className="add" onClick={() => addEnemy(en)} disabled={!map}><span className="sw" style={{ borderColor: en.color || TIER_COLOR[en.tier] }} />{en.name} <small>{en.tier}</small></button>)}
+            {filteredEnemies.map(en => <button key={en._id} type="button" className={`add${placing?.en?._id === en._id ? ' on' : ''}`} onClick={() => startPlacing({ kind: 'enemy', en })} disabled={!map}><span className="sw" style={{ borderColor: en.color || TIER_COLOR[en.tier] }} />{en.name} <small>{en.tier}</small></button>)}
           </div>
         </aside>
 
@@ -271,8 +299,8 @@ export default function GmTablePage() {
                 </>}
               </div>
               <HexBoard map={map} image={image} role="gm" selectedId={selected} tool={tool} live={String(map._id) === String(live.activeMapId)}
-                        onSelect={t => setSelected(t.tokenId)} onMoveToken={moveToken} onFogPaint={fogPaint} fogRadius={fogSize} onPing={ping} onFxTarget={fireFx} pings={pings} fx={live.fx} focusRequest={focusReq} fitRequest={fitReq} />
-              <div className="board-info">{tool === 'fx' ? (ability.trim() ? `click a target: ${selToken ? selToken.name + ' uses ' : ''}${ability.trim()} (${fxType === 'auto' ? 'type from the name' : fxType})` : `click a hex or token to land a ${fxType === 'auto' ? 'Skill' : fxType}${selToken ? ` from ${selToken.name}` : ''}`) : tool === 'fog' ? `paint to ${fogMode} (${fogSize ? 'radius ' + fogSize : 'one hex'})` : 'drag any token · wheel zooms · drag ground to pan'}</div>
+                        onSelect={t => setSelected(t.tokenId)} onMoveToken={moveToken} onFogPaint={fogPaint} fogRadius={fogSize} onPing={ping} onFxTarget={fireFx} onPlace={placeAt} placeCount={placing?.kind === 'enemy' ? Math.max(1, Math.min(50, Math.floor(Number(packSize)) || 1)) : 1} pings={pings} fx={live.fx} focusRequest={focusReq} fitRequest={fitReq} />
+              <div className="board-info">{tool === 'place' ? (placing ? `click a hex to place ${placing.kind === 'enemy' ? `${Math.max(1, Math.floor(Number(packSize)) || 1)} × ${placing.en.name}` : (placing.p.characterName || placing.p.username)} · Esc to stop` : 'pick who to add on the left') : tool === 'fx' ? (ability.trim() ? `click a target: ${selToken ? selToken.name + ' uses ' : ''}${ability.trim()} (${fxType === 'auto' ? 'type from the name' : fxType})` : `click a hex or token to land a ${fxType === 'auto' ? 'Skill' : fxType}${selToken ? ` from ${selToken.name}` : ''}`) : tool === 'fog' ? `paint to ${fogMode} (${fogSize ? 'radius ' + fogSize : 'one hex'})` : 'drag any token · wheel zooms · drag ground to pan'}</div>
             </>
           ) : <div className="table-empty small">Pick a map to put live.</div>}
         </main>
@@ -312,10 +340,15 @@ export default function GmTablePage() {
                 <button type="button" className={`btn btn-xs ${selToken.hidden ? 'btn-gold' : 'btn-muted'}`} onClick={() => patchToken(selToken, { hidden: !selToken.hidden })}>{selToken.hidden ? 'reveal' : 'hide'}</button>
                 <button type="button" className="btn btn-danger btn-xs" onClick={() => removeToken(selToken)} title="Or press Delete twice">{armed === selToken.tokenId ? 'click again to remove' : 'remove'}</button>
               </div>
+              <div className="amtrow">
+                <label htmlFor="dmg-amt">amount</label>
+                <input id="dmg-amt" className="fi" type="number" min="1" max="999" value={amount} onChange={e => setAmount(e.target.value)} onFocus={e => e.target.select()} />
+                {[1, 2, 3, 5, 10].map(n => <button key={n} type="button" className={`tool${amt === n ? ' on' : ''}`} onClick={() => setAmount(n)}>{n}</button>)}
+              </div>
               <div className="partsbox">
                 {selParts.map(p => <div key={p.id ?? p.name} className={`part${p.lethal ? ' lethal' : ''}`}>
                   <span>{p.name}</span>
-                  <span className="pm"><button type="button" onClick={() => damagePart(selToken, p, -1)}>−</button><b>{p.currentHp}/{p.maxHp}</b><button type="button" onClick={() => damagePart(selToken, p, +1)}>+</button></span>
+                  <span className="pm"><button type="button" onClick={() => damagePart(selToken, p, -amt)} title={`deal ${amt}`}>−{amt > 1 ? amt : ''}</button><b>{p.currentHp}/{p.maxHp}</b><button type="button" onClick={() => damagePart(selToken, p, +amt)} title={`heal ${amt}`}>+{amt > 1 ? amt : ''}</button></span>
                 </div>)}
                 {selParts.length === 0 && <div className="hint">No parts{selToken.kind === 'player' ? ' — loading the sheet' : ''}.</div>}
               </div>

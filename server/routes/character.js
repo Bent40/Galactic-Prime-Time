@@ -1,4 +1,5 @@
 const express = require('express');
+const { mergeGmParts } = require('../utils/gmParts');
 const Character = require('../models/Character');
 const SkillTemplate = require('../models/SkillTemplate');
 const requireAuth = require('../middleware/auth');
@@ -34,12 +35,17 @@ router.post('/', requireAuth, async (req, res) => {
     delete normalizedState.traitBonus;
     delete normalizedState.traitLevelBonus;
 
+    // A GM hit from the table that this sheet never saw is kept, not overwritten
+    // (utils/gmParts.js). `kept` tells the client to re-read instead of trusting its copy.
+    const stored = await Character.findOne({ userId: req.userId }, 'state.bodyParts').lean();
+    const { state: merged, kept } = mergeGmParts(normalizedState, stored && stored.state);
+
     const character = await Character.findOneAndUpdate(
       { userId: req.userId },
-      { state: normalizedState },
+      { state: merged },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
-    res.json({ ok: true, updatedAt: character.updatedAt });
+    res.json({ ok: true, updatedAt: character.updatedAt, kept });
   } catch (err) {
     res.status(500).json({ error: 'Server error' });
   }

@@ -571,12 +571,19 @@ router.post('/:id/maps/:mapId/tokens', async (req, res) => {
     const table = await loadTable(req, res); if (!table) return;
     const map = await loadMap(req, res, table); if (!map) return;
     const b = req.body || {};
-    if (!b.name) return res.status(400).json({ error: 'name required' });
-    const tok = normToken(b, { tokenId: uid(), name: 'Token', kind: 'marker', color: '#94a6c6', col: 0, row: 0, hidden: false, parts: [], conditions: [] });
-    map.tokens.push(tok);
+    // { tokens: [...] } adds several in ONE save (a pack of mobs); parallel single POSTs
+    // would each rewrite the token array and could drop one another's tokens.
+    const many = Array.isArray(b.tokens);
+    const list = many ? b.tokens : [b];
+    if (!list.length) return res.status(400).json({ error: 'tokens is empty' });
+    if (list.length > 50) return res.status(400).json({ error: 'at most 50 tokens at once' });
+    if (list.some(t => !t || !t.name)) return res.status(400).json({ error: 'name required' });
+    const added = list.map(t => normToken(t, { tokenId: uid(), name: 'Token', kind: 'marker', color: '#94a6c6', col: 0, row: 0, hidden: false, parts: [], conditions: [] }));
+    map.tokens.push(...added);
     await map.save();
-    notify(table._id, 'token:added', { tokenId: tok.tokenId });
-    res.status(201).json(map.tokens[map.tokens.length - 1]);
+    notify(table._id, 'token:added', { tokenIds: added.map(t => t.tokenId) });
+    const out = map.tokens.slice(map.tokens.length - added.length);
+    res.status(201).json(many ? { tokens: out } : out[0]);
   } catch (err) { fail(res, 'POST token', err); }
 });
 

@@ -1,7 +1,7 @@
 // node --experimental-detect-module client/src/table/table.test.mjs
 import { centre, hexDistance, nearestCell, moveCost, cellsWithin, boardSize, gridPath, key, FREE_MOVE } from './hex.js';
 import { admitPings, brushFog, BRUSH_SIZES } from './pings.js';
-import { isDefeated, defeatedTokens } from './combat.js';
+import { isDefeated, defeatedTokens, placeCells, packNames } from './combat.js';
 import { parseTimecode, formatTimecode, parseYouTubeRef, segmentLength, expectedPosition, elapsedSince, shouldSeek, tick } from './soundEngine.js';
 
 let pass = 0, fail = 0;
@@ -109,6 +109,27 @@ eq('tick: one-shot whose time has passed → stop', tick(ONCE, { playing: true }
     { tokenId: 'c', kind: 'player', parts: [] },
   ]).map(t => t.tokenId), ['a']);
   eq('defeatedTokens of nothing is empty', defeatedTokens(undefined), []);
+}
+
+// ── placing a pack ───────────────────────────────────────────────────────────
+{
+  const at = { col: 5, row: 4 };
+  const one = placeCells(at, 1, G); eq('one token lands on the clicked hex', one, [at]);
+  const seven = placeCells(at, 7, G);
+  eq('seven fill the hex and its ring', seven.length, 7);
+  eq('…all different hexes', new Set(seven.map(c => `${c.col},${c.row}`)).size, 7);
+  ok('…all within one space', seven.every(c => hexDistance(c, at) <= 1));
+  const busy = placeCells(at, 2, G, [at]);
+  ok('an occupied hex is skipped', busy.every(c => !(c.col === 5 && c.row === 4)));
+  const corner = placeCells({ col: 0, row: 0 }, 12, G);
+  eq('a corner still places twelve', corner.length, 12);
+  ok('…inside the grid', corner.every(c => c.col >= 0 && c.row >= 0 && c.col < G.cols && c.row < G.rows));
+  const tiny = { ...G, cols: 2, rows: 1 };
+  eq('a full grid doubles up instead of losing tokens', placeCells({ col: 0, row: 0 }, 4, tiny).length, 4);
+  eq('nothing asked, nothing placed', placeCells(at, 0, G), []);
+  eq('a lone first enemy keeps its plain name', packNames('The Kindler', 1, []), ['The Kindler']);
+  eq('a pack is numbered', packNames('Roach-dog', 3, []), ['Roach-dog 1', 'Roach-dog 2', 'Roach-dog 3']);
+  eq('…continuing after those already on the map', packNames('Roach-dog', 2, [{}, {}]), ['Roach-dog 3', 'Roach-dog 4']);
 }
 
 console.log(`\ntable: ${pass} passed · ${fail} failed`);
