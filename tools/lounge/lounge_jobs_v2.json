@@ -1,0 +1,242 @@
+[
+ {
+  "name": "plaza",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a compact steel trade kiosk under a broad mushroom-shaped canopy of dark fibrous fungal plating, a service counter with lit display cases and hanging cargo crates, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "door",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a massive industrial blast-door gateway in a heavy steel frame, the aperture glowing with a cold blue energy field, warning chevrons and cable conduits, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "rest",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a small prefab sanitation block of riveted grey steel panels, two sliding doors, roof vents and a security camera, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "dorm",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a three-storey modular habitation block of stacked steel container units, rows of narrow lit windows, external stairways and railings, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "med",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a sterile medical bay module of white composite panels and steel framing, a red cross light panel and a glass airlock entrance, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "kitchen",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "an industrial mess-hall kitchen block with steel exhaust stacks venting steam, roll-up service shutter and stacked supply crates, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "farm",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a hydroponic farm module, a long greenhouse of steel ribs and glass with rows of lit grow racks, water tanks and pipework, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "forge",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a heavy industrial forge facility, dark steel smelting hall with a glowing furnace mouth, smokestack and a mechanical hammer press, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "gold",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a precision goldsmith workshop module, armoured steel walls with gold trim, a fine laser engraving rig visible through a window, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "meld",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "an industrial fusion plant, a heavy hydraulic press gantry pressing two glowing metal slabs together between steel pistons, coolant pipes, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "fab",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a large fabrication plant with an exposed gantry 3D printer bed, robotic arms and racks of printed machine parts, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "altar",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "an enchantment station, a dark steel platform ringed by conduits with a hovering cluster of glowing crystals contained in an energy field, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "tower",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a tall slender research spire of dark steel and glass, antenna arrays and a glowing blue observation lens at the top, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "gem",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a reinforced pavilion of steel struts housing a huge faceted glowing gemstone held in a mechanical clamp cradle, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "tattoo",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a compact body-art studio module of dark steel panels, a cold neon needle sign, robotic tattoo arm visible through a window, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "surgeon",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a surgical theatre module of white composite and steel, bright operating lamps and robotic surgical arms behind wide windows, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "aug",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a cybernetics augmentation workshop, steel hangar with racks of mechanical limbs, robotic assembly arm and cabling, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "bike",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a vehicle bay for motorcycles, a steel hangar with a roll-up door, heavy armoured motorbikes and a fuel pump outside, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "car",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a vehicle garage hangar with a hydraulic lift and an armoured all-terrain car parked outside, floodlights, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ },
+ {
+  "name": "armory",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a fortified military armoury bunker of thick concrete and steel plating, a blast door with an armoured vehicle and weapon racks, isometric three-quarter view, a single building standing on a small square concrete pad, centered, whole building in frame, plain pure white background, industrial futuristic sci-fi architecture, brushed steel, concrete and gunmetal, muted desaturated palette with hazard-yellow accents, realistic proportions, serious grounded tone, detailed sci-fi concept art, sharp clean rendering, masterpiece, best quality",
+  "neg": "toy, miniature, chibi, cute, cartoon, pastel colors, bright saturated colors, rounded bubbly shapes, plastic, fantasy cottage, grass"
+ }
+]
