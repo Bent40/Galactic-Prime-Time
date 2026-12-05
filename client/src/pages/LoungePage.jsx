@@ -20,6 +20,9 @@ function readPlayer() {
   return { token, username: localStorage.getItem('username') };
 }
 const BEAM_MS = 2600;
+// The island map is switched off while its art is redone (owner, 2026-12-05): the page shows
+// the upgrades as a list instead. Set back to true to bring the map back; nothing else changes.
+const SHOW_MAP = false;
 
 export default function LoungePage() {
   const [params] = useSearchParams();
@@ -114,6 +117,12 @@ export default function LoungePage() {
 
       {data && (
         <div className="lounge-body">
+          {!SHOW_MAP ? (
+            <div className="lounge-map">
+              {!data.open && !isGm && <p className="lounge-msg">The Lounge opens when the tutorial is cleared.</p>}
+              <UpgradeList levels={levels} picked={picked} onPick={setPicked} />
+            </div>
+          ) : (
           <div className="lounge-map">
             <div className="lounge-island">
               {islandOk
@@ -126,6 +135,7 @@ export default function LoungePage() {
               ))}
             </div>
           </div>
+          )}
 
           <aside className="lounge-panel">
             <div className="lounge-district" style={{ color: DISTRICTS[sel.district].color }}>{DISTRICTS[sel.district].label}</div>
@@ -197,6 +207,37 @@ function Plot({ m, level, picked, beam, onPick }) {
       {tag && <span className="plot-tag">{tag}</span>}
       {beam && <span key={`${beam.key}-ring`} className="beam-ring" aria-hidden="true" />}
     </button>
+  );
+}
+
+// The map-less Lounge: every module grouped by district, one row each. Click a row to open
+// it in the side panel, where Build / Upgrade / the GM controls already live.
+function UpgradeList({ levels, picked, onPick }) {
+  return (
+    <div className="lounge-list">
+      {Object.entries(DISTRICTS).map(([key, d]) => {
+        const mods = LOUNGE_MODULES.filter(m => m.district === key);
+        if (!mods.length) return null;
+        return (
+          <section key={key} className="lounge-list-group">
+            <h3 className="lounge-list-head" style={{ color: d.color }}>{d.label}</h3>
+            {mods.map(m => {
+              const level = levels[m.id] || 0;
+              const status = m.id === 'door' ? 'Fixed'
+                : level ? (m.levels > 1 ? `L${level} / ${m.levels}` : 'Built')
+                : `${m.price} UT`;
+              return (
+                <button key={m.id} type="button" className={`lounge-row ${level ? 'built' : ''} ${picked === m.id ? 'picked' : ''}`}
+                        style={{ '--c': d.color }} onClick={() => onPick(m.id)}>
+                  <span className="lounge-row-name">{m.name}</span>
+                  <span className="lounge-row-status">{status}</span>
+                </button>
+              );
+            })}
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
