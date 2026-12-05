@@ -1,0 +1,15 @@
+{
+ "floor": "floor_s24.png",
+ "wall": "walltop_s34.png",
+ "can": "can_s43.png",
+ "cache": "cache_s57.png",
+ "furnace": "furnace_s52.png",
+ "valves": "valves_s53.png",
+ "pen": "pen_s55.png",
+ "lair": "lair_s60.png",
+ "token-incinedile-a": "token_s25.png",
+ "token-incinedile-b": "token_s11.png",
+ "token-incinedile-c": "token_s14.png",
+ "token-incinedile-b-zoom": 0.82,
+ "token-incinedile-c-zoom": 0.82
+}
