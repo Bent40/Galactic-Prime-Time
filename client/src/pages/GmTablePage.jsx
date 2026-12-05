@@ -15,6 +15,7 @@ import { brushFog, BRUSH_SIZES } from '../table/pings.js';
 import TranscriptionBooth from '../table/TranscriptionBooth.jsx';
 import { FX_TYPES, FX_STYLE } from '../table/FxLayer.jsx';
 import { moveCost, key, boardSize, centre } from '../table/hex.js';
+import { effectiveMaxHp } from '../constants.js';
 
 /**
  * /gm/:tableId — the GM's table. Same board as the players, plus: every token drags,
@@ -162,7 +163,7 @@ export default function GmTablePage() {
 
   if (!auth) return <LoginOverlay onLogin={a => setAuth(a)} isAdmin={true} />;
 
-  const selParts = selToken ? (selToken.kind === 'player' ? (playerSheets[selToken.refId]?.bodyParts || []).map(p => ({ ...p, maxHp: p.maxHp })) : selToken.parts) : [];
+  const selParts = selToken ? (selToken.kind === 'player' ? (playerSheets[selToken.refId]?.bodyParts || []).map(p => ({ ...p, maxHp: effectiveMaxHp(p, playerSheets[selToken.refId]) })) : selToken.parts) : [];
   const filteredEnemies = enemies.filter(e => !addFilter || e.name.toLowerCase().includes(addFilter.toLowerCase()));
 
   return (
@@ -247,7 +248,8 @@ export default function GmTablePage() {
               <button type="button" onClick={() => { const t = map.tokens.find(x => offMap.has(x.tokenId)); if (t) setSelected(t.tokenId); setFitReq(n => n + 1); }}>Show</button></div>}
             <ul className="toklist">
               {map.tokens.map(t => {
-                const hp = t.kind === 'player' ? (playerSheets[t.refId]?.bodyParts || []).find(p => /torso/i.test(p.name)) : (t.parts || []).find(p => p.lethal) || (t.parts || [])[0];
+                const torso = t.kind === 'player' ? (playerSheets[t.refId]?.bodyParts || []).find(p => /torso/i.test(p.name)) : null;
+                const hp = t.kind === 'player' ? (torso && { ...torso, maxHp: effectiveMaxHp(torso, playerSheets[t.refId]) }) : (t.parts || []).find(p => p.lethal) || (t.parts || [])[0];
                 return (
                   <li key={t.tokenId} className={`tokrow${t.hidden ? ' hid' : ''}${selected === t.tokenId ? ' sel' : ''}`}>
                     <button type="button" className="tokrow-main" onClick={() => pickFromList(t)} aria-label={`Select ${t.name}${t.hidden ? ' (hidden)' : ''}`}>
