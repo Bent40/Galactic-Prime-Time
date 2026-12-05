@@ -36,11 +36,21 @@ export default function AdminPanel() {
 
   useEffect(() => { if (auth) { loadPlayers(); loadEnemies(); } }, [auth]);
 
+  // A stale admin token (30-day expiry, or a rotated JWT_SECRET) answers 401 with
+  // one of these bodies. Left alone, the panel just shows no players and reads as
+  // "the database is down" — so send the GM back to the login form instead.
+  function expiredSession(d) {
+    if (d && (d.error === 'Invalid or expired token' || d.error === 'No token provided')) {
+      logout();
+      return true;
+    }
+    return false;
+  }
   function loadPlayers() {
-    apiFetch('/api/admin/players', {}, auth.token).then(d => { if (Array.isArray(d)) setPlayers(d); });
+    apiFetch('/api/admin/players', {}, auth.token).then(d => { if (expiredSession(d)) return; if (Array.isArray(d)) setPlayers(d); });
   }
   function loadEnemies() {
-    apiFetch('/api/enemies', {}, auth.token).then(d => { if (Array.isArray(d)) setEnemies(d); });
+    apiFetch('/api/enemies', {}, auth.token).then(d => { if (expiredSession(d)) return; if (Array.isArray(d)) setEnemies(d); });
   }
   function logout() {
     localStorage.removeItem('adminToken');
