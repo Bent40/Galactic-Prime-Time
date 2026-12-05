@@ -12,8 +12,8 @@
     "enemies": [],
     "rewards": [
      {
-      "kind": "other",
-      "name": "Little Bro's whip",
+      "kind": "item",
+      "name": "Little Bro's Whip",
       "to": "party",
       "detail": "T-6 drop"
      }
