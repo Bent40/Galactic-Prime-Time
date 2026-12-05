@@ -89,3 +89,6 @@
 .plot.has-art .beam { left: calc(var(--ax) * 100%); bottom: calc((1 - var(--ay)) * 100%); }
 .plot.has-art .beam-ring { left: calc(var(--ax) * 100%); top: calc(var(--ay) * 100%); }
 .plot.has-art .plot-art { transform-origin: calc(var(--ax) * 100%) calc(var(--ay) * 100%); }
+/* A built module whose art has not arrived yet keeps the small marker, filled in its district colour. */
+.plot.no-art .plot-card { background: var(--c); border-style: solid; }
+.plot.no-art .plot-tag { display: none; }
