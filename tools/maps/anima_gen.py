@@ -47,7 +47,8 @@ if __name__ == '__main__':
     for j in jobs:
         for sd in j.get('seeds', [1]):
             pid = post(a.host, '/prompt', {'prompt': graph(j['prompt'], j.get('w', 1024), j.get('h', 1024), sd,
-                                                           j.get('steps', 30), j.get('cfg', 4.0))})['prompt_id']
+                                                           j.get('steps', 30), j.get('cfg', 4.0),
+                                                           NEG + (', ' + j['neg'] if j.get('neg') else ''))})['prompt_id']
             pending.append((pid, f"{j['name']}_s{sd}.png"))
     print('queued', len(pending))
     while pending:

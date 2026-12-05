@@ -1,0 +1,23 @@
+{
+ "island": "island_s1.png",
+ "plaza": "plaza_s1.png",
+ "door": "door_s1.png",
+ "rest": "rest_s3.png",
+ "dorm": "dorm_s1.png",
+ "med": "med_s3.png",
+ "kitchen": "kitchen_s1.png",
+ "farm": "farm_s1.png",
+ "forge": "forge_s3.png",
+ "gold": "gold_s1.png",
+ "meld": "meld_s1.png",
+ "fab": "fab_s2.png",
+ "altar": "altar_s1.png",
+ "tower": "tower_s2.png",
+ "gem": "gem_s2.png",
+ "tattoo": "tattoo_s3.png",
+ "surgeon": "surgeon_s2.png",
+ "aug": "aug_s1.png",
+ "bike": "bike_s1.png",
+ "car": "car_s3.png",
+ "armory": "armory_s2.png"
+}

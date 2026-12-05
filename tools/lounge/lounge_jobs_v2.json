@@ -1,0 +1,254 @@
+[
+ {
+  "name": "island",
+  "w": 1536,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a very large floating island seen from a high camera angle, mostly top-down with a slight tilt, drifting in a dark starry night sky, a broad flat top with plenty of open space, highly detailed terrain: grass, worn stone paving, paved roads radiating from a round central plaza, about twenty large empty rectangular building lots well spaced apart, lamp posts, small trees and rocks at the edges, rocky cliff underside with hanging roots visible at the rim, no buildings, detailed painterly game background art, masterpiece, best quality",
+  "neg": "buildings, houses, miniature, toy, diorama, low angle, side view"
+ },
+ {
+  "name": "plaza",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a shopkeeper's kiosk under a huge grey mushroom cap roof, a long counter with shelves of goods, crates and lanterns, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "door",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a tall ornate metal portal gate set in a stone arch, the doorway glowing pale blue, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "rest",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a public restroom building with tiled walls, two doors and a rooftop security camera, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "dorm",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a three-storey dormitory building with rows of lit windows and balconies, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "med",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a clean white clinic building with a red cross sign and glass sliding doors, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "kitchen",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a diner and kitchen building with a chimney, steam, outdoor tables and a neon fork sign, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "farm",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a farmstead with a red barn, a fenced paddock with animals and rows of crops, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "forge",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a blacksmith forge workshop of stone and timber with an anvil out front, a glowing furnace and a smoking chimney, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "gold",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a goldsmith's workshop with gold trim, display windows of rings and a large ring-shaped sign, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "meld",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a melding workshop, a heavy hydraulic press fusing two glowing metal plates inside an open-fronted steel shed, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "fab",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a fabrication hall housing a giant 3D printer gantry, printed machine parts on shelves, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "altar",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "an open stone enchantment altar platform with glowing runes and floating crystals above it, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "tower",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a tall slender wizard tower of stone with a blue conical roof and glowing windows, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "gem",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "an open stone pavilion housing a giant faceted glowing gemstone on a pedestal, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "tattoo",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a tattoo parlour with a neon needle sign and a striped awning, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "surgeon",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a sterile white surgery building with operating lamps visible through big windows, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "aug",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a cybernetics workshop with a robotic arm sign and spare mechanical limbs on racks, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "bike",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a motorcycle garage with a roll-up door and motorbikes parked outside, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "car",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a car garage with a hydraulic lift and cars parked outside, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ },
+ {
+  "name": "armory",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "prompt": "a fortified military armoury hangar of concrete and steel with an armoured vehicle at its door, a full-size real building at true scale, seen from a high three-quarter top-down camera angle, the whole building in frame, standing directly on plain pure white background with no ground, no base, no plot, no platform, detailed architecture, grounded sci-fi frontier setting with steel and concrete details, realistic proportions, detailed painterly game art, masterpiece, best quality",
+  "neg": "miniature, diorama, tabletop model, toy, chibi, icon, cutaway, cross-section, half building, sliced room, base plate, floating platform, round grass patch, tilt-shift"
+ }
+]
