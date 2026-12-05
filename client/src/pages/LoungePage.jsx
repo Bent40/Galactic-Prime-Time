@@ -184,7 +184,7 @@ function Plot({ m, level, picked, beam, onPick }) {
   const color = DISTRICTS[m.district].color;
   const tag = built ? (m.levels > 1 ? `L${level}` : '') : `${m.price} UT`;
   return (
-    <button type="button" className={`plot ${built ? 'built' : 'lot'} ${built && artOk ? 'has-art' : ''} ${picked ? 'picked' : ''} ${beam ? 'beaming' : ''}`}
+    <button type="button" className={`plot ${built ? 'built' : 'lot'} ${built && !artOk ? 'lot no-art' : ''} ${built && artOk ? 'has-art' : ''} ${picked ? 'picked' : ''} ${beam ? 'beaming' : ''}`}
             style={{ left: `${m.x}%`, top: `${m.y}%`, '--c': color, zIndex: picked ? 60 : 2 + Math.round(m.y),
                            // a painted building stands on its own base point (ax/ay inside the art), not its middle
                            ...(built && artOk ? { width: `${m.w || 8.6}%`, '--ax': m.ax ?? 0.5, '--ay': m.ay ?? 0.9 } : {}) }}
