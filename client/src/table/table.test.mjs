@@ -2,6 +2,9 @@
 import { centre, hexDistance, nearestCell, moveCost, cellsWithin, boardSize, gridPath, key, FREE_MOVE } from './hex.js';
 import { admitPings, brushFog, BRUSH_SIZES } from './pings.js';
 import { isDefeated, defeatedTokens, placeCells, packNames } from './combat.js';
+import { stepCondition, clearCondition, partEffects, MAX_TIER } from './partConditions.js';
+import { statline } from './statline.js';
+import { clockRows, rowStatus, windupSpan, entryForToken, untracked } from './clockView.js';
 import { parseTimecode, formatTimecode, parseYouTubeRef, segmentLength, expectedPosition, elapsedSince, shouldSeek, tick } from './soundEngine.js';
 
 let pass = 0, fail = 0;
@@ -130,6 +133,64 @@ eq('tick: one-shot whose time has passed → stop', tick(ONCE, { playing: true }
   eq('a lone first enemy keeps its plain name', packNames('The Kindler', 1, []), ['The Kindler']);
   eq('a pack is numbered', packNames('Roach-dog', 3, []), ['Roach-dog 1', 'Roach-dog 2', 'Roach-dog 3']);
   eq('…continuing after those already on the map', packNames('Roach-dog', 2, [{}, {}]), ['Roach-dog 3', 'Roach-dog 4']);
+}
+
+// ── per-part conditions ─────────────────────────────────────────────────────
+{
+  let c = stepCondition([], 'Bleeding', +1);
+  eq('a new condition starts at T1', c, [{ text: 'Bleeding', tier: 1 }]);
+  c = stepCondition(c, 'bleeding', +1);
+  eq('…stepping it is case-blind', c, [{ text: 'Bleeding', tier: 2 }]);
+  eq('tiers stop at T4', stepCondition([{ text: 'Burn', tier: 4 }], 'Burn', +1)[0].tier, MAX_TIER);
+  eq('down from T1 removes it', stepCondition([{ text: 'Burn', tier: 1 }], 'Burn', -1), []);
+  eq('down on an absent condition does nothing', stepCondition([], 'Burn', -1), []);
+  eq('the sheet id survives a step', stepCondition([{ id: 7, text: 'Burn', tier: 1 }], 'Burn', +1), [{ id: 7, text: 'Burn', tier: 2 }]);
+  eq('clear removes only that one', clearCondition([{ text: 'Burn', tier: 1 }, { text: 'Poison', tier: 2 }], 'burn'), [{ text: 'Poison', tier: 2 }]);
+  eq('no conditions, no effects', partEffects({ name: 'Torso', conditions: [] }), []);
+  eq('§12.6: the HIGHEST flat tier, not the sum', partEffects({ name: 'Torso', conditions: [{ text: 'Bleeding', tier: 2 }, { text: 'Burn', tier: 1 }] }), ['resists 2 less here']);
+  eq('Poison is not a flat-resist condition', partEffects({ name: 'Torso', conditions: [{ text: 'Poison', tier: 3 }] }), []);
+  eq('§21.6: an arm costs Force per tier, summed', partEffects({ name: 'Left Arm', conditions: [{ text: 'Bleeding', tier: 2 }, { text: 'Chilled', tier: 1 }] }), ['resists 2 less here', '−3 Force on swings with this limb']);
+}
+
+// ── enemy statline ──────────────────────────────────────────────────────────
+{
+  const inc = { name: 'The Incinedile', tier: 'boss', size: 'Huge',
+    signature: { damage: 6, type: 'Crush', note: 'the dash' },
+    weaknesses: [{ type: 'Burn', mode: 'heal', why: 'it vents' }],
+    resistances: [{ type: 'Dissolution', value: 4, why: 'nobody home' }],
+    universal: { value: 0 },
+    bodyParts: [
+      { name: 'Network', maxHp: 50, weaknesses: [{ type: 'Burn', mode: 'double', why: 'mycelium burns' }], resistances: [{ type: 'Bleed', value: 99, why: 'no blood' }] },
+      { name: 'Torso', maxHp: 30, universal: { value: 6, cause: 'the network holds it', removal: 'Bleed T2, or 7+ Force' } },
+    ], phases: [{ name: 'P1', hpThreshold: '50–36' }] };
+  const s = statline(inc);
+  eq('signature reads as Force and type', s.signature.text, '6 Crush');
+  eq('a heal weakness goes to heals', s.heals, [{ type: 'Burn', where: '', why: 'it vents' }]);
+  eq('a part weakness is labelled with its part', s.weak, [{ type: 'Burn', where: 'Network', why: 'mycelium burns' }]);
+  eq('resistances keep their why, body and part', s.resists.map(r => `${r.type} ${r.value} ${r.where} ${r.why}`), ['Dissolution 4  nobody home', 'Bleed 99 Network no blood']);
+  eq('a ward carries cause and removal', s.wards, [{ value: 6, where: 'Torso', cause: 'the network holds it', removal: 'Bleed T2, or 7+ Force' }]);
+  eq('budget sums the parts', s.budget, 80);
+  ok('a blank-by-design boss reads as blank', statline({ name: 'Little Brother', bodyParts: [] }).blank);
+  eq('presence reads as no attack', statline({ name: 'V', signature: { exception: 'presence', note: 'aura' } }).signature.text, 'No attack');
+  eq('no enemy, no card', statline(null), null);
+}
+
+// ── combat clock view ───────────────────────────────────────────────────────
+{
+  eq('no fight, idle', rowStatus({ moment: 5 }, 0), 'idle');
+  eq('your Moment is now', rowStatus({ moment: 7 }, 7), 'now');
+  eq('a windup in flight', rowStatus({ moment: 5, windup: { resolveAt: 5 } }, 7), 'windup');
+  eq('…resolves on its Moment', rowStatus({ moment: 5, windup: { resolveAt: 5 } }, 5), 'resolving');
+  const t = { currentMoment: 7, tieFirst: 'enemy', entries: [
+    { name: 'Sasha', side: 'party', moment: 5 }, { name: 'Mario', side: 'party', moment: 7 },
+    { name: 'Incinedile', side: 'enemy', moment: 7 }, { name: 'Filipe', side: 'party', moment: 9 } ] };
+  eq('soonest first, chosen side first on a tie, the wrap last', clockRows(t).map(r => r.name), ['Incinedile', 'Mario', 'Sasha', 'Filipe']);
+  eq('the party first when they chose it', clockRows({ ...t, tieFirst: 'party' }).slice(0, 2).map(r => r.name), ['Mario', 'Incinedile']);
+  eq('a windup bar spans declare → resolve', windupSpan({ declaredAt: 7, resolveAt: 5 }), [7, 6, 5]);
+  eq('…across the Clock boundary', windupSpan({ declaredAt: 1, resolveAt: 9 }), [1, 10, 9]);
+  eq('a player token is party', entryForToken({ kind: 'player', name: 'Sasha', tokenId: 'a', refId: 'u1', color: '#0df' }).side, 'party');
+  eq('an enemy token keeps its hidden flag', entryForToken({ kind: 'enemy', name: 'Roach', tokenId: 'b', hidden: true }).hidden, true);
+  eq('untracked skips rows already on the Clock and markers', untracked([{ tokenId: 'a', kind: 'player' }, { tokenId: 'b', kind: 'enemy' }, { tokenId: 'c', kind: 'marker' }], { entries: [{ tokenId: 'a' }] }).map(x => x.tokenId), ['b']);
 }
 
 console.log(`\ntable: ${pass} passed · ${fail} failed`);

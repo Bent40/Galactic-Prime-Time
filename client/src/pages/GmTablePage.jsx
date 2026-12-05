@@ -3,7 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { apiFetch } from '../api.js';
 import LoginOverlay from '../components/shared/LoginOverlay.jsx';
 import Toast, { useToast } from '../components/shared/Toast.jsx';
-import TrackerBar from '../components/shared/TrackerBar.jsx';
+import CombatClock from '../table/CombatClock.jsx';
+import EnemyStatline from '../table/EnemyStatline.jsx';
+import { PART_CONDITIONS, stepCondition, clearCondition, partEffects, condClass } from '../table/partConditions.js';
 import HexBoard from '../table/HexBoard.jsx';
 import SoundPlayer from '../table/SoundPlayer.jsx';
 import DiceTray from '../table/DiceTray.jsx';
@@ -44,6 +46,7 @@ export default function GmTablePage() {
   const [rolled, setRolled] = useState([]);
   const [addFilter, setAddFilter] = useState('');
   const [condText, setCondText] = useState('');
+  const [condPick, setCondPick] = useState('Bleeding');   // the condition a part's + adds
   const [amount, setAmount] = useState(1);       // what one −/+ on a part moves
   const [packSize, setPackSize] = useState(1);   // how many of an enemy one click places
   const [placeHidden, setPlaceHidden] = useState(true);
@@ -101,6 +104,12 @@ export default function GmTablePage() {
 
   // ── token verbs ──────────────────────────────────────────────────────────
   const mapPath = () => `/api/tables/${tableId}/maps/${map._id}`;
+  // Hiding or revealing a token hides or reveals its row on the players' Clock too.
+  async function setHidden(tok, hidden) {
+    await patchToken(tok, { hidden });
+    const row = (tracker?.entries || []).find(e => e.tokenId === tok.tokenId);
+    if (row && row.hidden !== hidden) apiFetch(`/api/tracker/entries/${row.entryId}`, { method: 'PATCH', body: JSON.stringify({ hidden }) }, auth.token).then(t => { if (t && !t.error) setTracker(t); });
+  }
   async function patchToken(tok, body) {
     patchLocal(l => ({ ...l, map: { ...l.map, tokens: l.map.tokens.map(t => t.tokenId === tok.tokenId ? { ...t, ...body } : t) } }));
     const d = await apiFetch(`${mapPath()}/tokens/${tok.tokenId}`, { method: 'PATCH', body: JSON.stringify(body) }, auth.token);
@@ -119,6 +128,8 @@ export default function GmTablePage() {
     patchLocal(l => ({ ...l, map: { ...l.map, tokens: l.map.tokens.filter(t => !drop.has(t.tokenId)) } }));
     const d = await apiFetch(`${mapPath()}/tokens/remove`, { method: 'POST', body: JSON.stringify({ tokenIds: ids }) }, auth.token);
     if (d.error) showToast(d.error, 'err'); else showToast(`Removed ${label}`);
+    // A token that leaves the map leaves the Clock too.
+    if (!d.error && (tracker?.entries || []).some(e => drop.has(e.tokenId))) apiFetch('/api/tracker/entries/remove', { method: 'POST', body: JSON.stringify({ tokenIds: ids }) }, auth.token).then(t => { if (t && !t.error) setTracker(t); });
     refresh();
   }
   function removeToken(tok) {
@@ -184,6 +195,20 @@ export default function GmTablePage() {
       await patchToken(tok, { parts });
     }
   }
+  // §8.2 tiers on ONE part. A player's goes to the sheet (the part route stamps gmAt, so a
+  // stale autosave cannot undo it); an enemy's to the token's own part.
+  async function setPartConditions(tok, part, conditions) {
+    if (tok.kind === 'player') {
+      setPlayerSheets(s => ({ ...s, [tok.refId]: { ...s[tok.refId], bodyParts: (s[tok.refId]?.bodyParts || []).map(p => (p.id === part.id ? { ...p, conditions } : p)) } }));
+      const d = await apiFetch(`/api/admin/players/${tok.refId}/parts/${part.id ?? part.name}`, { method: 'PATCH', body: JSON.stringify({ conditions }) }, auth.token);
+      if (d.error) showToast(d.error, 'err');
+      else setPlayerSheets(s => ({ ...s, [tok.refId]: { ...s[tok.refId], bodyParts: (s[tok.refId]?.bodyParts || []).map(p => (p.id === part.id ? { ...p, conditions: d.part.conditions } : p)) } }));
+    } else {
+      await patchToken(tok, { parts: tok.parts.map(p => (p.name === part.name ? { ...p, conditions } : p)) });
+    }
+  }
+  const stepPart = (tok, part, text, delta) => setPartConditions(tok, part, stepCondition(part.conditions, text, delta));
+  const clearPart = (tok, part, text) => setPartConditions(tok, part, clearCondition(part.conditions, text));
   async function toggleCondition(tok, text, add) {
     const conditions = add ? [...(tok.conditions || []), text] : (tok.conditions || []).filter(c => c !== text);
     await patchToken(tok, { conditions });
@@ -246,7 +271,7 @@ export default function GmTablePage() {
         {error && <span className="table-err">{error}</span>}
       </header>
       <div className="table-railwrap">
-        <div className="table-rail"><TrackerBar tracker={tracker} /></div>
+        <div className="table-rail"><CombatClock tracker={tracker} tokens={map?.tokens || []} selected={selected} token={auth.token} onChange={setTracker} onSelectToken={id => { const t = map?.tokens.find(x => x.tokenId === id); if (t) pickFromList(t); }} showToast={showToast} /></div>
         {auth && <div className="booth-wrap" hidden={!boothOpen}>
           <TranscriptionBooth tableId={tableId} token={auth.token} seats={live?.seats || []} players={players} gmUserId={gmUserId} refreshKey={recKey} showToast={showToast} />
         </div>}
@@ -325,7 +350,7 @@ export default function GmTablePage() {
                       <span className="nm">{t.name}<small>{t.kind}{offMap.has(t.tokenId) ? ' · off map' : ''}{defeated.includes(t) ? ' · down' : ''}</small></span>
                       {hp && <span className="hp">{hp.currentHp}/{hp.maxHp}</span>}
                     </button>
-                    <button type="button" className={`eye${t.hidden ? ' hidden' : ''}`} onClick={() => patchToken(t, { hidden: !t.hidden })} aria-label={`${t.hidden ? 'Reveal' : 'Hide'} ${t.name}`}>{t.hidden ? 'Reveal' : 'Hide'}</button>
+                    <button type="button" className={`eye${t.hidden ? ' hidden' : ''}`} onClick={() => setHidden(t, !t.hidden)} aria-label={`${t.hidden ? 'Reveal' : 'Hide'} ${t.name}`}>{t.hidden ? 'Reveal' : 'Hide'}</button>
                     <button type="button" className={`rm${armed === t.tokenId ? ' armed' : ''}`} onClick={() => removeToken(t)} aria-label={`Remove ${t.name}`} title={armed === t.tokenId ? 'Click again to remove' : 'Remove from the map'}>{armed === t.tokenId ? 'sure?' : '✕'}</button>
                   </li>);
               })}
@@ -337,25 +362,41 @@ export default function GmTablePage() {
               <h3>Selected</h3>
               <div className="sel-name">{selToken.name} <small>{selToken.size}{selToken.tier ? ' · ' + selToken.tier : ''}</small></div>
               <div className="sel-actions">
-                <button type="button" className={`btn btn-xs ${selToken.hidden ? 'btn-gold' : 'btn-muted'}`} onClick={() => patchToken(selToken, { hidden: !selToken.hidden })}>{selToken.hidden ? 'reveal' : 'hide'}</button>
+                <button type="button" className={`btn btn-xs ${selToken.hidden ? 'btn-gold' : 'btn-muted'}`} onClick={() => setHidden(selToken, !selToken.hidden)}>{selToken.hidden ? 'reveal' : 'hide'}</button>
                 <button type="button" className="btn btn-danger btn-xs" onClick={() => removeToken(selToken)} title="Or press Delete twice">{armed === selToken.tokenId ? 'click again to remove' : 'remove'}</button>
               </div>
+              {selToken.kind === 'enemy' && <EnemyStatline enemy={enemies.find(e => String(e._id) === String(selToken.refId))} />}
               <div className="amtrow">
                 <label htmlFor="dmg-amt">amount</label>
                 <input id="dmg-amt" className="fi" type="number" min="1" max="999" value={amount} onChange={e => setAmount(e.target.value)} onFocus={e => e.target.select()} />
                 {[1, 2, 3, 5, 10].map(n => <button key={n} type="button" className={`tool${amt === n ? ' on' : ''}`} onClick={() => setAmount(n)}>{n}</button>)}
               </div>
+              <div className="condpick" role="group" aria-label="Condition the + adds">
+                {PART_CONDITIONS.map(c => <button key={c} type="button" className={`tool${condPick === c ? ' on' : ''}`} onClick={() => setCondPick(c)}>{c}</button>)}
+              </div>
               <div className="partsbox">
-                {selParts.map(p => <div key={p.id ?? p.name} className={`part${p.lethal ? ' lethal' : ''}`}>
-                  <span>{p.name}</span>
-                  <span className="pm"><button type="button" onClick={() => damagePart(selToken, p, -amt)} title={`deal ${amt}`}>−{amt > 1 ? amt : ''}</button><b>{p.currentHp}/{p.maxHp}</b><button type="button" onClick={() => damagePart(selToken, p, +amt)} title={`heal ${amt}`}>+{amt > 1 ? amt : ''}</button></span>
-                </div>)}
+                {selParts.map(p => { const fx = partEffects(p); return <div key={p.id ?? p.name} className={`part${p.lethal ? ' lethal' : ''}`}>
+                  <div className="part-top">
+                    <span>{p.name}</span>
+                    <span className="pm"><button type="button" onClick={() => damagePart(selToken, p, -amt)} title={`deal ${amt}`}>−{amt > 1 ? amt : ''}</button><b>{p.currentHp}/{p.maxHp}</b><button type="button" onClick={() => damagePart(selToken, p, +amt)} title={`heal ${amt}`}>+{amt > 1 ? amt : ''}</button></span>
+                    <button type="button" className="padd" onClick={() => stepPart(selToken, p, condPick, +1)} title={`Give ${p.name} ${condPick} (or raise it a tier)`}>+ {condPick}</button>
+                  </div>
+                  {(p.conditions || []).length > 0 && <div className="pconds">
+                    {(p.conditions || []).map(c => <span key={c.id ?? c.text} className={`pcond ${condClass(c.text)}`}>
+                      <b>{c.text} T{c.tier}</b>
+                      <button type="button" onClick={() => stepPart(selToken, p, c.text, -1)} aria-label={`Lower ${c.text} on ${p.name}`}>−</button>
+                      <button type="button" onClick={() => stepPart(selToken, p, c.text, +1)} aria-label={`Raise ${c.text} on ${p.name}`} disabled={c.tier >= 4}>+</button>
+                      <button type="button" onClick={() => clearPart(selToken, p, c.text)} aria-label={`Clear ${c.text} from ${p.name}`}>×</button>
+                    </span>)}
+                  </div>}
+                  {fx.length > 0 && <div className="peff">{fx.join(' · ')}</div>}
+                </div>; })}
                 {selParts.length === 0 && <div className="hint">No parts{selToken.kind === 'player' ? ' — loading the sheet' : ''}.</div>}
               </div>
               <div className="condrow">
                 {(selToken.conditions || []).map(c => <button key={c} type="button" className="chip" onClick={() => toggleCondition(selToken, c, false)}>{c} ✕</button>)}
                 <form onSubmit={e => { e.preventDefault(); if (condText.trim()) { toggleCondition(selToken, condText.trim(), true); setCondText(''); } }}>
-                  <input className="fi" list="condlist" placeholder="+ condition (Bleed T1…)" value={condText} onChange={e => setCondText(e.target.value)} />
+                  <input className="fi" list="condlist" placeholder="+ whole-body condition (Shock T1…)" value={condText} onChange={e => setCondText(e.target.value)} />
                   <datalist id="condlist">{['Bleed', 'Crushed', 'Burn', 'Chill', 'Poison', 'Infected', 'Dissolution', 'Exposed', 'Prone', 'Slowed', 'Grappled', 'Shock'].flatMap(c => ['T1', 'T2', 'T3'].map(t => <option key={c + t} value={`${c} ${t}`} />))}</datalist>
                 </form>
               </div>
