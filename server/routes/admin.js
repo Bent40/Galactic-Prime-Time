@@ -37,6 +37,7 @@ router.get('/players', async (req, res) => {
         hasCharacter: !!char,
         characterName: char ? (char.state?.identity?.name || '') : '',
         level: char ? (char.state?.identity?.level || 1) : 1,
+        size: char ? (char.state?.identity?.size || 'Medium') : 'Medium',
         updatedAt: char ? char.updatedAt : null,
       };
     });
