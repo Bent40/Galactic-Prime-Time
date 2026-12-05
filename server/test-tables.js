@@ -255,6 +255,26 @@ const eq = (label, got, want) => check(label, JSON.stringify(got) === JSON.strin
   r = await call('POST', `/${T}/use-skill`, { name: 'Glare', actorTokenId: TOK_K, to: { col: 2, row: 2 } }); eq('an ability with no damage word fires the neutral burst', r.body.types, ['Skill']);
   r = await call('POST', `/${T}/use-skill`, { actorTokenId: TOK_K, to: { col: 2, row: 2 } }); eq('GM ability without a name → 400', r.status, 400);
 
+  // ── 8h. removing tokens: one, several, and never someone else's map ────────
+  asGM();
+  const add = async (name) => (await call('POST', `/${T}/maps/${M1}/tokens`, { name, kind: 'enemy', parts: [{ name: 'Body', maxHp: 2, currentHp: 0, lethal: true }] })).body.tokenId;
+  const R1 = await add('Roach 1'), R2 = await add('Roach 2'), R3 = await add('Roach 3');
+  const names = async () => (await call('GET', `/${T}/live`)).body.map.tokens.map(t => t.name);
+  r = await call('DELETE', `/${T}/maps/${M1}/tokens/${R1}`); eq('DELETE one token → ok', r.body.ok, true);
+  check('…and it is gone from /live', !(await names()).includes('Roach 1'));
+  r = await call('DELETE', `/${T}/maps/${M1}/tokens/${R1}`); eq('DELETE it again → 404', r.status, 404);
+  r = await call('POST', `/${T}/maps/${M1}/tokens/remove`, { tokenIds: [R2, R3, 'ghost'] }); eq('bulk remove → ok', r.body.ok, true);
+  eq('bulk remove reports only what it removed', r.body.removed, [R2, R3]);
+  const after = await names(); check('bulk remove: both gone', !after.includes('Roach 2') && !after.includes('Roach 3'));
+  check('bulk remove leaves the others', after.includes('Sasha') && after.includes('The Kindler'));
+  r = await call('POST', `/${T}/maps/${M1}/tokens/remove`, { tokenIds: ['ghost'] }); eq('bulk remove of nothing on the map → 404', r.status, 404);
+  r = await call('POST', `/${T}/maps/${M1}/tokens/remove`, {}); eq('bulk remove without ids → 400', r.status, 400);
+  r = await call('POST', `/${T}/maps/${M1}/tokens/remove`, { tokenIds: [] }); eq('bulk remove with an empty list → 400', r.status, 400);
+  asPlayer('sasha');
+  r = await call('POST', `/${T}/maps/${M1}/tokens/remove`, { tokenIds: [TOK_K] }); eq('a player cannot bulk-remove → 403', r.status, 403);
+  r = await call('DELETE', `/${T}/maps/${M1}/tokens/${TOK_K}`); eq('a player cannot DELETE a token → 403', r.status, 403);
+  asGM();
+
   // ── 9. deleting the live map clears activeMapId; deleting the table cascades ─
   asGM();
   r = await call('DELETE', `/${T}/maps/${M1}`); eq('delete live map → activeMapId null', r.body.activeMapId, null);

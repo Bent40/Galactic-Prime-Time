@@ -589,6 +589,27 @@ router.patch('/:id/maps/:mapId/tokens/:tokenId', async (req, res) => {
   } catch (err) { fail(res, 'PATCH token', err); }
 });
 
+// POST /api/tables/:id/maps/:mapId/tokens/remove — { tokenIds: [...] } removes several
+// in ONE save. Clearing the dead one DELETE at a time would race: each request loads the
+// map, filters its own token and saves the whole array, so a slower save could put a
+// token another request had just removed back on the board.
+router.post('/:id/maps/:mapId/tokens/remove', async (req, res) => {
+  try {
+    const table = await loadTable(req, res); if (!table) return;
+    const map = await loadMap(req, res, table); if (!map) return;
+    const ids = Array.isArray(req.body?.tokenIds) ? req.body.tokenIds.map(String) : null;
+    if (!ids || !ids.length) return res.status(400).json({ error: 'tokenIds required' });
+    const drop = new Set(ids);
+    const removed = map.tokens.filter(t => drop.has(t.tokenId)).map(t => t.tokenId);
+    if (!removed.length) return res.status(404).json({ error: 'None of those tokens are on this map' });
+    map.tokens = map.tokens.filter(t => !drop.has(t.tokenId));
+    map.markModified('tokens');
+    await map.save();
+    notify(table._id, 'token:removed', { tokenIds: removed });
+    res.json({ ok: true, removed });
+  } catch (err) { fail(res, 'POST tokens/remove', err); }
+});
+
 // DELETE /api/tables/:id/maps/:mapId/tokens/:tokenId
 router.delete('/:id/maps/:mapId/tokens/:tokenId', async (req, res) => {
   try {

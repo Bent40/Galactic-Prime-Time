@@ -887,6 +887,10 @@ h1.topbar-title { margin: 0; }
 .tokrow .nm small { margin-left: 5px; color: var(--muted-text); font-family: 'Courier New', monospace; font-size: 10px; font-style: normal; }
 .tokrow .hp { font-family: 'Courier New', monospace; font-size: 11px; color: var(--muted-text); font-variant-numeric: tabular-nums; }
 .tokrow .eye { background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--muted-text); font: 700 10px 'Courier New', monospace; letter-spacing: 1px; text-transform: uppercase; padding: 0 7px; cursor: pointer; }
+.tokrow .rm { background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--muted-text); font: 700 11px 'Courier New', monospace; padding: 0 7px; cursor: pointer; min-width: 28px; }
+.tokrow .rm:hover, .tokrow .rm:focus-visible { color: var(--danger); border-color: var(--danger); }
+.tokrow .rm.armed { color: #fff; background: var(--danger); border-color: var(--danger); font-size: 10px; text-transform: uppercase; }
+.tokhead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .tokrow .eye.hidden { color: var(--gold); border-color: var(--gold); }
 .offmap-warn { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--gold); border: 1px solid #5a4b1d; background: #15120a; border-radius: 4px; padding: 5px 8px; margin-bottom: 6px; }
 .offmap-warn button { background: none; border: 1px solid var(--gold); color: var(--gold); border-radius: 3px; font: 700 10px 'Courier New', monospace; text-transform: uppercase; padding: 2px 7px; cursor: pointer; }

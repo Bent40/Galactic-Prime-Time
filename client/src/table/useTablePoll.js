@@ -17,9 +17,14 @@ export default function useTablePoll(tableId, token, ms = 2000) {
   const [clock, setClock] = useState({ serverNow: Date.now(), syncedAt: Date.now() });
   const imgFor = useRef('');
   const inflight = useRef(false);
+  const again = useRef(false);   // a refresh asked for while one was in flight
 
   const refresh = useCallback(async () => {
-    if (!tableId || !token || inflight.current) return;
+    if (!tableId || !token) return;
+    // A refresh asked for mid-poll used to be DROPPED, so the poll that was already in
+    // flight (fetched before the change) would land and put a just-removed token back
+    // for up to 15 s. Now it is queued and runs the moment the current one finishes.
+    if (inflight.current) { again.current = true; return; }
     inflight.current = true;
     try {
       const d = await apiFetch(`/api/tables/${tableId}/live`, {}, token);
@@ -42,7 +47,10 @@ export default function useTablePoll(tableId, token, ms = 2000) {
         }
       } else setError(d?.error || 'Table unavailable');
     } catch { setError('Connection lost — retrying'); }
-    finally { inflight.current = false; }
+    finally {
+      inflight.current = false;
+      if (again.current) { again.current = false; refresh(); }
+    }
   }, [tableId, token]);
 
   useEffect(() => { refresh(); const iv = setInterval(refresh, ms); return () => clearInterval(iv); }, [refresh, ms]);

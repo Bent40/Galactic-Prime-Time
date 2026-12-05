@@ -1,6 +1,7 @@
 // node --experimental-detect-module client/src/table/table.test.mjs
 import { centre, hexDistance, nearestCell, moveCost, cellsWithin, boardSize, gridPath, key, FREE_MOVE } from './hex.js';
 import { admitPings, brushFog, BRUSH_SIZES } from './pings.js';
+import { isDefeated, defeatedTokens } from './combat.js';
 import { parseTimecode, formatTimecode, parseYouTubeRef, segmentLength, expectedPosition, elapsedSince, shouldSeek, tick } from './soundEngine.js';
 
 let pass = 0, fail = 0;
@@ -91,6 +92,23 @@ eq('tick: one-shot whose time has passed → stop', tick(ONCE, { playing: true }
   eq('reveal over revealed changes nothing', brushFog(['1,1'], ['1,1']).changed, false);
   eq('brush size 0 paints one hex', cellsWithin({ col: 5, row: 5 }, BRUSH_SIZES[0], G).length, 1);
   eq('brush r1 paints seven', cellsWithin({ col: 5, row: 4 }, 1, G).length, 7);
+}
+
+// ── combat housekeeping: who is defeated ─────────────────────────────────────
+{
+  const P = (name, cur, max, lethal) => ({ name, currentHp: cur, maxHp: max, lethal });
+  eq('a lethal part at 0 defeats', isDefeated({ kind: 'enemy', parts: [P('Torso', 0, 5, true), P('Arm', 2, 2, false)] }), true);
+  eq('a non-lethal part at 0 does not', isDefeated({ kind: 'enemy', parts: [P('Torso', 3, 5, true), P('Arm', 0, 2, false)] }), false);
+  eq('no lethal parts: defeated only when every part is 0', isDefeated({ kind: 'enemy', parts: [P('Body', 0, 2), P('Sling', 1, 4)] }), false);
+  eq('…and then it is', isDefeated({ kind: 'enemy', parts: [P('Body', 0, 2), P('Sling', 0, 4)] }), true);
+  eq('a token with no parts is never defeated', isDefeated({ kind: 'marker', parts: [] }), false);
+  eq('a player token is never offered for clearing', isDefeated({ kind: 'player', parts: [P('Torso', 0, 5, true)] }), false);
+  eq('defeatedTokens picks only the dead', defeatedTokens([
+    { tokenId: 'a', kind: 'enemy', parts: [P('Body', 0, 2, true)] },
+    { tokenId: 'b', kind: 'enemy', parts: [P('Body', 2, 2, true)] },
+    { tokenId: 'c', kind: 'player', parts: [] },
+  ]).map(t => t.tokenId), ['a']);
+  eq('defeatedTokens of nothing is empty', defeatedTokens(undefined), []);
 }
 
 console.log(`\ntable: ${pass} passed · ${fail} failed`);
