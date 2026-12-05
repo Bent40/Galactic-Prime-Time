@@ -84,12 +84,16 @@ export default function GmTablePage() {
   }, [map]);
   function pickFromList(t) { setSelected(t.tokenId); if (offMap.has(t.tokenId)) setFitReq(n => n + 1); else setFocusReq({ col: t.col, row: t.row, n: Date.now() }); }
   const selToken = useMemo(() => map?.tokens.find(t => t.tokenId === selected) || null, [map, selected]);
-  // a player token's parts come from the sheet, refreshed with the poll
+  // A player token's parts come from the sheet. This used to refetch EVERY player's whole
+  // sheet (skills joined from the library) on every map change — each token drag — which
+  // queued behind the GM's own clicks. Now: when the set of player tokens changes, and
+  // every 10 s after that so the player's own HP edits still show up.
+  const playerIds = map ? map.tokens.filter(t => t.kind === 'player').map(t => t.refId).sort().join(',') : '';
   useEffect(() => {
-    if (!auth || !map) return;
-    const ids = map.tokens.filter(t => t.kind === 'player').map(t => t.refId);
-    ids.forEach(uid => apiFetch(`/api/admin/players/${uid}`, {}, auth.token).then(d => { if (d && d.state) setPlayerSheets(s => ({ ...s, [uid]: d.state })); }));
-  }, [auth, map?.updatedAt, map?.tokens.length]);
+    if (!auth || !playerIds) return;
+    const load = () => playerIds.split(',').forEach(uid => apiFetch(`/api/admin/players/${uid}`, {}, auth.token).then(d => { if (d && d.state) setPlayerSheets(s => ({ ...s, [uid]: d.state })); }));
+    load(); const iv = setInterval(load, 10000); return () => clearInterval(iv);
+  }, [auth, playerIds]);
 
   // ── token verbs ──────────────────────────────────────────────────────────
   const mapPath = () => `/api/tables/${tableId}/maps/${map._id}`;
@@ -128,21 +132,26 @@ export default function GmTablePage() {
     };
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
   });
+  // Put the server's new token on the board at once, instead of waiting for the next poll.
+  function placeLocal(tok) {
+    patchLocal(l => (l.map.tokens.some(t => t.tokenId === tok.tokenId) ? l : { ...l, map: { ...l.map, tokens: [...l.map.tokens, tok] } }));
+    setSelected(tok.tokenId); refresh();
+  }
   async function addEnemy(en) {
     const parts = (en.bodyParts || []).map(p => ({ name: p.name, maxHp: p.maxHp, currentHp: p.maxHp, lethal: /head|torso/i.test(p.name) }));
     const n = map.tokens.filter(t => t.refId === String(en._id)).length;
     const body = { kind: 'enemy', refId: String(en._id), name: n ? `${en.name} ${n + 1}` : en.name, label: en.tier === 'mob' ? '●' : initials(en.name),
                    color: en.color || TIER_COLOR[en.tier] || '#ff2255', tier: en.tier || 'mob', size: en.size || 'Medium', col: 1, row: 1, hidden: true, parts };
     const d = await apiFetch(`${mapPath()}/tokens`, { method: 'POST', body: JSON.stringify(body) }, auth.token);
-    if (d.error) showToast(d.error, 'err'); else { refresh(); setSelected(d.tokenId); showToast(`${d.name} placed (hidden) at 1,1`); }
+    if (d.error) showToast(d.error, 'err'); else { placeLocal(d); showToast(`${d.name} placed (hidden) at 1,1`); }
   }
   async function addPlayer(p) {
-    if (map.tokens.some(t => t.kind === 'player' && t.refId === p.userId)) return showToast(`${p.characterName || p.username} is already on the map`, 'err');
-    const sheet = await apiFetch(`/api/admin/players/${p.userId}`, {}, auth.token);
-    const name = sheet?.state?.identity?.name || p.characterName || p.username;
-    const body = { kind: 'player', refId: p.userId, name, label: initials(name), color: '#00d4ff', tier: 'player', size: sheet?.state?.identity?.size || 'Medium', col: 1, row: 1, hidden: false };
+    if (map.tokens.some(t => t.kind === 'player' && t.refId === String(p.userId))) return showToast(`${p.characterName || p.username} is already on the map`, 'err');
+    // The player list already carries name and size, so no sheet fetch before the token exists.
+    const name = p.characterName || p.username;
+    const body = { kind: 'player', refId: String(p.userId), name, label: initials(name), color: '#00d4ff', tier: 'player', size: p.size || 'Medium', col: 1, row: 1, hidden: false };
     const d = await apiFetch(`${mapPath()}/tokens`, { method: 'POST', body: JSON.stringify(body) }, auth.token);
-    if (d.error) showToast(d.error, 'err'); else { refresh(); setSelected(d.tokenId); }
+    if (d.error) showToast(d.error, 'err'); else placeLocal(d);
   }
   async function damagePart(tok, part, delta) {
     if (tok.kind === 'player') {
